@@ -5,8 +5,8 @@
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.crumbs .lang { font-weight: 600; }
 .kbm-crumbs .lang{font-weight:600}
 </style>
-<title>Elektromanyetik Dalga Denklemi</title>
-<meta name="description" content="Maxwell denklemlerinden dalga denklemine, oradan düzlem dalgalara, enerjiye, arayüz sınır koşullarına ve potansiyellere uzanan ders. Bu derste tahta…">
+<title>Elektromanyetik dalga denklemi</title>
+<meta name="description" content="602 Hafta 3 konu anlatımı: Maxwell denklemlerinden dalga denklemi, düzlem dalga, kompleks kırılma indisi, enerji, Poynting vektörü, ara yüz sınır koşulları ve potansiyeller. Her bölümde semboller ve sınavda bilinmesi gerekenler.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="tr" href="./">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -437,24 +437,146 @@ window.MathJax = {
 .so-speed button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule,#d6dde6);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;font-variant-numeric:tabular-nums}
 .so-speed button[aria-pressed="true"]{background:var(--wave,var(--marker,var(--blue,currentColor)));border-color:var(--wave,var(--marker,var(--blue,currentColor)));color:var(--paper,var(--bg,#fff))}
 </style>
+<style>
+/* Konu anlatımı bileşenleri: amaç satırı, sembol kutusu, sınav kutusu, adım listesi */
+:root { --amber: #8f5d06; --ambertint: #fbf4e4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --amber: #e2b35e; --ambertint: #221c11; }
+}
+:root[data-theme="dark"] { --amber: #e2b35e; --ambertint: #221c11; }
+
+.howto {
+  margin: 1.8rem 0 0;
+  padding: 1rem 1.1rem 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.howto h2 {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 0.6rem;
+}
+.howto ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.howto li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+.howto .sw {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  vertical-align: -0.1rem;
+  margin-right: 0.35rem;
+}
+.sw.goal-c { background: var(--band); border-left: 3px solid var(--marker); }
+.sw.sym-c { background: var(--panel); border: 1px solid var(--axis); }
+.sw.exam-c { background: var(--ambertint); border: 1.5px solid var(--amber); }
+.sw.err-c { background: var(--redtint); border: 1.5px dashed var(--redpen); }
+
+.goal {
+  border-left: 3px solid var(--marker);
+  background: var(--band);
+  border-radius: 0 6px 6px 0;
+  padding: 0.65rem 1rem 0.1rem;
+  margin: 0 0 1.2rem;
+}
+.goal .k, .sym .label, .exam .label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.goal .k { color: var(--marker); }
+.goal p { margin-bottom: 0.6rem; }
+
+.sym {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.75rem 1rem 0.2rem;
+  margin: 1.3rem 0 1.4rem;
+}
+.sym .label { color: var(--ink-2); }
+.sym .tbl { margin: 0.2rem 0 0.6rem; }
+.sym table { font-size: 0.9rem; }
+.sym td:first-child { white-space: nowrap; padding-right: 0.9rem; }
+.sym td:last-child { white-space: nowrap; color: var(--ink-2); font-family: var(--f-mono); font-size: 0.78rem; }
+.sym .nm { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+
+.exam {
+  border: 1.5px solid var(--amber);
+  border-radius: 8px;
+  background: var(--ambertint);
+  padding: 0.75rem 1rem 0.3rem;
+  margin: 1.3rem 0 1.6rem;
+}
+.exam .label { color: var(--amber); }
+.exam ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+.exam li { margin-bottom: 0.4rem; font-size: 0.96rem; }
+.exam li b { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; color: var(--amber); letter-spacing: 0.03em; margin-right: 0.25rem; }
+
+.hw {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 0.02rem 0.5rem;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+ol.steps { counter-reset: st; list-style: none; padding: 0; margin: 0.4rem 0 1.2rem; }
+ol.steps > li { counter-increment: st; position: relative; padding-left: 2.1rem; margin-bottom: 0.6rem; }
+ol.steps > li::before {
+  content: counter(st);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--marker);
+  border: 1px solid var(--marker);
+  border-radius: 50%;
+}
+ol.steps .eq { margin-bottom: 0.4rem; }
+
+table.card td:first-child { white-space: nowrap; }
+table.card td:last-child { font-family: var(--f-mono); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
+table.mix td:first-child { font-family: var(--f-display); font-weight: 600; white-space: nowrap; }
+table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+.skel { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.8rem; }
+.skel h3 { margin-top: 0.4rem; }
+.skel ol { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+.skel li { margin-bottom: 0.3rem; }
+</style>
 </head>
 <body>
-
 <header class="hero">
   <div class="wrap">
-    <nav class="kbm-crumbs" aria-label="Konum"><a href="../../tr.html">KBM notları</a> › <a href="../tr.html">602</a> › Hafta 3 · <a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
-    <p class="eyebrow">602 · Ders 3 · Ders notu</p>
-    <h1>Elektromanyetik Dalga Denklemi</h1>
-    <p class="lede">Maxwell denklemlerinden dalga denklemine, oradan düzlem dalgalara, enerjiye, arayüz sınır koşullarına ve potansiyellere uzanan ders. Bu derste tahta fotoğrafı yok, formüller transkriptten ve standart türetmelerden yeniden kuruldu. Mavi yazılar İngilizce terimler, kırmızı kesik çizgili kutular derste ya da transkriptte bulunan hatalar. <span class="extra">derste yok</span> etiketli kısımlar dersin dışından eklenen bilgiler.</p>
+    <nav class="kbm-crumbs" aria-label="Konum"><a href="../../tr.html">KBM notları</a> › <a href="../tr.html">602</a> › Hafta 3 · <a href="ders-notu.html">eski ders notu</a> · <a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
+    <p class="eyebrow">602 · 3. hafta · 9 Ekim dersi · konu anlatımı</p>
+    <h1>Elektromanyetik dalga denklemi</h1>
+    <p class="lede">Maxwell denklemlerinden dalga denklemini türetiyoruz, düzlem dalga çözümünü boşlukta ve ortamda kuruyoruz, sonra enerji, arayüz sınır koşulları ve potansiyellerle bitiriyoruz. Dersin geri kalanının temeli bu hafta: 4. haftanın ε(ω)'su, 5. haftanın metali, 7. haftanın dalga kılavuzu ve 9. haftanın yüzey plazmonu hep buradaki araçlarla çözülüyor.</p>
     <ol class="chain" aria-label="Dersin akışı">
       <li><span class="step">Maxwell</span></li>
       <li><span class="step">∇×(∇×E)</span></li>
       <li><span class="step">∇²E = μ₀ε₀ ∂²E/∂t²</span></li>
       <li><span class="step">düzlem dalga</span></li>
+      <li><span class="step">n, κ</span></li>
       <li><span class="step">u, S</span></li>
       <li><span class="step">sınır koşulları</span></li>
       <li><span class="step">φ, A</span></li>
-      <li><span class="step">□²A = −μ₀J</span></li>
     </ol>
   </div>
 </header>
@@ -480,28 +602,44 @@ window.MathJax = {
   </div>
 </section>
 
-
 <main class="wrap">
+
+<div class="howto">
+  <h2>Bu sayfa nasıl okunur</h2>
+  <ul>
+    <li><span class="sw goal-c"></span><strong>Amaç</strong>: her bölüm ne yaptığımızı ve neden yaptığımızı söyleyerek başlıyor.</li>
+    <li><span class="sw sym-c"></span><strong>Semboller</strong>: o bölümde ilk kez çıkan her harf, ne olduğu, adının nereden geldiği ve birimiyle.</li>
+    <li><span class="sw exam-c"></span><strong>Sınavda</strong>: ezberlemen gerekenler, türetebilmen gerekenler ve sık yapılan hatalar.</li>
+    <li><span class="sw err-c"></span><strong>Dikkat</strong>: derste eksik ya da yanlış söylenenler ve kolay karışan yerler.</li>
+    <li><span class="extra">derste yok</span> dersin dışından eklenen bilgi. <span class="hw">evde türet</span> hocanın "evde yapın" dediği türetme; sınava önce bunlarla hazırlan.</li>
+  </ul>
+  <p class="note">Mavi yazılar dersteki İngilizce terimler. Aynı harfin başka haftalarda başka anlama geldiği yerlerin hepsi sondaki <a href="#ekC">Karışmasın</a> tablosunda.</p>
+</div>
 
 <nav class="toc" aria-label="İçindekiler">
   <h2>İçindekiler</h2>
   <ol>
-    <li><a href="#s1"><span class="n">1</span>Dalga denkleminin türetilmesi</a></li>
-    <li><a href="#s2"><span class="n">2</span>Kaç koşul gerekiyor</a></li>
-    <li><a href="#s3"><span class="n">3</span>Kavite ve modlar</a></li>
-    <li><a href="#s4"><span class="n">4</span>Düzlem dalga çözümü</a></li>
-    <li><a href="#s5"><span class="n">5</span>Düzlem dalga fiziksel değil</a></li>
-    <li><a href="#s6"><span class="n">6</span>Dielektrik ortam</a></li>
-    <li><a href="#s7"><span class="n">7</span>Enerji yoğunluğu</a></li>
-    <li><a href="#s8"><span class="n">8</span>Eşbölüşüm ve kayıplı ortam</a></li>
-    <li><a href="#s9"><span class="n">9</span>Poynting vektörü</a></li>
-    <li><a href="#s10"><span class="n">10</span>Arayüz sınır koşulları</a></li>
-    <li><a href="#s11"><span class="n">11</span>Skaler ve vektör potansiyel</a></li>
-    <li><a href="#s12"><span class="n">12</span>Ayar serbestliği</a></li>
-    <li><a href="#s13"><span class="n">13</span>Potansiyeller için dalga denklemi</a></li>
-    <li><a href="#ekA"><span class="n">A</span>Hata listesi</a></li>
-    <li><a href="#ekB"><span class="n">B</span>Kendini test et</a></li>
-    <li><a href="#ekC"><span class="n">C</span>Sözlük</a></li>
+    <li><a href="#s1"><span class="n">1</span>Maxwell denklemleri ve harfler</a></li>
+    <li><a href="#s2"><span class="n">2</span>Dalga denkleminin türetilmesi</a></li>
+    <li><a href="#s3"><span class="n">3</span>Kaç koşul gerekiyor</a></li>
+    <li><a href="#s4"><span class="n">4</span>Kavite ve modlar</a></li>
+    <li><a href="#s5"><span class="n">5</span>Düzlem dalga çözümü</a></li>
+    <li><a href="#s6"><span class="n">6</span>Düzlem dalga fiziksel değil</a></li>
+    <li><a href="#s7"><span class="n">7</span>Dielektrik ortam</a></li>
+    <li><a href="#s8"><span class="n">8</span>Kompleks kırılma indisi ve soğurma</a></li>
+    <li><a href="#s9"><span class="n">9</span>Enerji yoğunluğu</a></li>
+    <li><a href="#s10"><span class="n">10</span>Eşbölüşüm ve kayıplı ortam</a></li>
+    <li><a href="#s11"><span class="n">11</span>Poynting vektörü ve şiddet</a></li>
+    <li><a href="#s12"><span class="n">12</span>Arayüz sınır koşulları</a></li>
+    <li><a href="#s13"><span class="n">13</span>Skaler ve vektör potansiyel</a></li>
+    <li><a href="#s14"><span class="n">14</span>Ayar serbestliği</a></li>
+    <li><a href="#s15"><span class="n">15</span>Potansiyeller için dalga denklemi</a></li>
+    <li><a href="#ekA"><span class="n">A</span>Formül kartı</a></li>
+    <li><a href="#ekB"><span class="n">B</span>Türetme iskeletleri</a></li>
+    <li><a href="#ekC"><span class="n">C</span>Karışmasın: aynı harf, farklı anlam</a></li>
+    <li><a href="#ekD"><span class="n">D</span>Sembol sözlüğü</a></li>
+    <li><a href="#ekE"><span class="n">E</span>Kendini test et</a></li>
+    <li><a href="#ekF"><span class="n">F</span>Terimler: Türkçe–İngilizce</a></li>
   </ol>
 </nav>
 
@@ -509,67 +647,180 @@ window.MathJax = {
 <section id="s1">
   <div class="sec-head">
     <span class="num">1</span>
-    <h2>Dalga denkleminin türetilmesi <span class="en">wave equation</span></h2>
-    <span class="stamp">ilk parça 0:00 – 0:06</span>
+    <h2>Maxwell denklemleri ve harfler <span class="en">Maxwell's equations</span></h2>
   </div>
-  <p>Boş uzayda, serbest yük ve akım olmadan <span class="en">no free charges, no free currents</span> Maxwell denklemleri:</p>
-  <div class="eq">\[ \nabla\cdot\mathbf E = 0, \qquad \nabla\cdot\mathbf B = 0, \qquad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t}, \qquad \nabla\times\mathbf B = \mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t} \]</div>
-  <p>Faraday yasasının <span class="en">Faraday's law</span> curl'ü alınıyor. Sağ tarafta uzay türevi ile zaman türevi yer değiştirebiliyor, \(\nabla\times\mathbf B\) yerine Ampère–Maxwell yasası <span class="en">Ampère–Maxwell law</span> konuyor. \(\mu_0\varepsilon_0\) sabit olduğu için türevin dışına çıkıyor ve türevin türevi ikinci türev oluyor:</p>
-  <div class="eq">\[ \nabla\times(\nabla\times\mathbf E) = -\frac{\partial}{\partial t}\left(\nabla\times\mathbf B\right) = -\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2} \]</div>
-
-  <h3>Sol taraf: BAC-CAB kuralı <span class="en">vector triple product</span></h3>
-  <p>Hoca sınıfa curl'ün curl'ünün neye eşit olduğunu sordu, cevap "Laplasyan" geldi. Hoca önce vektör özdeşliğini istedi:</p>
-  <div class="eq">\[ \mathbf A\times(\mathbf B\times\mathbf C) = \mathbf B\,(\mathbf A\cdot\mathbf C) - \mathbf C\,(\mathbf A\cdot\mathbf B) \]</div>
-  <p>\(\mathbf A = \mathbf B = \nabla\) ve \(\mathbf C = \mathbf E\) konuyor. Sıradan vektörlerde \(\mathbf C(\mathbf A\cdot\mathbf B)\) ile \((\mathbf A\cdot\mathbf B)\mathbf C\) aynı şey, çünkü \(\mathbf A\cdot\mathbf B\) sadece bir sayı. Operatörde öyle değil: \(\nabla\) sağındakine etki ettiği için \(\mathbf E\) en sağda durmak zorunda.</p>
-  <div class="eq">\[ \nabla\times(\nabla\times\mathbf E) = \nabla(\nabla\cdot\mathbf E) - (\nabla\cdot\nabla)\,\mathbf E = \nabla(\nabla\cdot\mathbf E) - \nabla^2\mathbf E \]</div>
-  <p>İlk terim Gauss yasasından <span class="en">Gauss's law</span> sıfır. \(\nabla\cdot\nabla\) Kartezyende açılınca çapraz terimler \(\hat x\cdot\hat y = 0\) olduğu için düşüyor, \(\hat x\cdot\hat x = 1\) kalıyor:</p>
-  <div class="eq">\[ \nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} \]</div>
-  <p>Buna Laplasyan <span class="en">Laplacian, nabla squared</span> deniyor. Sonuç:</p>
-  <div class="eq">\[ \boxed{\;\nabla^2\mathbf E = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf E}{\partial t^2}, \qquad \nabla^2\mathbf B = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf B}{\partial t^2}\;} \]</div>
-  <p>\(\mathbf B\) için aynı yol Ampère–Maxwell yasasının curl'ünü alarak çıkıyor.</p>
-
-  <div class="err">
-    <span class="label">Transkriptte · nokta, çarpı değil</span>
-    <p>Transkriptte "i cross i = 1" geçiyor. Birim vektörün kendisiyle çarpı çarpımı sıfır. 1 veren nokta çarpım: \(\hat x\cdot\hat x = 1\), \(\hat x\cdot\hat y = 0\).</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Her şey dört denklemden çıkıyor. Önce hangi harfin ne olduğunu ve hangi denklemin ne söylediğini sabitliyoruz; bu haftanın geri kalanı bu dört denklemin birkaç kombinasyonu.</p>
   </div>
-  <p>Hocanın notu: Kartezyende \(\nabla^2\mathbf E\) her bileşenin ayrı Laplasyanı. Küresel ve silindirik koordinatta <span class="en">spherical, cylindrical coordinates</span> ifade çok daha karmaşık. <span class="extra">derste yok</span> Sebebi birim vektörlerin de konumla değişmesi. O koordinatlarda \(\nabla^2\mathbf E \equiv \nabla(\nabla\cdot\mathbf E) - \nabla\times(\nabla\times\mathbf E)\) tanımından gitmek gerekiyor.</p>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Ad</th><th>Maddede</th><th>Boşlukta</th><th>Ne söylüyor</th></tr></thead>
+      <tbody>
+        <tr><td>Gauss yasası <span class="en">Gauss's law</span></td><td>\(\nabla\cdot\mathbf D=\rho_f\)</td><td>\(\nabla\cdot\mathbf E=\rho/\varepsilon_0\)</td><td>Elektrik alan çizgileri yükten çıkar, yükte biter.</td></tr>
+        <tr><td>Manyetik Gauss <span class="en">no magnetic monopoles</span></td><td>\(\nabla\cdot\mathbf B=0\)</td><td>aynı</td><td>Manyetik yük yok; \(\mathbf B\) çizgileri kapalı.</td></tr>
+        <tr><td>Faraday yasası <span class="en">Faraday's law</span></td><td>\(\nabla\times\mathbf E=-\partial_t\mathbf B\)</td><td>aynı</td><td>Zamanla değişen \(\mathbf B\), etrafında dönen bir \(\mathbf E\) üretir.</td></tr>
+        <tr><td>Ampère–Maxwell <span class="en">Ampère–Maxwell law</span></td><td>\(\nabla\times\mathbf H=\mathbf J_f+\partial_t\mathbf D\)</td><td>\(\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\,\partial_t\mathbf E\)</td><td>Akım ve zamanla değişen \(\mathbf E\), etrafında dönen bir \(\mathbf B\) üretir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Neden dört alan var?</h3>
+  <p>\(\mathbf E\) ve \(\mathbf B\) asıl alanlar: bir yüke etki eden kuvvet \(\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)\) bunlardan hesaplanıyor. \(\mathbf D\) ve \(\mathbf H\) ise maddenin tepkisini içine almış yardımcı alanlar. Madde içinde atomlar kutuplanıyor (polarizasyon \(\mathbf P\), 2. ve 4. hafta) ve mıknatıslanıyor (\(\mathbf M\)):</p>
+  <div class="eq">\[ \mathbf D=\varepsilon_0\mathbf E+\mathbf P,\qquad \mathbf H=\frac{\mathbf B}{\mu_0}-\mathbf M \]</div>
+  <p>Doğrusal, izotrop, homojen bir ortamda <span class="en">linear, isotropic, homogeneous</span> bu tepki alanla orantılı, ve her şey iki sayıya iniyor:</p>
+  <div class="eq">\[ \mathbf D=\varepsilon\mathbf E=\varepsilon_0\varepsilon_r\mathbf E,\qquad \mathbf B=\mu\mathbf H=\mu_0\mu_r\mathbf H \]</div>
+  <p>Bu hafta “boş uzay” dediğimizde \(\rho=0\), \(\mathbf J=0\), \(\varepsilon=\varepsilon_0\), \(\mu=\mu_0\) demek. “Dielektrik ortam” dediğimizde yine yük ve akım yok ama \(\varepsilon\) ve \(\mu\) vakumdakinden farklı.</p>
+  <p>Ampère–Maxwell yasasındaki \(\partial_t\mathbf D\) terimine yer değiştirme akımı <span class="en">displacement current</span> deniyor. Maxwell'in eklediği terim bu, ve dalga onun sayesinde var: Bölüm 2'de \(\mathbf E\)'nin zamandaki ikinci türevi tam olarak buradan geliyor.</p>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\mathbf E\)</td><td>elektrik alan <span class="en">electric field</span><span class="nm">Birim yüke etki eden kuvvet.</span></td><td>V/m = N/C</td></tr>
+        <tr><td>\(\mathbf B\)</td><td>manyetik alan, manyetik akı yoğunluğu <span class="en">magnetic field, flux density</span></td><td>T = N/(A·m)</td></tr>
+        <tr><td>\(\mathbf D\)</td><td>elektrik yer değiştirme <span class="en">electric displacement</span><span class="nm">Adı Maxwell'in “yer değiştirme akımı”ndan; içinde maddenin kutuplanması \(\mathbf P\) var.</span></td><td>C/m²</td></tr>
+        <tr><td>\(\mathbf H\)</td><td>manyetik alan şiddeti <span class="en">H-field</span><span class="nm">Bazı kitaplar buna “manyetik alan” diyor; derste ve bu sayfada manyetik alan \(\mathbf B\).</span></td><td>A/m</td></tr>
+        <tr><td>\(\rho_f,\ \mathbf J_f\)</td><td>serbest yük ve akım yoğunluğu<span class="nm">f: <i>free</i>. Maddenin kendi bağlı yükleri değil, dışarıdan koyduğumuz ya da serbestçe akan.</span></td><td>C/m³, A/m²</td></tr>
+        <tr><td>\(\varepsilon_0\)</td><td>vakumun elektrik geçirgenliği <span class="en">vacuum permittivity</span><span class="nm">0 alt indisi her yerde “vakum” demek. \(8.854\times10^{-12}\).</span></td><td>F/m = C²/(N·m²)</td></tr>
+        <tr><td>\(\mu_0\)</td><td>vakumun manyetik geçirgenliği <span class="en">vacuum permeability</span><span class="nm">\(\approx4\pi\times10^{-7}\approx1.257\times10^{-6}\).</span></td><td>H/m = N/A²</td></tr>
+        <tr><td>\(\varepsilon,\ \mu\)</td><td>ortamın mutlak geçirgenlikleri<span class="nm">\(\varepsilon=\varepsilon_0\varepsilon_r\), \(\mu=\mu_0\mu_r\).</span></td><td>F/m, H/m</td></tr>
+        <tr><td>\(\varepsilon_r,\ \mu_r\)</td><td>bağıl geçirgenlikler <span class="en">relative permittivity, permeability</span><span class="nm">r: <i>relative</i>, vakumun kaç katı. \(\varepsilon_r\)'ye dielektrik sabiti ya da (frekansa bağlıysa) dielektrik fonksiyon da deniyor.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\mathbf P,\ \mathbf M\)</td><td>polarizasyon ve mıknatıslanma yoğunluğu<span class="nm">Birim hacimdeki dipol momenti.</span></td><td>C/m², A/m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> Dört denklem, hem maddede hem boşlukta. \(\mathbf D=\varepsilon\mathbf E\), \(\mathbf B=\mu\mathbf H\), \(\varepsilon=\varepsilon_0\varepsilon_r\).</li>
+      <li><b>Bil</b> Her denklemin adı ve ne söylediği. Bölüm 12'de her biri bir sınır koşulu veriyor.</li>
+      <li><b>Sık hata</b> \(\nabla\times\mathbf B\)'ye sadece \(\mu_0\mathbf J\) yazıp yer değiştirme akımını unutmak. O terim olmadan dalga denklemi çıkmıyor.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 2 -->
 <section id="s2">
   <div class="sec-head">
     <span class="num">2</span>
-    <h2>Kaç koşul gerekiyor? <span class="en">boundary and initial conditions</span></h2>
-    <span class="stamp">kayıt 0:00 – 0:12</span>
+    <h2>Dalga denkleminin türetilmesi <span class="en">wave equation</span></h2>
   </div>
-  <p>Ders Poisson denklemiyle <span class="en">Poisson equation</span> açıldı (transkriptte "person equation"): sınırlarda yük varsa herhangi bir noktadaki potansiyeli bulmak için Poisson denklemi çözülüyor. Aynı Laplasyan yapısı kararlı durumdaki sıcaklık dağılımında da var. Bu bağlantı Bölüm 13'te kapanıyor.</p>
-  <p>Ardından hocanın sorusu: dalga denklemini çözmek için kaç sınır ya da başlangıç koşulu lazım? Denklem \(x\), \(y\) ve \(z\)'de ikinci mertebeden, her yön için 2 sınır koşulu, toplam 6. Zamanda da ikinci mertebeden, 2 başlangıç koşulu. Kâğıt üzerinde 8 koşul.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Faraday ile Ampère–Maxwell'i birbirine sokup \(\mathbf B\)'yi yok ediyoruz. Geriye sadece \(\mathbf E\)'yi içeren bir denklem kalıyor: dalga denklemi. Hızı da denklemin katsayısından okuyoruz.</p>
+  </div>
+  <p>Boş uzay: \(\rho=0\), \(\mathbf J=0\). Maxwell denklemleri:</p>
+  <div class="eq">\[ \nabla\cdot\mathbf E = 0, \qquad \nabla\cdot\mathbf B = 0, \qquad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t}, \qquad \nabla\times\mathbf B = \mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t} \]</div>
+  <ol class="steps">
+    <li>Faraday yasasının iki tarafının rotasyonelini <span class="en">curl</span> al. Uzay türevi ile zaman türevinin sırası değişebiliyor:
+      <div class="eq">\[ \nabla\times(\nabla\times\mathbf E) = -\frac{\partial}{\partial t}\left(\nabla\times\mathbf B\right) \]</div></li>
+    <li>Sağ tarafta \(\nabla\times\mathbf B\) yerine Ampère–Maxwell'i koy. \(\mu_0\varepsilon_0\) sabit, türevin dışına çıkıyor ve iki zaman türevi birleşiyor:
+      <div class="eq">\[ \nabla\times(\nabla\times\mathbf E) = -\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2} \]</div></li>
+    <li>Sol tarafa BAC-CAB kuralı <span class="en">vector triple product</span>: \(\mathbf A\times(\mathbf B\times\mathbf C)=\mathbf B(\mathbf A\cdot\mathbf C)-\mathbf C(\mathbf A\cdot\mathbf B)\). \(\mathbf A=\mathbf B=\nabla\), \(\mathbf C=\mathbf E\) koy. \(\nabla\) sağındakine etki ettiği için \(\mathbf E\) en sağda durmalı:
+      <div class="eq">\[ \nabla\times(\nabla\times\mathbf E) = \nabla(\nabla\cdot\mathbf E) - \nabla^2\mathbf E \]</div></li>
+    <li>Gauss yasası: \(\nabla\cdot\mathbf E=0\). İlk terim düşüyor ve iki taraf eşitlenince:
+      <div class="eq">\[ \boxed{\;\nabla^2\mathbf E = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf E}{\partial t^2}, \qquad \nabla^2\mathbf B = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf B}{\partial t^2}\;} \]</div>
+      \(\mathbf B\) için aynı yol: Ampère–Maxwell'in rotasyoneli, sağa Faraday, sola BAC-CAB ve \(\nabla\cdot\mathbf B=0\).</li>
+  </ol>
+  <p>\(\nabla^2\) Laplasyan <span class="en">Laplacian</span>. Kartezyende \(\nabla\cdot\nabla\) açılınca \(\hat x\cdot\hat y=0\) olduğu için çapraz terimler düşüyor:</p>
+  <div class="eq">\[ \nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} \]</div>
+  <h3>Hızı katsayıdan oku</h3>
+  <p>Tek boyutlu dalga denkleminin genel hali \(\partial_z^2f=\frac1{v^2}\partial_t^2f\) ve çözümleri \(f(z\mp vt)\), yani \(v\) hızıyla kayan bir şekil. Bizim denklemde \(\partial_t^2\)'nin önündeki katsayı \(\mu_0\varepsilon_0\), o halde \(1/v^2=\mu_0\varepsilon_0\):</p>
+  <div class="eq">\[ v=\frac{1}{\sqrt{\mu_0\varepsilon_0}}=c \]</div>
+  <p>Sayısı Bölüm 5'te. Kartezyende \(\nabla^2\mathbf E\) her bileşenin ayrı Laplasyanı. <span class="extra">derste yok</span> Küresel ve silindirik koordinatta birim vektörler de konumla değiştiği için öyle değil; orada \(\nabla^2\mathbf E\equiv\nabla(\nabla\cdot\mathbf E)-\nabla\times(\nabla\times\mathbf E)\) tanımından gitmek gerekiyor.</p>
 
-  <h3>Bileşenler bağımsız değil</h3>
-  <p>\(\mathbf E\) ve \(\mathbf B\) için iki dalga denklemi var ama bunlar birbirinden bağımsız çözülemiyor. Hocanın tahtaya yazdığı örnek:</p>
-  <div class="eq">\[ \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = 0 \]</div>
-  <p>\(B_x\) ve \(B_y\) bulunursa \(B_z\) bu denklemden belirleniyor. Aynısı \(\mathbf E\) için Gauss yasasıyla geçerli. Faraday yasası da \(\mathbf E\) ile \(\mathbf B\)'yi bağlıyor, \(\mathbf E\) bulununca \(\mathbf B\) kendiliğinden geliyor. Dalga denklemini sağlayan her çözüm Maxwell denklemlerini de sağlamak zorunda.</p>
+  <div class="err">
+    <span class="label">Dikkat · nokta mı çarpı mı</span>
+    <p>\(\hat x\cdot\hat x=1\) ve \(\hat x\cdot\hat y=0\): nokta çarpım. Çarpı çarpımda tersi: \(\hat x\times\hat x=0\), \(\hat x\times\hat y=\hat z\). Laplasyanı açarken nokta çarpım kullanılıyor.</p>
+    <p>4. adımda \(\nabla\cdot\mathbf E=0\) kullandık. Bu, yük yokken ve ortam homojenken doğru. \(\varepsilon\) konumla sıçrıyorsa, örneğin 9. haftadaki metal–dielektrik ara yüzünde, \(\nabla\cdot\mathbf E\) ara yüzde sıfır değil. O yüzden 9. haftada iki bölge ayrı ayrı çözülüp sınır koşullarıyla birleştiriliyor.</p>
+  </div>
 
-  <h3>Boş uzayda iki uzay koşulu</h3>
-  <p>Hocanın vardığı sonuç: pratikte 2 sınır ve 2 başlangıç koşulu yeterli. Uzay koşulları şunlar. Birincisi alan sonsuzda ıraksamamalı. İkincisi Sommerfeld ışıma koşulu <span class="en">Sommerfeld radiation condition</span>: kaynaktan ışınan enerji sonsuza gider, sonsuzdan ortama enerji gelmez.</p>
-  <p>Transkriptte formül okunmuyor. Standart hali, \(e^{-i\omega t}\) konvansiyonunda bir alan bileşeni \(u\) için:</p>
-  <div class="eq">\[ \lim_{r\to\infty} r\left(\frac{\partial u}{\partial r} - iku\right) = 0 \]</div>
-  <p>Bu koşul giden küresel dalgayı \(e^{ikr}/r\) tutuyor, gelen \(e^{-ikr}/r\)'yi eliyor <span class="en">outgoing vs incoming spherical wave</span>. Hoca bunun Helmholtz denklemini <span class="en">Helmholtz equation</span> çözerken gerekeceğini söyledi. Transkriptte "hand-most equation" diye geçiyor.</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\nabla\)</td><td>nabla, del<span class="nm">\(\hat x\partial_x+\hat y\partial_y+\hat z\partial_z\). Tek başına bir vektör operatörü.</span></td><td>1/m</td></tr>
+        <tr><td>\(\nabla\cdot\mathbf E\)</td><td>diverjans <span class="en">divergence</span><span class="nm">Sonuç skaler. Bir noktadan ne kadar alan “çıktığı”.</span></td><td></td></tr>
+        <tr><td>\(\nabla\times\mathbf E\)</td><td>rotasyonel <span class="en">curl</span><span class="nm">Sonuç vektör. Alanın bir nokta etrafında ne kadar “döndüğü”.</span></td><td></td></tr>
+        <tr><td>\(\nabla f\)</td><td>gradyan <span class="en">gradient</span><span class="nm">Skaler bir fonksiyondan vektör: en hızlı artış yönü.</span></td><td></td></tr>
+        <tr><td>\(\nabla^2\)</td><td>Laplasyan <span class="en">Laplacian, “del squared”</span><span class="nm">\(\nabla\cdot\nabla\), ikinci türevlerin toplamı.</span></td><td>1/m²</td></tr>
+        <tr><td>\(\partial_t\)</td><td>\(\partial/\partial t\)'nin kısa yazımı</td><td>1/s</td></tr>
+        <tr><td>\(c\)</td><td>ışık hızı <span class="en">speed of light</span><span class="nm">Latince <i>celeritas</i>, hız.</span></td><td>m/s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
 
-  <h3>Başlangıç koşulları <span class="en">initial conditions</span></h3>
-  <p>\(t = 0\)'da \(\mathbf E(\mathbf r, 0)\) ve \(\mathbf B(\mathbf r, 0)\) veriliyor. Hocanın alternatifi \(\mathbf E(\mathbf r, 0)\) ile \(\partial\mathbf E/\partial t\,|_{t=0}\): alan başlangıçta hangi yöne ve ne hızla değişiyor.</p>
-  <p><span class="extra">derste yok</span> İki seçenek aslında aynı bilgiyi taşıyor. Ampère–Maxwell yasasından \(\partial\mathbf E/\partial t = c^2\,\nabla\times\mathbf B\), yani \(t = 0\)'da \(\mathbf B\)'yi bilmek \(\partial\mathbf E/\partial t\)'yi bilmek demek.</p>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> Dört adım: Faraday'ın rotasyoneli, Ampère–Maxwell'i yerine koy, BAC-CAB, Gauss. Bu türetme 5. ve 9. haftada da aynen kullanılıyor.</li>
+      <li><b>Ezber</b> \(\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E\) ve \(c=1/\sqrt{\mu_0\varepsilon_0}\).</li>
+      <li><b>Sık hata</b> BAC-CAB'de \(\mathbf E\)'yi \(\nabla\)'nın soluna yazmak: \((\nabla\cdot\nabla)\mathbf E\) doğru, \(\mathbf E(\nabla\cdot\nabla)\) bir operatör, sayı değil.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <div class="sec-head">
     <span class="num">3</span>
-    <h2>Kavite ve modlar <span class="en">cavity modes</span></h2>
-    <span class="stamp">kayıt 0:12 – 0:14</span>
+    <h2>Kaç koşul gerekiyor? <span class="en">boundary and initial conditions</span></h2>
   </div>
-  <p>Hocanın sorusu: dalga denklemini sonsuz uzay yerine sınırlı bir bölgede, örneğin metal bir kutuda, dalga kılavuzunda <span class="en">waveguide</span> ya da kavitede <span class="en">cavity</span> çözersek ne olur? Sadece sınır koşullarını sağlayan belirli çözümler ayakta kalıyor. Bunlara özdurum <span class="en">eigenstate</span> ya da mod <span class="en">mode</span> deniyor ve her birinin kendine ait ayrık bir frekansı var. Hocanın analojisi kutudaki parçacık <span class="en">particle in a box</span>: parçacık kutuya konunca enerji seviyeleri kesikli hale geliyor.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Bir diferansiyel denklemin tek bir çözümü olması için ek bilgi gerekiyor: sınır ve başlangıç koşulları. Dalga denklemi için kaç tane gerektiğini ve bunların fiziksel olarak ne olduğunu belirliyoruz.</p>
+  </div>
+  <p>Ders Poisson denklemiyle <span class="en">Poisson equation</span> açıldı: sınırlarda yük varsa herhangi bir noktadaki potansiyel \(\nabla^2\phi=-\rho/\varepsilon_0\) çözülerek bulunuyor. Aynı Laplasyan kararlı durumdaki sıcaklık dağılımında da var. Bu denklem Bölüm 15'te dalga denkleminin statik hali olarak geri dönüyor.</p>
+  <p>Saymaca: dalga denklemi \(x\), \(y\), \(z\)'de ikinci mertebe, her yön için 2 sınır koşulu, toplam 6. Zamanda da ikinci mertebe, 2 başlangıç koşulu. Kâğıt üzerinde 8 koşul.</p>
+  <h3>Bileşenler bağımsız değil</h3>
+  <p>\(\mathbf E\) ve \(\mathbf B\) dalga denklemlerinin her bileşeni ayrı ayrı çözülemiyor, çünkü Maxwell denklemleri onları birbirine bağlıyor. Örnek:</p>
+  <div class="eq">\[ \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = 0 \]</div>
+  <p>\(B_x\) ve \(B_y\) bilinirse \(B_z\) bu denklemden geliyor. \(\mathbf E\) için Gauss yasası aynı işi yapıyor, Faraday yasası da \(\mathbf E\) bulununca \(\mathbf B\)'yi veriyor. Kural: dalga denklemini sağlayan her çözüm Maxwell denklemlerini de sağlamak zorunda; sağlamayan çözüm fiziksel değil.</p>
+  <h3>Pratikte 2 uzay, 2 zaman koşulu</h3>
+  <p>Boş uzayda iki uzay koşulu yetiyor. Birincisi: alan sonsuzda ıraksamamalı. İkincisi Sommerfeld ışıma koşulu <span class="en">Sommerfeld radiation condition</span>: kaynaktan ışınan enerji sonsuza gider, sonsuzdan geri gelmez. \(e^{-i\omega t}\) konvansiyonunda bir alan bileşeni \(u\) için:</p>
+  <div class="eq">\[ \lim_{r\to\infty} r\left(\frac{\partial u}{\partial r} - iku\right) = 0 \]</div>
+  <p>Bu koşul giden küresel dalgayı \(e^{ikr}/r\) tutuyor, gelen \(e^{-ikr}/r\)'yi eliyor <span class="en">outgoing vs incoming spherical wave</span>. Zamandan kurtulmuş dalga denklemi olan Helmholtz denklemini <span class="en">Helmholtz equation</span> (9. hafta) sonsuz uzayda çözerken gereken koşul bu.</p>
+  <p>Başlangıç koşulları <span class="en">initial conditions</span>: \(t=0\)'da \(\mathbf E(\mathbf r,0)\) ve \(\mathbf B(\mathbf r,0)\). Ya da \(\mathbf E(\mathbf r,0)\) ile \(\partial_t\mathbf E|_{t=0}\). <span class="extra">derste yok</span> İkisi aynı bilgi: Ampère–Maxwell'den \(\partial_t\mathbf E=c^2\,\nabla\times\mathbf B\).</p>
 
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\phi\)</td><td>elektrostatik potansiyel<span class="nm">Bölüm 13'te ayrıntılı.</span></td><td>V</td></tr>
+        <tr><td>\(u\)</td><td>herhangi bir alan bileşeni (\(E_x\) gibi)<span class="nm">Sadece bu bölümde. Bölüm 9'da \(u\) enerji yoğunluğu.</span></td><td>alanınki</td></tr>
+        <tr><td>\(r\)</td><td>kaynaktan uzaklık</td><td>m</td></tr>
+        <tr><td>\(k\)</td><td>dalga sayısı (Bölüm 5)</td><td>1/m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> Kâğıt üzerinde 8 koşul; Maxwell denklemleri bileşenleri bağladığı için pratikte 2 uzay + 2 başlangıç koşulu.</li>
+      <li><b>Bil</b> Sommerfeld koşulunun ne söylediği: sadece giden dalga, \(e^{ikr}/r\).</li>
+      <li><b>Sık hata</b> Bu matematiksel sınır koşullarını Bölüm 12'deki ara yüz sınır koşullarıyla karıştırmak. Burası “denklemin tek çözümü olsun”, orası “iki ortamın sınırında alan nasıl geçer”.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="num">4</span>
+    <h2>Kavite ve modlar <span class="en">cavity modes</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Dalga denklemini sonsuz uzay yerine kapalı bir bölgede çözünce sadece sınır koşullarına uyan çözümler kalıyor. Bunlar mod; her birinin ayrık bir frekansı var. 7. haftanın dalga kılavuzu bu fikrin uzantısı.</p>
+  </div>
+  <p>Metal bir kutu, dalga kılavuzu <span class="en">waveguide</span> ya da kavite <span class="en">cavity</span> içinde sadece belirli çözümler ayakta kalıyor. Bunlara özdurum <span class="en">eigenstate</span> ya da mod <span class="en">mode</span> deniyor. Dersteki benzetme kutudaki parçacık <span class="en">particle in a box</span>: kutuya konan parçacığın enerji seviyeleri kesikli hale geliyor.</p>
   <figure>
     <div class="scroll">
     <svg class="diagram" viewBox="0 0 620 262" role="img" aria-label="İki iletken duvar arasında ilk üç duran dalga modu. m eşit 1'de yarım dalga, m eşit 2'de tam dalga, m eşit 3'te bir buçuk dalga sığıyor. Hepsi duvarlarda sıfır.">
@@ -605,49 +856,85 @@ window.MathJax = {
     </div>
     <figcaption>İki iletken duvar arasındaki ilk üç mod. Düz çizgi bir andaki alan, kesik çizgi yarım periyot sonrası. Duvarlarda alan her zaman sıfır, bu yüzden aralığa sadece tam sayıda yarım dalga sığıyor.</figcaption>
   </figure>
-
-  <p><span class="extra">derste yok</span> En basit örnek \(L\) aralıklı iki mükemmel iletken duvar. Duvarlarda \(E_\parallel = 0\) olmak zorunda (Bölüm 10), bu yüzden duvarlarda sıfırlanan duran dalgalar <span class="en">standing waves</span> kalıyor:</p>
+  <p><span class="extra">derste yok</span> En basit örnek \(L\) aralıklı iki mükemmel iletken duvar. Mükemmel iletkenin içinde alan yok, duvara paralel \(\mathbf E\) sürekli olmak zorunda (Bölüm 12), o halde duvarda \(E_\parallel=0\). Duvarlarda sıfırlanan duran dalgalar <span class="en">standing waves</span> kalıyor:</p>
   <div class="eq">\[ E_m(z,t) \propto \sin(k_m z)\cos(\omega_m t), \qquad k_m L = m\pi, \qquad \omega_m = \frac{m\pi c}{L}, \qquad m = 1, 2, 3, \dots \]</div>
+  <p>Aralığa tam sayıda yarım dalga sığmalı: \(L=m\lambda_m/2\). En düşük mod \(f_1=c/2L\).</p>
 
   <div class="err">
-    <span class="label">Derste kavram karışıklığı · "ışığın kuantizasyonu"</span>
-    <p>Hoca bu sonucu "ışığın kuantizasyonu" diye sundu ve "ışığın enerjisi belirli değerler alabilir, bunlara mod denir" dedi. Kavitede ayrık olan frekanslar ve bu tamamen klasik bir özdeğer problemi <span class="en">eigenvalue problem</span>, gitar telinin harmonikleri gibi. Klasik olarak her modun enerjisi genliğe bağlı ve sürekli bir değer alabiliyor.</p>
-    <p>Enerjinin ayrık olması, yani foton kavramı, ancak her mod bir kuantum harmonik osilatör olarak kuantize edilince geliyor:</p>
+    <span class="label">Dikkat · ayrık frekans foton demek değil</span>
+    <p>Derste bu sonuç “ışığın kuantizasyonu” diye sunuldu: “ışığın enerjisi belirli değerler alabilir, bunlara mod denir”. Kavitede ayrık olan frekanslar ve bu tamamen klasik bir özdeğer problemi <span class="en">eigenvalue problem</span>, gitar telinin harmonikleri gibi. Klasik olarak her modun enerjisi genliğe bağlı ve sürekli.</p>
+    <p>Enerjinin ayrık olması, yani foton, ancak her mod bir kuantum harmonik osilatör olarak kuantize edilince geliyor:</p>
     <div class="eq">\[ E_{m,n} = \hbar\omega_m\left(n + \tfrac12\right), \qquad n = 0, 1, 2, \dots \]</div>
-    <p>Kuantum optikte ikisi birleşiyor: önce klasik modlar bulunuyor, sonra her mod kuantize ediliyor. Ama "modların ayrık olması" ile "foton" aynı şey değil.</p>
+    <p>Kuantum optikte ikisi birleşiyor: önce klasik modlar bulunuyor, sonra her mod kuantize ediliyor. Ama “modların ayrık olması” ile “foton” aynı şey değil.</p>
+  </div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(L\)</td><td>iki duvar arası uzaklık<span class="nm">Bölüm 9'da \(L\) indüktans; karıştırma.</span></td><td>m</td></tr>
+        <tr><td>\(m\)</td><td>mod numarası, 1, 2, 3, …<span class="nm">Kaç yarım dalga sığdığı. 4–5. haftada \(m\) kütle; 7. haftada TE\(_{mn}\)'deki \(m\) yine mod numarası.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(k_m,\ \omega_m\)</td><td>\(m\)'inci modun dalga sayısı ve açısal frekansı</td><td>1/m, rad/s</td></tr>
+        <tr><td>\(n\)</td><td>moddaki foton sayısı<span class="nm">Sadece bu kutuda. Bölüm 7'den sonra \(n\) kırılma indisi.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\hbar\)</td><td>indirgenmiş Planck sabiti, \(h/2\pi\)</td><td>J·s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(k_m=m\pi/L\), \(\omega_m=m\pi c/L\), \(f_1=c/2L\), \(\lambda_1=2L\).</li>
+      <li><b>Bil</b> Neden ayrık: duvarda \(E_\parallel=0\) koşulu. Ayrık frekans klasik, foton kuantum.</li>
+    </ul>
   </div>
 </section>
 
-<!-- 4 -->
-<section id="s4">
+<!-- 5 -->
+<section id="s5">
   <div class="sec-head">
-    <span class="num">4</span>
+    <span class="num">5</span>
     <h2>Düzlem dalga çözümü <span class="en">plane wave</span></h2>
-    <span class="stamp">kayıt 0:14 – 0:30</span>
   </div>
-  <p>Hoca çözüm için öneri istedi, sınıftan "üstel" cevabı geldi <span class="en">complex exponentials</span>. Genel deneme çözümü:</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Dalga denklemini en basit deneme fonksiyonuyla, kompleks üstelle çözüyoruz. Türevler çarpmaya dönüşüyor, denklem \(k\) ile \(\omega\) arasında tek bir bağıntıya iniyor ve \(\mathbf E\), \(\mathbf B\), \(\mathbf k\)'nın birbirine dik olduğu çıkıyor.</p>
+  </div>
+  <p>Deneme çözümü:</p>
   <div class="eq">\[ \mathbf E(\mathbf r, t) = \mathbf E_0\,e^{i(\mathbf k\cdot\mathbf r - \omega t)} \]</div>
-  <p>\(\mathbf k\) dalga vektörü <span class="en">wave vector</span>, yönü yayılma yönünü <span class="en">direction of propagation</span> gösteriyor. Hoca yayılma yönünü \(z\) seçti: \(\mathbf k = k\hat z\).</p>
+  <p>Fiziksel alan bunun gerçek kısmı: \(\mathrm{Re}\,\mathbf E\). Kompleks yazmamızın tek sebebi türev almanın kolaylığı. \(\mathbf E_0\) sabit bir vektör: yönü polarizasyonu <span class="en">polarization</span>, büyüklüğü genliği, kompleks fazı da başlangıç fazını veriyor. \(\mathbf k\) dalga vektörü <span class="en">wave vector</span>: yönü yayılma yönü, büyüklüğü \(k=2\pi/\lambda\).</p>
+
+  <h3>Bütün dersin anahtarı: türev çarpmaya dönüşür</h3>
+  <p>\(e^{i(\mathbf k\cdot\mathbf r-\omega t)}\)'nin her türevi aynı fonksiyonu bir sayıyla çarpıyor. Bu tablo 4., 5., 7. ve 9. haftada sürekli kullanılıyor:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>İşlem</th><th>Dönüşür</th><th>Örnek</th></tr></thead>
+    <tbody>
+      <tr><td>\(\partial/\partial t\)</td><td>\(-i\omega\)</td><td>\(\partial_t\mathbf B\to-i\omega\mathbf B\)</td></tr>
+      <tr><td>\(\partial^2/\partial t^2\)</td><td>\((-i\omega)^2=-\omega^2\)</td><td></td></tr>
+      <tr><td>\(\nabla\)</td><td>\(i\mathbf k\)</td><td>\(\partial_z\to ik_z\)</td></tr>
+      <tr><td>\(\nabla\cdot\mathbf E\)</td><td>\(i\mathbf k\cdot\mathbf E\)</td><td></td></tr>
+      <tr><td>\(\nabla\times\mathbf E\)</td><td>\(i\mathbf k\times\mathbf E\)</td><td></td></tr>
+      <tr><td>\(\nabla^2\)</td><td>\((i\mathbf k)\cdot(i\mathbf k)=-k^2\)</td><td></td></tr>
+    </tbody>
+  </table></div>
 
   <h3>E neden yayılma yönüne dik</h3>
-  <p>Hoca "elektrik alan yayılma yönüne dik olmalı" deyip polarizasyonu <span class="en">polarization</span> \(xy\) düzlemine koydu ve eksenleri döndürerek \(x\)'e hizaladı. Sebebi Gauss yasası. Düzlem dalgada her \(\nabla\) bir \(i\mathbf k\) indiriyor:</p>
-  <div class="eq">\[ \nabla\cdot\mathbf E = i\mathbf k\cdot\mathbf E_0\,e^{i(\mathbf k\cdot\mathbf r-\omega t)} = 0 \;\Rightarrow\; \mathbf k\cdot\mathbf E_0 = 0 \]</div>
+  <p>Gauss yasası: \(\nabla\cdot\mathbf E=i\mathbf k\cdot\mathbf E_0\,e^{i(\dots)}=0\), o halde \(\mathbf k\cdot\mathbf E_0=0\). Yayılma yönünü \(z\) seçip (\(\mathbf k=k\hat z\)) eksenleri \(\mathbf E\)'yi \(x\)'e hizalayacak şekilde döndürünce:</p>
   <div class="eq">\[ \mathbf E = E_0\,e^{i(kz-\omega t)}\,\hat x \]</div>
 
   <h3>Dispersiyon bağıntısı <span class="en">dispersion relation</span></h3>
-  <p>Alan sadece \(z\)'ye bağlı, Laplasyandan sadece \(\partial^2/\partial z^2\) kalıyor. Her \(z\) türevi bir \(ik\) indiriyor, iki türev \((ik)^2 = -k^2\). Zamanda her türev \(-i\omega\), iki türev \((-i\omega)^2 = -\omega^2\):</p>
-  <div class="eq">\[ -k^2\,E_0\,e^{i(kz-\omega t)}\,\hat x = -\mu_0\varepsilon_0\,\omega^2\,E_0\,e^{i(kz-\omega t)}\,\hat x \]</div>
-  <p>Üstel ve \(E_0\) sıfır olamaz, yoksa alan yok. Geriye kalan:</p>
-  <div class="eq">\[ \boxed{\;k^2 = \omega^2\mu_0\varepsilon_0, \qquad v_p = \frac{\omega}{k} = \frac{1}{\sqrt{\mu_0\varepsilon_0}}\;} \]</div>
-  <p>\(\omega/k\) faz hızı <span class="en">phase velocity</span>. Hocanın sayısal kontrolü:</p>
-  <div class="eq">\[ \mu_0\varepsilon_0 = \left(1.257\times10^{-6}\ \tfrac{\mathrm N}{\mathrm A^2}\right)\left(8.854\times10^{-12}\ \tfrac{\mathrm C^2}{\mathrm{N\,m^2}}\right) = 1.113\times10^{-17}\ \tfrac{\mathrm s^2}{\mathrm m^2} \;\Rightarrow\; v_p = 2.998\times10^{8}\ \tfrac{\mathrm m}{\mathrm s} = c \]</div>
-  <p>Birim kontrolünde \(1\ \mathrm A = 1\ \mathrm{C/s}\) kullanılıyor: \(\mathrm{N\,s^2/C^2}\times\mathrm{C^2/(N\,m^2)} = \mathrm{s^2/m^2}\), karekökün tersi m/s. Transkriptte kaba mertebe olarak "\(10^{-18}\)'in karekökü \(10^{-9}\)" geçiyor. Mantisler de girince \(\sqrt{11.13} \approx 3.34\) çıkıyor ve sonuç tam \(c\)'ye oturuyor.</p>
+  <p>Dalga denklemine koy. Sol taraf \(\nabla^2\to-k^2\), sağ taraf \(\partial_t^2\to-\omega^2\):</p>
+  <div class="eq">\[ -k^2\,\mathbf E = -\mu_0\varepsilon_0\,\omega^2\,\mathbf E \]</div>
+  <p>\(\mathbf E\) sıfır olamaz (alan yok demek), o halde:</p>
+  <div class="eq">\[ \boxed{\;k^2 = \mu_0\varepsilon_0\,\omega^2 = \frac{\omega^2}{c^2}, \qquad v_p = \frac{\omega}{k} = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = c\;} \]</div>
+  <p>“Dispersiyon bağıntısı” \(\omega\) ile \(k\) arasındaki bağıntının adı. \(\omega/k\) faz hızı <span class="en">phase velocity</span>, sabit fazlı bir noktanın hızı (1. hafta). Sayısal kontrol, \(1\ \mathrm A=1\ \mathrm{C/s}\) ile:</p>
+  <div class="eq">\[ \mu_0\varepsilon_0 = \left(1.257\times10^{-6}\ \tfrac{\mathrm N}{\mathrm A^2}\right)\left(8.854\times10^{-12}\ \tfrac{\mathrm C^2}{\mathrm{N\,m^2}}\right) = 1.113\times10^{-17}\ \tfrac{\mathrm s^2}{\mathrm m^2} \;\Rightarrow\; v_p = 2.998\times10^{8}\ \tfrac{\mathrm m}{\mathrm s} \]</div>
 
   <h3>Manyetik alan <span class="extra">derste yok</span></h3>
-  <p>\(\mathbf B\) Faraday yasasından geliyor. \(\nabla\times\mathbf E = ikE_0\,e^{i(kz-\omega t)}\,\hat y\) ve \(-\partial\mathbf B/\partial t = i\omega\mathbf B\):</p>
+  <p>Faraday: \(\nabla\times\mathbf E=-\partial_t\mathbf B\) iki tarafta da tabloyu uygula: \(i\mathbf k\times\mathbf E=i\omega\mathbf B\).</p>
   <div class="eq">\[ \mathbf B = \frac{1}{\omega}\,\mathbf k\times\mathbf E = \frac{E_0}{c}\,e^{i(kz-\omega t)}\,\hat y \]</div>
-  <p>\(\mathbf E\), \(\mathbf B\) ve \(\mathbf k\) karşılıklı dik, \(\mathbf E\) ile \(\mathbf B\) aynı fazda ve \(|\mathbf B| = |\mathbf E|/c\). Böyle dalgaya enine dalga <span class="en">transverse wave</span> deniyor. Bölüm 8'deki eşbölüşüm bu orandan geliyor.</p>
-
+  <p>\(\mathbf E\), \(\mathbf B\), \(\mathbf k\) karşılıklı dik, \(\mathbf E\) ile \(\mathbf B\) aynı fazda ve \(|\mathbf B|=|\mathbf E|/c\). Böyle dalgaya enine dalga <span class="en">transverse wave</span> deniyor. Sıra: \(\mathbf E\times\mathbf B\) yayılma yönünü gösteriyor (Bölüm 11).</p>
   <figure>
     <div class="scroll">
     <svg class="diagram" viewBox="0 0 620 240" role="img" aria-label="Düzlem dalganın eğik izdüşümü. Elektrik alan dikey x ekseninde, manyetik alan çapraz y ekseninde, ikisi aynı fazda sinüs eğrileri olarak z yönünde ilerliyor.">
@@ -677,48 +964,149 @@ window.MathJax = {
     </div>
     <figcaption>\(\mathbf E\) (mavi) \(x\) yönünde, \(\mathbf B\) (turuncu) \(y\) yönünde, ikisi aynı fazda ve dalga \(z\) yönünde ilerliyor. \(\mathbf B\) görünsün diye ölçeklendi, gerçekte \(|\mathbf B| = |\mathbf E|/c\).</figcaption>
   </figure>
+  <h3>Neden “düzlem” dalga</h3>
+  <p>Faz \(kz-\omega t\). Belirli bir anda faz sadece \(z\)'ye bağlı, yani \(z=\) sabit düzlemlerinin her noktasında aynı. Sabit fazlı yüzeyler, dalga cepheleri <span class="en">wavefronts</span>, yayılma yönüne dik düzlemler.</p>
 
-  <h3>Neden "düzlem" dalga</h3>
-  <p>Faz \(kz - \omega t\). Belirli bir anda faz sadece \(z\)'ye bağlı, yani \(z = \text{sabit}\) düzlemlerinin her noktasında faz aynı. Sabit faz yüzeyleri <span class="en">wavefronts, surfaces of constant phase</span> yayılma yönüne dik düzlemler.</p>
-</section>
-
-<!-- 5 -->
-<section id="s5">
-  <div class="sec-head">
-    <span class="num">5</span>
-    <h2>Düzlem dalga fiziksel değil <span class="en">superposition</span></h2>
-    <span class="stamp">kayıt 0:30 – 0:37</span>
+  <div class="err">
+    <span class="label">Dikkat · işaret konvansiyonu</span>
+    <p>Bu derste zaman bağımlılığı \(e^{-i\omega t}\), yani \(\partial_t\to-i\omega\). Mühendislik kitaplarının çoğu \(e^{+j\omega t}\) kullanıyor; orada \(\partial_t\to+j\omega\) ve kompleks kırılma indisi \(n-j\kappa\) diye yazılıyor. İki konvansiyon aynı fiziği veriyor ama bir hesabın içinde karıştırılırsa işaretler bozuluyor. Kitaptan formül alırken önce hangi konvansiyonu kullandığına bak.</p>
   </div>
-  <p>Hocanın sorusu: doğada düzlem dalga var mı? Cevap hayır, düzlem dalga bir idealizasyon <span class="en">idealization</span>. Sonsuz büyüklükteki düzlemler üzerinde sonsuza uzanıyor. Enerji yoğunluğu her yerde sonlu ama tüm uzaya integrali sonsuz, yani sonsuz enerji taşıyor. Sonsuzda sönmediği için Bölüm 2'deki sınır koşulunu da sağlamıyor.</p>
-  <p>Buna karşın baz fonksiyonları <span class="en">basis functions</span> olarak çok kullanışlı. Dalga denklemi lineer, çözümlerin toplamı da çözüm. Her fiziksel dalga paketi <span class="en">wave packet</span> düzlem dalgaların süperpozisyonu olarak yazılabiliyor. Bu bir Fourier integrali <span class="en">Fourier expansion</span>:</p>
-  <div class="eq">\[ \mathbf E(\mathbf r, t) = \int \tilde{\mathbf E}(\mathbf k)\,e^{i(\mathbf k\cdot\mathbf r - \omega(\mathbf k)\,t)}\,d^3k, \qquad \omega = c\,|\mathbf k| \]</div>
-  <p>Tek bir düzlem dalga fiziksel değil. Sonlu bir bölgede yoğunlaşan ve sonsuzda sönen bir paket oluşturacak şekilde toplanınca fiziksel oluyor.</p>
-  <p>Hoca Türkçe olarak kuantum mekaniğindeki karşılığını anlattı: dalga fonksiyonunu düzlem dalgalarla ya da enerji özdurumlarıyla açıyoruz <span class="en">expand</span>. Tek tek fiziksel olmayan fonksiyonlar toplam halinde fiziksel durumu veriyor.</p>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\mathbf E_0\)</td><td>kompleks genlik vektörü<span class="nm">0 burada “başlangıçtaki, sabit” demek; vakum anlamında değil.</span></td><td>V/m</td></tr>
+        <tr><td>\(\mathbf k\)</td><td>dalga vektörü <span class="en">wave vector</span></td><td>rad/m</td></tr>
+        <tr><td>\(k\)</td><td>dalga sayısı <span class="en">wave number</span><span class="nm">\(k=|\mathbf k|=2\pi/\lambda\): birim uzunluktaki faz.</span></td><td>rad/m</td></tr>
+        <tr><td>\(\omega\)</td><td>açısal frekans <span class="en">angular frequency</span><span class="nm">\(\omega=2\pi f=2\pi/T\): birim zamandaki faz.</span></td><td>rad/s</td></tr>
+        <tr><td>\(f,\ T\)</td><td>frekans ve periyot<span class="nm">4. haftada \(f\) osilatör gücü; karıştırma.</span></td><td>Hz, s</td></tr>
+        <tr><td>\(\lambda\)</td><td>dalga boyu <span class="en">wavelength</span><span class="nm">Bölüm 14'te \(\lambda\) ayar fonksiyonu.</span></td><td>m</td></tr>
+        <tr><td>\(v_p\)</td><td>faz hızı<span class="nm">p: <i>phase</i>. Grup hızı \(v_g=d\omega/dk\) (1. hafta).</span></td><td>m/s</td></tr>
+        <tr><td>\(\hat x,\hat y,\hat z\)</td><td>birim vektörler<span class="nm">Şapka: boyu 1 olan yön vektörü.</span></td><td>birimsiz</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(\partial_t\to-i\omega\), \(\nabla\to i\mathbf k\). \(k=\omega/c\). \(\mathbf B=\mathbf k\times\mathbf E/\omega\), \(|\mathbf B|=|\mathbf E|/c\).</li>
+      <li><b>Türet</b> Deneme çözümünü dalga denklemine koyup dispersiyonu bul; Gauss'tan \(\mathbf k\cdot\mathbf E_0=0\); Faraday'dan \(\mathbf B\).</li>
+      <li><b>Sık hata</b> \((-i\omega)^2\)'yi \(+\omega^2\) yazmak. \(i^2=-1\).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 6 -->
 <section id="s6">
   <div class="sec-head">
     <span class="num">6</span>
-    <h2>Dielektrik ortam <span class="en">dielectric medium</span></h2>
-    <span class="stamp">kayıt 0:38 – 0:45</span>
+    <h2>Düzlem dalga fiziksel değil <span class="en">superposition</span></h2>
   </div>
-  <p>Boş uzay yerine dielektrik bir ortam, yine serbest yük ve akım yok. Ortam lineer, izotrop ve homojen <span class="en">linear, isotropic, homogeneous</span>: \(\mathbf D = \varepsilon\mathbf E\), \(\mathbf B = \mu\mathbf H\).</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Düzlem dalga doğada yok ama her gerçek dalga düzlem dalgaların toplamı. Neden fiziksel olmadığını ve neden yine de her yerde kullandığımızı ayırıyoruz.</p>
+  </div>
+  <p>Düzlem dalga bir idealizasyon <span class="en">idealization</span>: sonsuz büyüklükte düzlemler üzerinde sonsuza uzanıyor. Enerji yoğunluğu her yerde sonlu, ama tüm uzaya integrali sonsuz; yani sonsuz enerji taşıyor. Sonsuzda sönmediği için Bölüm 3'teki “sonsuzda ıraksamamalı, sönmeli” koşulunu da sağlamıyor.</p>
+  <p>Buna karşın baz fonksiyonu <span class="en">basis function</span> olarak çok kullanışlı. Dalga denklemi doğrusal, çözümlerin toplamı da çözüm. Her fiziksel dalga paketi <span class="en">wave packet</span> düzlem dalgaların toplamı, yani bir Fourier integrali <span class="en">Fourier expansion</span>:</p>
+  <div class="eq">\[ \mathbf E(\mathbf r, t) = \int \tilde{\mathbf E}(\mathbf k)\,e^{i(\mathbf k\cdot\mathbf r - \omega(\mathbf k)\,t)}\,d^3k, \qquad \omega = c\,|\mathbf k| \]</div>
+  <p>Sonlu bir bölgede toplanan ve sonsuzda sönen bir paket oluşturacak şekilde toplanınca fiziksel oluyor. Kuantum mekaniğindeki karşılığı aynı: dalga fonksiyonunu düzlem dalgalarla ya da enerji özdurumlarıyla açıyoruz <span class="en">expand</span>; tek tek fiziksel olmayan fonksiyonlar toplam halinde fiziksel durumu veriyor. 5. ve 6. haftadaki ışık darbesi hesabı bu fikrin zaman–frekans versiyonu.</p>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\tilde{\mathbf E}(\mathbf k)\)</td><td>Fourier genliği: her \(\mathbf k\) bileşeninden ne kadar var<span class="nm">Dalga (tilde) işareti burada “Fourier uzayındaki” demek. Bölüm 8'deki \(\tilde n\)'da “kompleks” demek.</span></td><td></td></tr>
+        <tr><td>\(d^3k\)</td><td>\(dk_x\,dk_y\,dk_z\)</td><td>1/m³</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> İki sebep: sonsuz enerji, sonsuzda sönmüyor. Kullanılma sebebi: doğrusallık ve süperpozisyon.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="num">7</span>
+    <h2>Dielektrik ortam <span class="en">dielectric medium</span> <span class="hw">evde türet</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Aynı türetmeyi boşluk yerine cam gibi bir ortamda yapıyoruz. Tek fark \(\mu_0\varepsilon_0\to\mu\varepsilon\); bundan kırılma indisi \(n\) ve ortamdaki dalga boyu çıkıyor.</p>
+  </div>
+  <p>Ortam doğrusal, izotrop, homojen; serbest yük ve akım yok. Maxwell denklemleri:</p>
   <div class="eq">\[ \nabla\cdot\mathbf D = 0, \qquad \nabla\cdot\mathbf B = 0, \qquad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t}, \qquad \nabla\times\mathbf H = \frac{\partial\mathbf D}{\partial t} \]</div>
-  <p>Türetme birebir aynı, hoca bunu evde yapmayı bıraktı. Tek fark \(\mu_0 \to \mu\), \(\varepsilon_0 \to \varepsilon\):</p>
-  <div class="eq">\[ \nabla^2\mathbf E = \mu\varepsilon\,\frac{\partial^2\mathbf E}{\partial t^2}, \qquad k^2 = \omega^2\mu\varepsilon \]</div>
-  <p>\(\mu = \mu_0\mu_r\) ve \(\varepsilon = \varepsilon_0\varepsilon_r\) yazıp terimler ayrılınca:</p>
-  <div class="eq">\[ \boxed{\;v_p = \frac{1}{\sqrt{\mu_0\mu_r\,\varepsilon_0\varepsilon_r}} = \frac{c}{\sqrt{\mu_r\varepsilon_r}} = \frac{c}{n}, \qquad n = \sqrt{\varepsilon_r\mu_r}\;} \]</div>
-  <p>\(n\) kırılma indisi <span class="en">refractive index</span>. Optik frekanslarda çoğu malzeme için \(\mu_r \approx 1\), dolayısıyla \(n \approx \sqrt{\varepsilon_r}\). Ortam değişince frekans değişmiyor, dalga boyu \(\lambda_0/n\)'ye kısalıyor.</p>
+  <p>Hocanın evde yapın dediği türetme Bölüm 2'nin aynısı. \(\mathbf D=\varepsilon\mathbf E\) ve \(\mathbf H=\mathbf B/\mu\) koyunca Ampère–Maxwell \(\nabla\times\mathbf B=\mu\varepsilon\,\partial_t\mathbf E\) oluyor; \(\varepsilon\) sabit olduğu için Gauss da \(\nabla\cdot\mathbf E=0\) veriyor. Gerisi aynı:</p>
+  <div class="eq">\[ \nabla^2\mathbf E = \mu\varepsilon\,\frac{\partial^2\mathbf E}{\partial t^2}, \qquad k^2 = \mu\varepsilon\,\omega^2 \]</div>
+  <p>\(\mu=\mu_0\mu_r\), \(\varepsilon=\varepsilon_0\varepsilon_r\) yazıp vakum kısmını ayır:</p>
+  <div class="eq">\[ \boxed{\;v_p = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{1}{\sqrt{\mu_0\varepsilon_0}}\,\frac{1}{\sqrt{\mu_r\varepsilon_r}} = \frac{c}{n}, \qquad n = \sqrt{\varepsilon_r\mu_r}\;} \]</div>
+  <p>\(n\) kırılma indisi <span class="en">refractive index</span>: ışık ortamda vakumdakinden kaç kat yavaş. Optik frekanslarda çoğu malzemede \(\mu_r\approx1\), o halde \(n\approx\sqrt{\varepsilon_r}\). Dalga sayısı ve dalga boyu:</p>
+  <div class="eq">\[ k = n\,\frac{\omega}{c} = n\,k_0, \qquad \lambda = \frac{\lambda_0}{n} \]</div>
+  <p>Ortam değişince frekans değişmiyor, dalga boyu kısalıyor. <span class="extra">derste yok</span> Sebebi: ara yüzdeki sınır koşulları (Bölüm 12) her \(t\) anında sağlanmalı; iki taraf farklı \(\omega\) ile salınsaydı bir anda uyan alanlar biraz sonra uyuşmazdı. 9. haftada aynı argüman \(k_x\) için kullanılıyor.</p>
 
-  <h3>Kompleks kırılma indisi <span class="en">complex refractive index</span></h3>
-  <p>Kayıplı ortamda \(\varepsilon_r\) kompleks, buna dielektrik fonksiyon <span class="en">dielectric function</span> deniyor (transkriptte "punitive function"). Kırılma indisi de kompleks oluyor:</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(n\)</td><td>kırılma indisi <span class="en">refractive index</span><span class="nm">\(n=c/v_p\). 5. haftada \(n\) elektron yoğunluğu (1/m³); karıştırma.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(k_0\)</td><td>vakumdaki dalga sayısı<span class="nm">\(k_0=\omega/c=2\pi/\lambda_0\). 0: vakum.</span></td><td>1/m</td></tr>
+        <tr><td>\(\lambda_0\)</td><td>vakumdaki dalga boyu<span class="nm">“633 nm'lik lazer” derken kastedilen bu.</span></td><td>m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> Bölüm 2'yi \(\mu,\varepsilon\) ile tekrar et; \(v=c/n\)'ye ulaş.</li>
+      <li><b>Ezber</b> \(n=\sqrt{\varepsilon_r\mu_r}\approx\sqrt{\varepsilon_r}\), \(k=nk_0\), \(\lambda=\lambda_0/n\), frekans değişmez.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="num">8</span>
+    <h2>Kompleks kırılma indisi ve soğurma <span class="en">complex refractive index</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Ortam ışığı soğuruyorsa \(\varepsilon_r\) kompleks oluyor ve kırılma indisi de kompleks: gerçek kısmı dalgayı yavaşlatıyor, sanal kısmı söndürüyor. 4. haftanın Lorentz modeli ve 5. haftanın metali hep bu iki sayıyla anlatılıyor.</p>
+  </div>
+  <p>Kayıplı ortamda \(\varepsilon_r\) kompleks; frekansa bağlı olduğu için ona dielektrik fonksiyon <span class="en">dielectric function</span> deniyor. \(\mu_r=1\) iken \(n=\sqrt{\varepsilon_r}\) bağıntısı aynen kalıyor, sadece her şey kompleks:</p>
   <div class="eq">\[ \tilde n = n + i\kappa, \qquad \tilde n^2 = \varepsilon_r = \varepsilon_1 + i\varepsilon_2 \]</div>
-  <p>\(n\) kırılmayı, \(\kappa\) sönüm katsayısı <span class="en">extinction coefficient</span> ortamın ışığı ne kadar soğurduğunu veriyor (transkriptte "abomination of light", yani <span class="en">attenuation</span>).</p>
-  <p><span class="extra">derste yok</span> Kare açılınca \(\varepsilon_1 = n^2 - \kappa^2\) ve \(\varepsilon_2 = 2n\kappa\). Dalgaya konunca:</p>
-  <div class="eq">\[ E = E_0\,e^{i(\tilde n\omega z/c - \omega t)} = E_0\,e^{-\kappa\omega z/c}\;e^{i(n\omega z/c - \omega t)} \]</div>
-  <p>Genlik \(e^{-\kappa\omega z/c}\), şiddet \(e^{-\alpha z}\) ile düşüyor. \(\alpha = 2\kappa\omega/c = 4\pi\kappa/\lambda_0\) soğurma katsayısı <span class="en">absorption coefficient</span>. 4. dersteki "soğurmayı \(\varepsilon_2\) belirliyor" sonucu buraya bağlanıyor.</p>
+  <p>\(n\) kırılmayı ve faz hızını, \(\kappa\) sönüm katsayısı <span class="en">extinction coefficient</span> ışığın ne kadar soğurulduğunu veriyor.</p>
 
+  <h3>ε ile n, κ arasında gidip gelmek</h3>
+  <p>Karenin açılımı, gerçek ve sanal kısımları eşitle: \((n+i\kappa)^2=n^2-\kappa^2+2in\kappa\).</p>
+  <div class="eq">\[ \boxed{\;\varepsilon_1 = n^2 - \kappa^2, \qquad \varepsilon_2 = 2n\kappa\;} \]</div>
+  <p><span class="extra">derste yok</span> Ters yön, ödevlerde \(\varepsilon\)'dan \(n\) ve \(\kappa\)'yı bulmak için. \(|\varepsilon_r|=\sqrt{\varepsilon_1^2+\varepsilon_2^2}\) olmak üzere:</p>
+  <div class="eq">\[ n = \sqrt{\frac{|\varepsilon_r|+\varepsilon_1}{2}}, \qquad \kappa = \sqrt{\frac{|\varepsilon_r|-\varepsilon_1}{2}} \]</div>
+  <p>Kontrol: \(n^2-\kappa^2=\varepsilon_1\) ve \(2n\kappa=\sqrt{|\varepsilon_r|^2-\varepsilon_1^2}=\varepsilon_2\). Metalde \(\varepsilon_1\) negatif ve büyük; o zaman \(\kappa\gg n\) çıkıyor (5. ve 8. hafta).</p>
+
+  <h3>Dalga nasıl söner</h3>
+  <p>\(k=\tilde n\,\omega/c\) koy ve üsteli gerçek ve sanal kısma ayır. \(i\cdot i\kappa=-\kappa\) olduğu için sanal kısım gerçek bir sönüm üsteline dönüşüyor:</p>
+  <div class="eq">\[ E = E_0\,e^{i(\tilde n\omega z/c - \omega t)} = E_0\,\underbrace{e^{-\kappa\omega z/c}}_{\text{sönüm}}\;\underbrace{e^{i(n\omega z/c - \omega t)}}_{\text{salınım}} \]</div>
+  <p>Alanın genliği \(e^{-\kappa k_0z}\) ile düşüyor. Şiddet alanın karesiyle gittiği için \(e^{-2\kappa k_0z}=e^{-\alpha z}\):</p>
+  <div class="eq">\[ \boxed{\;\alpha = \frac{2\kappa\omega}{c} = \frac{4\pi\kappa}{\lambda_0}\;} \]</div>
+  <p>\(\alpha\) soğurma katsayısı <span class="en">absorption coefficient</span>. Soğurmayı belirleyen \(\varepsilon_2\): \(\varepsilon_2=0\) ise \(\kappa=0\) (\(\varepsilon_1>0\) iken) ve soğurma yok. 4. haftada \(\varepsilon_2\)'nin rezonansta tepe yapması bu yüzden “soğurma tepesi”.</p>
+
+  <div class="err">
+    <span class="label">Dikkat · iki farklı “derinlik”</span>
+    <p>Alanın \(1/e\)'ye düştüğü derinlik \(1/(\kappa k_0)=\lambda_0/(2\pi\kappa)\). Şiddetin \(1/e\)'ye düştüğü derinlik bunun yarısı, \(1/\alpha=\lambda_0/(4\pi\kappa)\). 5. ve 6. haftadaki deri kalınlığı \(\delta\) alanın derinliği; 5. ve 7. haftadaki \(\alpha\) da (\(e^{-\alpha z}\) alanı söndürüyor) alanın sönüm sabiti. Yani oradaki \(\alpha\) buradakinin yarısı. Soruda “intensity” mi “field” mi dendiğine bak.</p>
+    <p>Bu bölümdeki \(\varepsilon_1,\varepsilon_2\), \(\varepsilon_r\)'nin gerçek ve sanal kısmı. Bölüm 12'de ve 9. haftada aynı harfler 1. ve 2. ortamın \(\varepsilon\)'u. Aynı kompleks indis 6. haftada \(n_R+i\,n_I\), 8. haftada \(n_R+i\kappa\) diye yazılıyor; üçü aynı şey.</p>
+  </div>
   <div class="lab" id="lab">
     <p class="lab-title">Ortamdaki dalga</p>
     <p class="lab-sub">\(n\) ve \(\kappa\)'yı değiştir. Kesik gri çizgi aynı frekansta vakumdaki dalga. Oynat'a basınca iki dalganın tepeleri farklı hızlarda ilerliyor, ortamdaki faz hızı \(c/n\). Başlangıç ayarı örnek bir değer.</p>
@@ -758,54 +1146,29 @@ window.MathJax = {
     </div>
     <p class="note">Silisyum ve altın değerleri yaklaşık, dalga boyuna göre değişiyor. \(n &lt; 1\) olunca faz hızı \(c\)'yi geçiyor. Bu bilgi taşıyan hız değil, görelilikle çelişmiyor. Yansıma \(R = [(n-1)^2+\kappa^2]/[(n+1)^2+\kappa^2]\) <span class="extra">derste yok</span>.</p>
   </div>
-</section>
-
-<!-- 7 -->
-<section id="s7">
-  <div class="sec-head">
-    <span class="num">7</span>
-    <h2>Enerji yoğunluğu <span class="en">energy density</span></h2>
-    <span class="stamp">kayıt 0:46 – 0:59</span>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\tilde n\)</td><td>kompleks kırılma indisi<span class="nm">Dalga işareti: kompleks. 6. hafta \(n_R+i\,n_I\), 8. hafta \(n_R+i\kappa\).</span></td><td>birimsiz</td></tr>
+        <tr><td>\(n\)</td><td>\(\tilde n\)'nın gerçek kısmı: kırılma<span class="nm">6. ve 8. haftada \(n_R\) (R: <i>real</i>).</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\kappa\)</td><td>\(\tilde n\)'nın sanal kısmı: sönüm katsayısı <span class="en">extinction coefficient</span><span class="nm">Yunanca kappa. 6. haftada \(n_I\) (I: <i>imaginary</i>). 9. haftadaki \(\kappa_j\) başka şey, birimi 1/m.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\varepsilon_1,\ \varepsilon_2\)</td><td>\(\varepsilon_r\)'nin gerçek ve sanal kısmı<span class="nm">\(\varepsilon_1\) kırılmayı, \(\varepsilon_2\) soğurmayı belirliyor.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\alpha\)</td><td>şiddet soğurma katsayısı <span class="en">absorption coefficient</span><span class="nm">\(I(z)=I_0e^{-\alpha z}\).</span></td><td>1/m</td></tr>
+        <tr><td>\(R\)</td><td>dik gelişte yansıma oranı <span class="extra">derste yok</span><span class="nm">\(R=\dfrac{(n-1)^2+\kappa^2}{(n+1)^2+\kappa^2}\), havadan gelişte.</span></td><td>birimsiz</td></tr>
+      </tbody>
+    </table></div>
   </div>
-  <p>Hoca toplam enerji yerine birim hacim başına enerjiyle konuşmanın daha anlamlı olduğunu söyledi: enerji yoğunluğu, birimi J/m³.</p>
 
-  <h3>Elektrik kısmı: kondansatör</h3>
-  <p>Paralel plakalı kondansatör <span class="en">parallel-plate capacitor</span>, plaka alanı \(A\), aralık \(d\), arası \(\varepsilon\) geçirgenlikli dielektrik <span class="en">permittivity</span>. Depolanan enerji \(\tfrac12 CV^2\), hacim \(Ad\):</p>
-  <div class="eq">\[ C = \frac{\varepsilon A}{d}, \qquad V = Ed \;\Rightarrow\; u_E = \frac{\tfrac12\,(\varepsilon A/d)\,(Ed)^2}{Ad} = \frac12\,\varepsilon E^2 \]</div>
-
-  <h3>Manyetik kısım: solenoid <span class="en">solenoid, inductor</span></h3>
-  <p>Hoca bunu evde türetmeyi istedi. Transkriptte "7 minutes" solenoid, "cell of the internet" inductor. Kalıp aynı: bobinde depolanan enerji \(\tfrac12 LI^2\), hacim \(A\ell\).</p>
-  <div class="eq">\[ L = \frac{\mu N^2 A}{\ell}, \qquad B = \frac{\mu N I}{\ell} \;\Rightarrow\; u_B = \frac{B^2}{2\mu} \]</div>
-  <p>\(I\)'yı \(B\) cinsinden yazıp hacme bölmek yetiyor.</p>
-
-  <h3>Toplam</h3>
-  <div class="eq">\[ \boxed{\;u = \frac12\left(\varepsilon E^2 + \frac{B^2}{\mu}\right) = \frac12\left(\mathbf E\cdot\mathbf D + \mathbf B\cdot\mathbf H\right)\;} \]</div>
-  <p>İkinci form hocanın "ezberlemesi kolay" dediği. \(\mathbf D = \varepsilon\mathbf E\) ve \(\mathbf H = \mathbf B/\mu\) konunca birinciye dönüyor.</p>
-
-  <h3>Boyut kontrolü <span class="en">dimensional analysis</span></h3>
-  <p>Sınıf içi soru: iki terimin de J/m³ olduğunu göster. Tesla \(F = I\ell B\)'den \(\mathrm{N/(A\,m)}\).</p>
-  <div class="eq">\[ [\varepsilon_0E^2] = \frac{\mathrm C^2}{\mathrm{N\,m^2}}\cdot\frac{\mathrm N^2}{\mathrm C^2} = \frac{\mathrm N}{\mathrm m^2} = \frac{\mathrm{N\,m}}{\mathrm m^3} = \frac{\mathrm J}{\mathrm m^3}, \qquad \left[\frac{B^2}{\mu_0}\right] = \frac{\mathrm N^2/(\mathrm A^2\mathrm m^2)}{\mathrm N/\mathrm A^2} = \frac{\mathrm N}{\mathrm m^2} = \frac{\mathrm J}{\mathrm m^3} \]</div>
-</section>
-
-<!-- 8 -->
-<section id="s8">
-  <div class="sec-head">
-    <span class="num">8</span>
-    <h2>Eşbölüşüm ve kayıplı ortam <span class="en">equipartition, lossy medium</span></h2>
-    <span class="stamp">kayıt 1:01 – 1:07</span>
-  </div>
-  <p>Boş uzayda \(B = E/c\) olduğu için:</p>
-  <div class="eq">\[ u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0c^2} = \frac12\,\varepsilon_0E^2 = u_E \]</div>
-  <p>Enerji elektrik ve manyetik alan arasında eşit paylaşılıyor <span class="en">equipartition</span>. Kayıpsız ve dağınımsız ortamda <span class="en">lossless, non-dispersive</span> da aynı: \(B = E/v\) ve \(1/v^2 = \mu\varepsilon\).</p>
-  <p>Kayıplı ortamda <span class="en">lossy medium</span> (transkriptte "most medium" ve "boolean medium") hoca \(u_B &gt; u_E\) dedi. Gerekçesi: elektrik alan ortamdaki yüklerle etkileşip enerjisini Joule ısınmasına <span class="en">Joule heating</span> kaybediyor, güç yoğunluğu \(\sigma E^2\). Manyetik alan yüke iş yapmadığı için onunki kaybolmuyor.</p>
-
-  <div class="err">
-    <span class="label">Derste sezgisel gerekçe · asıl mekanizma</span>
-    <p>Sonuç doğru ama gerekçe asıl mekanizmayı vermiyor. Fark iletim akımından <span class="en">conduction current</span> geliyor. İletken ortamda Ampère–Maxwell yasasına \(\mathbf J = \sigma\mathbf E\) ekleniyor:</p>
-    <div class="eq">\[ \nabla\times\mathbf H = \sigma\mathbf E + \varepsilon\frac{\partial\mathbf E}{\partial t} \]</div>
-    <p>Ek terim aynı \(\mathbf E\) için daha büyük bir \(\mathbf H\) üretiyor. Kompleks dalga sayısı \(\tilde k^2 = \mu\varepsilon\omega^2\left(1 + i\sigma/\varepsilon\omega\right)\) ile hesaplanınca zaman ortalamalı oran:</p>
-    <div class="eq">\[ \frac{\langle u_B\rangle}{\langle u_E\rangle} = \frac{|\tilde k|^2}{\mu\varepsilon\omega^2} = \sqrt{1 + \left(\frac{\sigma}{\varepsilon\omega}\right)^2} \]</div>
-    <p>\(\sigma \to 0\)'da eşbölüşüme dönüyor. İyi iletkende \(\sigma \gg \varepsilon\omega\), oran yaklaşık \(\sigma/\varepsilon\omega\) ve enerjinin neredeyse tamamı manyetik alanda (Ek B, S8). Manyetik alanın iş yapmaması doğru bir bilgi ama bu oranı o belirlemiyor.</p>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(\tilde n=n+i\kappa\), \(\tilde n^2=\varepsilon_r\), \(\varepsilon_1=n^2-\kappa^2\), \(\varepsilon_2=2n\kappa\), \(\alpha=4\pi\kappa/\lambda_0\).</li>
+      <li><b>Türet</b> Karenin açılımı ve dalgayı sönüm ile salınıma ayırmak; iki satır.</li>
+      <li><b>Hesap</b> \(\varepsilon_r\) verilince \(n,\kappa\) (ters formül), sonra \(\alpha\) ve \(R\). Ödevlerde en sık çıkan hesap bu.</li>
+      <li><b>Sık hata</b> Şiddet derinliği ile alan derinliğini karıştırmak (2 kat fark).</li>
+    </ul>
   </div>
 </section>
 
@@ -813,29 +1176,155 @@ window.MathJax = {
 <section id="s9">
   <div class="sec-head">
     <span class="num">9</span>
-    <h2>Poynting vektörü <span class="en">Poynting vector</span></h2>
-    <span class="stamp">kayıt 1:07 – 1:09</span>
+    <h2>Enerji yoğunluğu <span class="en">energy density</span></h2>
   </div>
-  <p>Hoca enerji akısının <span class="en">energy flux</span> adını sordu, sınıf hatırladı. Birim zamanda birim alandan geçen enerji, birimi W/m²:</p>
-  <div class="eq">\[ \boxed{\;\mathbf S = \frac{1}{\mu_0}\,\mathbf E\times\mathbf B = \mathbf E\times\mathbf H\;} \]</div>
-  <div class="err">
-    <span class="label">Transkriptte · D × B</span>
-    <p>Transkriptte "S = D cross B" geçiyor. Doğrusu \(\mathbf E\times\mathbf H\). \(\mathbf D\times\mathbf B\) başka bir büyüklük: ortamdaki elektromanyetik momentum yoğunluğu <span class="en">momentum density</span>, birimi \(\mathrm{N\,s/m^3}\).</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Alanın birim hacimde ne kadar enerji taşıdığını buluyoruz. Elektrik kısmı kondansatörden, manyetik kısmı bobinden çıkıyor; ikisi de aynı kalıp: devre elemanının enerjisini hacmine böl.</p>
   </div>
-  <p><span class="extra">derste yok</span> Düzlem dalgada \(\mathbf S\), \(\mathbf k\) yönünde. Zaman ortalaması şiddeti <span class="en">intensity</span> veriyor:</p>
-  <div class="eq">\[ I = \langle S\rangle = \frac12\,c\,\varepsilon_0E_0^2 = c\,\langle u\rangle \]</div>
-  <p>Şiddet, enerji yoğunluğu çarpı hız. Enerji \(c\) hızıyla akıyor.</p>
+  <p>Toplam enerji yerine birim hacimdeki enerji konuşmak daha anlamlı: enerji yoğunluğu, birimi J/m³.</p>
+  <h3>Elektrik kısmı: kondansatör <span class="en">parallel-plate capacitor</span></h3>
+  <p>Plaka alanı \(A\), aralık \(d\), arası \(\varepsilon\) geçirgenlikli dielektrik. Depolanan enerji \(\tfrac12CV^2\), alanın doldurduğu hacim \(Ad\):</p>
+  <div class="eq">\[ C = \frac{\varepsilon A}{d}, \qquad V = Ed \;\Rightarrow\; u_E = \frac{\tfrac12\,(\varepsilon A/d)\,(Ed)^2}{Ad} = \frac12\,\varepsilon E^2 \]</div>
+  <h3>Manyetik kısım: bobin <span class="en">solenoid, inductor</span> <span class="hw">evde türet</span></h3>
+  <p>Aynı kalıp. Uzunluğu \(\ell\), kesiti \(A\), \(N\) sarımlı bobinde enerji \(\tfrac12LI^2\), hacim \(A\ell\):</p>
+  <ol class="steps">
+    <li>Bobinin indüktansı ve içindeki alan:
+      <div class="eq">\[ L = \frac{\mu N^2 A}{\ell}, \qquad B = \frac{\mu N I}{\ell} \]</div></li>
+    <li>İkinciden akımı çek: \(I=B\ell/(\mu N)\). Enerjiye koy:
+      <div class="eq">\[ U=\frac12LI^2=\frac12\,\frac{\mu N^2A}{\ell}\,\frac{B^2\ell^2}{\mu^2N^2}=\frac{B^2}{2\mu}\,A\ell \]</div></li>
+    <li>Hacme böl:
+      <div class="eq">\[ u_B=\frac{U}{A\ell}=\frac{B^2}{2\mu} \]</div></li>
+  </ol>
+  <h3>Toplam</h3>
+  <div class="eq">\[ \boxed{\;u = \frac12\left(\varepsilon E^2 + \frac{B^2}{\mu}\right) = \frac12\left(\mathbf E\cdot\mathbf D + \mathbf B\cdot\mathbf H\right)\;} \]</div>
+  <p>İkinci yazım ezberi kolay olan: her alan kendi “eşiyle” çarpılıyor. \(\mathbf D=\varepsilon\mathbf E\) ve \(\mathbf H=\mathbf B/\mu\) koyunca birinciye dönüyor.</p>
+  <h3>Birim kontrolü <span class="en">dimensional analysis</span></h3>
+  <p>İki terimin de J/m³ olduğunu göster. Tesla, \(F=I\ell B\)'den \(\mathrm{N/(A\,m)}\):</p>
+  <div class="eq">\[ [\varepsilon_0E^2] = \frac{\mathrm C^2}{\mathrm{N\,m^2}}\cdot\frac{\mathrm N^2}{\mathrm C^2} = \frac{\mathrm N}{\mathrm m^2} = \frac{\mathrm{N\,m}}{\mathrm m^3} = \frac{\mathrm J}{\mathrm m^3}, \qquad \left[\frac{B^2}{\mu_0}\right] = \frac{\mathrm N^2/(\mathrm A^2\mathrm m^2)}{\mathrm N/\mathrm A^2} = \frac{\mathrm N}{\mathrm m^2} = \frac{\mathrm J}{\mathrm m^3} \]</div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(u,\ u_E,\ u_B\)</td><td>enerji yoğunluğu, elektrik ve manyetik kısmı<span class="nm">Griffiths'in harfi. Bölüm 3'teki \(u\) başka.</span></td><td>J/m³</td></tr>
+        <tr><td>\(U\)</td><td>toplam enerji</td><td>J</td></tr>
+        <tr><td>\(C,\ V\)</td><td>sığa ve gerilim<span class="nm">\(V\) burada volt cinsinden gerilim; 4. haftadaki \(N/V\)'de \(V\) hacim.</span></td><td>F, V</td></tr>
+        <tr><td>\(A,\ d\)</td><td>plaka alanı ve aralık<span class="nm">\(A\) burada alan (m²); Bölüm 13'te \(\mathbf A\) vektör potansiyel.</span></td><td>m², m</td></tr>
+        <tr><td>\(L,\ I\)</td><td>indüktans ve akım<span class="nm">\(L\) Bölüm 4'te uzunluk; \(I\) Bölüm 11'de şiddet.</span></td><td>H, A</td></tr>
+        <tr><td>\(N,\ \ell\)</td><td>sarım sayısı ve bobin boyu</td><td>—, m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(u=\tfrac12(\mathbf E\cdot\mathbf D+\mathbf B\cdot\mathbf H)\).</li>
+      <li><b>Türet</b> Kondansatörden \(u_E\), bobinden \(u_B\): devre enerjisi bölü hacim. Bobini hoca evde bıraktı.</li>
+      <li><b>Bil</b> Birim kontrolü, iki terim de J/m³ = N/m².</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 10 -->
 <section id="s10">
   <div class="sec-head">
     <span class="num">10</span>
-    <h2>Arayüz sınır koşulları <span class="en">interface boundary conditions</span></h2>
-    <span class="stamp">kayıt 1:09 – 1:33</span>
+    <h2>Eşbölüşüm ve kayıplı ortam <span class="en">equipartition, lossy medium</span></h2>
   </div>
-  <p>Bunlar iki ortam arasındaki gerçek fiziksel sınırlar. Bölüm 2'deki matematiksel sınır koşullarıyla karıştırma, hoca da bunu ayrıca vurguladı. Üstte \(\varepsilon_1, \mu_1\) ortamı, altta \(\varepsilon_2, \mu_2\). Maxwell denklemlerinin integral halleri iki küçük şekle uygulanıyor: Gauss kutusu <span class="en">Gaussian pillbox</span> ve Amper halkası <span class="en">Amperian loop</span>. İkisinde de yükseklik \(h \to 0\).</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Düzlem dalgada enerjinin elektrik ve manyetik alan arasında nasıl paylaşıldığına bakıyoruz: kayıpsız ortamda yarı yarıya, iletkende neredeyse tamamı manyetik.</p>
+  </div>
+  <p>Boşlukta \(B=E/c\) (Bölüm 5):</p>
+  <div class="eq">\[ u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0c^2} = \frac12\,\varepsilon_0E^2 = u_E \]</div>
+  <p>Enerji iki alan arasında eşit paylaşılıyor, eşbölüşüm <span class="en">equipartition</span>. Kayıpsız ve dağınımsız ortamda <span class="en">lossless, non-dispersive</span> da aynı: \(B=E/v\) ve \(1/v^2=\mu\varepsilon\).</p>
+  <p>Kayıplı ortamda <span class="en">lossy medium</span> \(u_B>u_E\). Derste verilen gerekçe: elektrik alan ortamdaki yüklere iş yapıp enerjisini Joule ısınmasına <span class="en">Joule heating</span> kaybediyor (güç yoğunluğu \(\sigma E^2\)), manyetik alan yüke iş yapmadığı için onunki kaybolmuyor.</p>
 
+  <div class="err">
+    <span class="label">Dikkat · sonuç doğru, gerekçe eksik</span>
+    <p>Asıl mekanizma iletim akımı <span class="en">conduction current</span>. İletken ortamda Ampère–Maxwell'e \(\mathbf J=\sigma\mathbf E\) ekleniyor:</p>
+    <div class="eq">\[ \nabla\times\mathbf H = \sigma\mathbf E + \varepsilon\frac{\partial\mathbf E}{\partial t} \]</div>
+    <p>Ek terim aynı \(\mathbf E\) için daha büyük bir \(\mathbf H\) üretiyor. Kompleks dalga sayısı \(\tilde k^2=\mu\varepsilon\omega^2\left(1+i\sigma/\varepsilon\omega\right)\) ile zaman ortalamalı oran:</p>
+    <div class="eq">\[ \frac{\langle u_B\rangle}{\langle u_E\rangle} = \frac{|\tilde k|^2}{\mu\varepsilon\omega^2} = \sqrt{1 + \left(\frac{\sigma}{\varepsilon\omega}\right)^2} \]</div>
+    <p>\(\sigma\to0\)'da eşbölüşüme dönüyor. İyi iletkende \(\sigma\gg\varepsilon\omega\), oran yaklaşık \(\sigma/\varepsilon\omega\) ve enerjinin neredeyse tamamı manyetik alanda (Soru S8). “Manyetik alan iş yapmaz” doğru bir bilgi ama bu oranı o belirlemiyor.</p>
+  </div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\sigma\)</td><td>iletkenlik <span class="en">conductivity</span><span class="nm">\(\mathbf J=\sigma\mathbf E\) (Ohm yasası). Bölüm 12'deki \(\sigma_f\) yüzey yükü; karıştırma.</span></td><td>S/m</td></tr>
+        <tr><td>\(\tilde k\)</td><td>kompleks dalga sayısı</td><td>1/m</td></tr>
+        <tr><td>\(\langle\ \rangle\)</td><td>bir periyot üzerinden zaman ortalaması<span class="nm">\(\langle\cos^2\rangle=\tfrac12\).</span></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> Boşlukta \(u_E=u_B\), \(B=E/c\)'den bir satır.</li>
+      <li><b>Bil</b> Kayıplı ortamda \(u_B>u_E\); sebebi iletim akımı terimi; iyi iletkende enerji neredeyse tamamen manyetik.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="num">11</span>
+    <h2>Poynting vektörü ve şiddet <span class="en">Poynting vector, intensity</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Enerjinin nereye ve ne hızla aktığını veren vektör. Zaman ortalaması, ölçtüğümüz şey: şiddet.</p>
+  </div>
+  <p>Birim zamanda birim alandan geçen enerji, enerji akısı <span class="en">energy flux</span>, birimi W/m²:</p>
+  <div class="eq">\[ \boxed{\;\mathbf S = \mathbf E\times\mathbf H = \frac{1}{\mu_0}\,\mathbf E\times\mathbf B\;} \]</div>
+  <p>Düzlem dalgada \(\mathbf S\), \(\mathbf k\) yönünde. Zaman ortalaması şiddeti <span class="en">intensity</span> veriyor. \(E=E_0\cos(kz-\omega t)\) için \(\langle\cos^2\rangle=\tfrac12\):</p>
+  <div class="eq">\[ I = \langle S\rangle = \frac12\,c\,\varepsilon_0E_0^2 = c\,\langle u\rangle \]</div>
+  <p>Şiddet = enerji yoğunluğu × hız: enerji \(c\) hızıyla akıyor. <span class="extra">derste yok</span> Kırılma indisi \(n\) olan kayıpsız ortamda \(B_0=nE_0/c\) ve \(I=\tfrac12\,n\,c\,\varepsilon_0E_0^2\). Kompleks alanlarla zaman ortalaması doğrudan \(\langle\mathbf S\rangle=\tfrac12\mathrm{Re}(\mathbf E\times\mathbf H^*)\).</p>
+
+  <div class="err">
+    <span class="label">Dikkat · E × H, D × B değil</span>
+    <p>Poynting vektörü \(\mathbf E\times\mathbf H\). \(\mathbf D\times\mathbf B\) başka bir büyüklük: ortamdaki elektromanyetik momentum yoğunluğu <span class="en">momentum density</span>, birimi \(\mathrm{N\,s/m^3}\).</p>
+  </div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\mathbf S\)</td><td>Poynting vektörü<span class="nm">Adı John Henry Poynting'den, “pointing” değil.</span></td><td>W/m²</td></tr>
+        <tr><td>\(I\)</td><td>şiddet <span class="en">intensity</span><span class="nm">Bölüm 9'da \(I\) akım (A).</span></td><td>W/m²</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(\mathbf S=\mathbf E\times\mathbf H\), \(I=\tfrac12c\varepsilon_0E_0^2=c\langle u\rangle\).</li>
+      <li><b>Hesap</b> Güç ve hüzme kesitinden \(I\), oradan \(E_0\) ve \(B_0\) (Soru S5).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="num">12</span>
+    <h2>Arayüz sınır koşulları <span class="en">interface boundary conditions</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>İki ortamın sınırında alanın hangi bileşeni sürekli, hangisi sıçrıyor? Maxwell denklemlerinin integral hallerini sınırı kesen iki küçük şekle uygulayıp dört kural çıkarıyoruz. 7. haftanın dalga kılavuzu ve 9. haftanın yüzey plazmonu bu dört kuralla çözülüyor.</p>
+  </div>
+  <p>Bunlar iki ortam arasındaki gerçek fiziksel sınırlar; Bölüm 3'teki matematiksel koşullarla karıştırma. Üstte \(\varepsilon_1,\mu_1\) ortamı, altta \(\varepsilon_2,\mu_2\). İki şekil: Gauss kutusu <span class="en">Gaussian pillbox</span> ve Amper halkası <span class="en">Amperian loop</span>. İkisinde de yükseklik \(h\to0\).</p>
   <figure>
     <div class="fig-pair">
       <div>
@@ -911,156 +1400,402 @@ window.MathJax = {
     </div>
     <figcaption>Solda \(h \to 0\) iken yan yüzeylerin akısı düşüyor, sadece alan \(A\) olan üst ve alt yüzey kalıyor. Sağda halkanın alanı ve içinden geçen akı sıfırlanıyor, sadece \(\ell\) uzunluğundaki iki kenar kalıyor. ⊙ yüzeyde sayfadan dışarı akan yüzey akımı.</figcaption>
   </figure>
-
   <h3>Dik bileşenler: kutu</h3>
-  <p>Dielektrik ortamda serbest yükle doğrudan ilişkili olan \(\mathbf D\) olduğu için kutu \(\mathbf D\)'ye uygulanıyor: \(\oint\mathbf D\cdot d\mathbf a = Q_{f,\text{enc}}\). \(h \to 0\) olunca sol, sağ, ön ve arka yüzeylerin akısı sıfırlanıyor, sadece üst ve alt yüzey kalıyor. Skaler çarpım bu yüzeylerde sadece dik bileşeni görüyor. Kutu küçük, \(\mathbf D\) yüzey üzerinde uniform:</p>
+  <p>Kutu \(\mathbf D\)'ye uygulanıyor, çünkü serbest yükle doğrudan ilişkili olan o: \(\oint\mathbf D\cdot d\mathbf a=Q_{f,\text{iç}}\). \(h\to0\) olunca yan yüzeylerin akısı sıfırlanıyor, sadece alanı \(A\) olan üst ve alt yüzey kalıyor; bu yüzeylerde nokta çarpım sadece dik bileşeni görüyor:</p>
   <div class="eq">\[ D_{1\perp}A - D_{2\perp}A = \sigma_f A \;\Rightarrow\; D_{1\perp} - D_{2\perp} = \sigma_f \]</div>
-  <p>\(\sigma_f = Q_f/A\) yüzey yük yoğunluğu <span class="en">surface charge density</span>. Yüzeyde serbest yük varsa \(\mathbf D\)'nin dik bileşeni sıçrıyor <span class="en">jump condition</span>. Sınıftaki soru: bu fark bir vektör mü? Hayır, bir bileşen farkı, yani skaler.</p>
-  <p>\(\mathbf B\) için aynı kutu, \(\oint\mathbf B\cdot d\mathbf a = 0\). Manyetik yük yok, sağ taraf hep sıfır:</p>
+  <p>Yüzeyde serbest yük varsa \(\mathbf D\)'nin dik bileşeni sıçrıyor <span class="en">jump condition</span>. Bu fark bir vektör değil, bir bileşen farkı, yani skaler. \(\mathbf B\) için aynı kutu \(\oint\mathbf B\cdot d\mathbf a=0\) veriyor; manyetik yük yok:</p>
   <div class="eq">\[ B_{1\perp} = B_{2\perp} \]</div>
-  <p>Hocanın Türkçe vurgusu: yüzeyde akım olsa bile \(\mathbf B\)'nin dik bileşeni sürekli.</p>
-
+  <p>Yüzeyde akım olsa bile \(\mathbf B\)'nin dik bileşeni sürekli.</p>
   <h3>Paralel bileşenler: halka</h3>
-  <p>Faraday yasası halkaya uygulanıyor: \(\oint\mathbf E\cdot d\mathbf l = -d\Phi_B/dt\). \(h \to 0\) olunca halkanın alanı, dolayısıyla içinden geçen akı sıfırlanıyor. Kısa kenarların katkısı da düşüyor. Halka küçük, \(\mathbf E\) kenar boyunca uniform:</p>
+  <p>Faraday halkaya: \(\oint\mathbf E\cdot d\mathbf l=-d\Phi_B/dt\). \(h\to0\) olunca halkanın alanı, dolayısıyla içinden geçen akı sıfırlanıyor; kısa kenarların katkısı da düşüyor:</p>
   <div class="eq">\[ E_{1\parallel}\,\ell - E_{2\parallel}\,\ell = 0 \;\Rightarrow\; E_{1\parallel} = E_{2\parallel} \]</div>
-  <p>Yüzeyde yük ya da akım olsun olmasın, \(\mathbf E\)'nin paralel bileşeni her zaman sürekli.</p>
-  <p>Ampère–Maxwell yasası aynı halkaya: \(\oint\mathbf H\cdot d\mathbf l = I_{f,\text{enc}} + d\Phi_D/dt\). Akı terimi yine sıfır. Geriye halkadan geçen serbest akım kalıyor, bu da yüzey akım yoğunluğu \(K_f\) <span class="en">surface current density</span>:</p>
+  <p>Yüzeyde yük ya da akım olsun olmasın, \(\mathbf E\)'nin paralel bileşeni her zaman sürekli. Ampère–Maxwell aynı halkaya: \(\oint\mathbf H\cdot d\mathbf l=I_{f,\text{iç}}+d\Phi_D/dt\). Akı terimi yine sıfır; geriye halkadan geçen serbest yüzey akımı kalıyor:</p>
   <div class="eq">\[ H_{1\parallel} - H_{2\parallel} = K_f \]</div>
-  <p>\(K\)'nın birimi A/m: akış yönüne dik birim uzunluk başına akım. \(J\) ise A/m², birim alan başına akım. Hoca da "J değil" diye uyardı.</p>
-  <p><span class="extra">derste yok</span> Skaler yazımda işaret, bileşenlerin yönüne bağlı. Kesin hali vektörel: \(\hat n\) 2'den 1'e bakan birim normal olmak üzere \(\hat n\times(\mathbf H_1 - \mathbf H_2) = \mathbf K_f\) ve \(\hat n\cdot(\mathbf D_1 - \mathbf D_2) = \sigma_f\). Sıçrayan paralel bileşen \(\mathbf K\)'ya dik olan. \(\mathbf K\)'ya paralel bileşen sürekli.</p>
-
+  <p><span class="extra">derste yok</span> Skaler yazımda işaret bileşenlerin yönüne bağlı. Kesin hali vektörel: \(\hat n\) 2'den 1'e bakan birim normal olmak üzere \(\hat n\times(\mathbf H_1-\mathbf H_2)=\mathbf K_f\) ve \(\hat n\cdot(\mathbf D_1-\mathbf D_2)=\sigma_f\). Sıçrayan paralel bileşen \(\mathbf K\)'ya dik olan; \(\mathbf K\)'ya paralel bileşen sürekli.</p>
   <div class="tbl">
     <table class="bc">
       <thead><tr><th></th><th>Dik bileşen</th><th>Paralel bileşen</th></tr></thead>
       <tbody>
-        <tr><td>Elektrik</td><td>\(D_{1\perp} - D_{2\perp} = \sigma_f\)</td><td>\(E_{1\parallel} = E_{2\parallel}\)</td></tr>
-        <tr><td>Manyetik</td><td>\(B_{1\perp} = B_{2\perp}\)</td><td>\(\hat n\times(\mathbf H_1 - \mathbf H_2) = \mathbf K_f\)</td></tr>
+        <tr><td>Elektrik</td><td>\(D_{1\perp}-D_{2\perp}=\sigma_f\) <span class="nm">Gauss</span></td><td>\(E_{1\parallel}=E_{2\parallel}\) <span class="nm">Faraday</span></td></tr>
+        <tr><td>Manyetik</td><td>\(B_{1\perp}=B_{2\perp}\) <span class="nm">manyetik Gauss</span></td><td>\(\hat n\times(\mathbf H_1-\mathbf H_2)=\mathbf K_f\) <span class="nm">Ampère–Maxwell</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Özet: her alanın bir bileşeni her zaman sürekli, diğeri ancak yüzeyde serbest yük ya da akım varsa sıçrıyor.</p>
-  <p><span class="extra">derste yok</span> Yük ve akım yokken \(D_\perp\) ve \(E_\parallel\) sürekli olduğu için alan çizgileri arayüzde kırılıyor: \(\tan\theta_1/\tan\theta_2 = \varepsilon_1/\varepsilon_2\), açılar normalden ölçülüyor (Ek B, S6).</p>
-</section>
+  <p>Özet: her alanın bir bileşeni her zaman sürekli (\(E_\parallel\), \(B_\perp\)); diğeri ancak yüzeyde serbest yük ya da akım varsa sıçrıyor (\(D_\perp\), \(H_\parallel\)). Dielektrikler arasında, optikte olduğu gibi, \(\sigma_f=0\) ve \(K_f=0\): dördü de sürekli. 9. haftada \(H_y\) ve \(E_x\)'in sürekliliği tam bu ikisi.</p>
+  <p><span class="extra">derste yok</span> Yük ve akım yokken \(D_\perp\) ve \(E_\parallel\) sürekli olduğu için alan çizgileri ara yüzde kırılıyor: \(\tan\theta_1/\tan\theta_2=\varepsilon_1/\varepsilon_2\), açılar normalden (Soru S6).</p>
 
-<!-- 11 -->
-<section id="s11">
-  <div class="sec-head">
-    <span class="num">11</span>
-    <h2>Skaler ve vektör potansiyel <span class="en">scalar and vector potential</span></h2>
-    <span class="stamp">kayıt 1:34 – 1:46</span>
-  </div>
-  <h3>Skaler potansiyel <span class="en">electrostatic potential</span></h3>
-  <p>Hocanın sorusu: \(\mathbf E = -\nabla\phi\) tanımının arkasındaki matematik ne? Cevap sınıftan geldi: elektrostatikte manyetik alan değişmiyor, Faraday yasasının sağ tarafı sıfır, yani \(\nabla\times\mathbf E = 0\). Herhangi bir skaler fonksiyon için şu özdeşlik geçerli:</p>
-  <div class="eq">\[ \nabla\times(\nabla f) \equiv 0 \]</div>
-  <p>Curl'ü sıfır olan bir alan bir skalerin gradyanı olarak yazılabiliyor:</p>
-  <div class="eq">\[ \mathbf E = -\nabla\phi \]</div>
   <div class="err">
-    <span class="label">Transkriptte · gradyan, diverjans değil</span>
-    <p>1:37:45'te "curl of divergence" geçiyor. Doğrusu "curl of gradient". Diverjans skaler bir sonuç veriyor, onun curl'ü alınamaz. Hemen ardından 1:37:54'teki Türkçe cümle tamamen Whisper uydurması.</p>
+    <span class="label">Dikkat · bu bölümde 1 ve 2 ortam demek</span>
+    <p>\(\varepsilon_1,\mu_1\) üstteki ortamın, \(\varepsilon_2,\mu_2\) alttakinin. Bölüm 8'de \(\varepsilon_1,\varepsilon_2\) gerçek ve sanal kısımdı. Aynı sayfada iki anlam var; yanında \(\mu\) ya da “ortam” geçiyorsa ortam, “\(+i\)” geçiyorsa kısımlar.</p>
   </div>
 
-  <h3>Vektör potansiyel <span class="en">vector potential</span></h3>
-  <p>Aynı mantık \(\mathbf B\) için işliyor. \(\nabla\cdot\mathbf B = 0\) her zaman geçerli ve her vektör alanı için:</p>
-  <div class="eq">\[ \nabla\cdot(\nabla\times\mathbf A) \equiv 0 \;\Rightarrow\; \mathbf B = \nabla\times\mathbf A \]</div>
-  <p>Hocanın uyarısı: \(\phi\) skaler, \(\mathbf A\) vektör. Bazı problemlerde önce \(\mathbf A\)'yı bulup curl almak, \(\mathbf B\)'yi doğrudan hesaplamaktan çok daha kolay.</p>
-
-  <h3>Zamana bağlı durumda E</h3>
-  <p>Faraday yasasına \(\mathbf B = \nabla\times\mathbf A\) konunca:</p>
-  <div class="eq">\[ \nabla\times\mathbf E = -\frac{\partial}{\partial t}(\nabla\times\mathbf A) \;\Rightarrow\; \nabla\times\left(\mathbf E + \frac{\partial\mathbf A}{\partial t}\right) = 0 \;\Rightarrow\; \boxed{\;\mathbf E = -\nabla\phi - \frac{\partial\mathbf A}{\partial t}\;} \]</div>
-  <p>Parantezin curl'ü sıfır olduğu için o da bir gradyan olarak yazılabiliyor. Statik durumda \(\partial\mathbf A/\partial t = 0\) ve eski \(\mathbf E = -\nabla\phi\)'ye dönülüyor.</p>
-</section>
-
-<!-- 12 -->
-<section id="s12">
-  <div class="sec-head">
-    <span class="num">12</span>
-    <h2>Ayar serbestliği <span class="en">gauge freedom</span></h2>
-    <span class="stamp">kayıt 1:47 – 1:53</span>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\perp,\ \parallel\)</td><td>ara yüze dik ve paralel bileşen<span class="nm">“Normal” ve “teğet” bileşen de deniyor.</span></td><td></td></tr>
+        <tr><td>\(\sigma_f\)</td><td>serbest yüzey yük yoğunluğu <span class="en">surface charge density</span><span class="nm">f: <i>free</i>. Bölüm 10'daki iletkenlik \(\sigma\) başka.</span></td><td>C/m²</td></tr>
+        <tr><td>\(K_f\)</td><td>serbest yüzey akım yoğunluğu <span class="en">surface current density</span><span class="nm">Akışa dik birim uzunluk başına akım. Hacim akımı \(J\) ise birim alan başına (A/m²).</span></td><td>A/m</td></tr>
+        <tr><td>\(\hat n\)</td><td>ara yüzün birim normali<span class="nm">Kırılma indisi \(n\) değil.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\Phi_B,\ \Phi_D\)</td><td>\(\mathbf B\) ve \(\mathbf D\)'nin akısı</td><td>Wb, C</td></tr>
+        <tr><td>\(h,\ A,\ \ell\)</td><td>kutunun yüksekliği ve taban alanı, halkanın uzun kenarı</td><td>m, m², m</td></tr>
+      </tbody>
+    </table></div>
   </div>
-  <p>Hocanın Türkçe anlattığı kısım. Potansiyelin mutlak bir değeri yok, sadece farkı ölçülüyor. Prizdeki 220 V toprağa göre bir potansiyel fark, bazen de sonsuzu sıfır alıp ona göre konuşuyoruz. \(\phi\)'ye bir sabit eklemek \(\mathbf E\)'yi değiştirmiyor, çünkü sabitin gradyanı sıfır.</p>
-  <p>\(\mathbf A\)'da hikaye aynı, sadece vektör olduğu için biraz daha karışık. Herhangi bir skaler fonksiyon \(\lambda\)'nın gradyanı eklenirse curl değişmiyor ve \(\mathbf B\) aynı kalıyor, çünkü \(\nabla\times\nabla\lambda \equiv 0\). \(\mathbf E\)'nin de değişmemesi için \(\phi\) birlikte kaydırılıyor:</p>
-  <div class="eq">\[ \boxed{\;\mathbf A' = \mathbf A + \nabla\lambda, \qquad \phi' = \phi - \frac{\partial\lambda}{\partial t}\;} \]</div>
-  <p>Kontrol:</p>
-  <div class="eq">\[ \mathbf E' = -\nabla\phi' - \frac{\partial\mathbf A'}{\partial t} = -\nabla\phi + \nabla\frac{\partial\lambda}{\partial t} - \frac{\partial\mathbf A}{\partial t} - \frac{\partial}{\partial t}\nabla\lambda = \mathbf E \]</div>
-  <p>Buna ayar dönüşümü <span class="en">gauge transformation</span> deniyor. Bu serbestlik \(\nabla\cdot\mathbf A\)'yı istediğimiz gibi seçmemize izin veriyor <span class="en">gauge fixing</span>. İki yaygın seçim:</p>
-  <div class="eq">\[ \text{Coulomb:}\;\; \nabla\cdot\mathbf A = 0, \qquad\qquad \text{Lorenz:}\;\; \nabla\cdot\mathbf A + \mu_0\varepsilon_0\,\frac{\partial\phi}{\partial t} = 0 \]</div>
-  <p>Hocanın ısrarla vurguladığı nokta: Lorenz ayarı Danimarkalı Ludvig Lorenz'in. Lorentz kuvveti, Lorentz dönüşümü ve 4. dersteki Lorentz osilatörü Hollandalı Hendrik Lorentz'in. İki farklı kişi. Transkriptte "low-end gauge" diye geçiyor.</p>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> Dört koşul ve her birinin hangi Maxwell denkleminden geldiği.</li>
+      <li><b>Türet</b> Kutu ve halka: integral hali yaz, \(h\to0\), geriye kalan yüzeyler ya da kenarlar.</li>
+      <li><b>Hesap</b> Alanın ara yüzde kırılması: \(E_\parallel\) ve \(D_\perp\) sürekli (Soru S6).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 13 -->
 <section id="s13">
   <div class="sec-head">
     <span class="num">13</span>
-    <h2>Potansiyeller için dalga denklemi <span class="en">inhomogeneous wave equation</span></h2>
-    <span class="stamp">kayıt 1:46, 1:53 – 1:59</span>
+    <h2>Skaler ve vektör potansiyel <span class="en">scalar and vector potential</span></h2>
   </div>
-  <p>Hoca \(\mathbf A\) için dalga denklemini evde türetmeyi istedi ve türetmede bir terimi yok etmek gerektiğini, bunu Lorenz ayarının yaptığını söyledi. Ampère–Maxwell yasasından başlanıyor:</p>
-  <div class="eq">\[ \nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\,\frac{\partial\mathbf E}{\partial t} \]</div>
-  <p>\(\mathbf B = \nabla\times\mathbf A\) ve \(\mathbf E = -\nabla\phi - \partial\mathbf A/\partial t\) konuyor, sol tarafa yine BAC-CAB:</p>
-  <div class="eq">\[ \nabla(\nabla\cdot\mathbf A) - \nabla^2\mathbf A = \mu_0\mathbf J - \mu_0\varepsilon_0\,\nabla\frac{\partial\phi}{\partial t} - \mu_0\varepsilon_0\,\frac{\partial^2\mathbf A}{\partial t^2} \]</div>
-  <p>Terimler toplanınca:</p>
-  <div class="eq">\[ \nabla^2\mathbf A - \mu_0\varepsilon_0\,\frac{\partial^2\mathbf A}{\partial t^2} - \nabla\!\left(\nabla\cdot\mathbf A + \mu_0\varepsilon_0\,\frac{\partial\phi}{\partial t}\right) = -\mu_0\mathbf J \]</div>
-  <p>Yok edilmesi gereken terim parantezin içi ve Lorenz ayarında tam olarak sıfır:</p>
-  <div class="eq">\[ \boxed{\;\nabla^2\mathbf A - \frac{1}{c^2}\frac{\partial^2\mathbf A}{\partial t^2} = -\mu_0\mathbf J, \qquad \nabla^2\phi - \frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2} = -\frac{\rho}{\varepsilon_0}\;} \]</div>
-  <p>\(\phi\) denklemi aynı yolla Gauss yasasından çıkıyor, türetmesi Ek B'de (S9). Coulomb ayarında denklemler bu kadar temiz ayrışmıyor, Lorenz ayarının tercih sebebi bu.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Altı alan bileşeni yerine dört potansiyel bileşeniyle çalışmak. İki vektör özdeşliği iki homojen Maxwell denklemini otomatik sağlatıyor.</p>
+  </div>
+  <h3>Skaler potansiyel</h3>
+  <p>Elektrostatikte \(\mathbf B\) değişmiyor, Faraday'ın sağ tarafı sıfır: \(\nabla\times\mathbf E=0\). Her skaler fonksiyon için şu özdeşlik doğru:</p>
+  <div class="eq">\[ \nabla\times(\nabla f) \equiv 0 \]</div>
+  <p>Rotasyoneli sıfır olan bir alan bir skalerin gradyanı olarak yazılabiliyor: \(\mathbf E=-\nabla\phi\). Eksi işaret bir gelenek: alan potansiyelin azaldığı yöne bakıyor.</p>
+  <h3>Vektör potansiyel</h3>
+  <p>Aynı mantık \(\mathbf B\) için. \(\nabla\cdot\mathbf B=0\) her zaman doğru ve her vektör alanı için:</p>
+  <div class="eq">\[ \nabla\cdot(\nabla\times\mathbf A) \equiv 0 \;\Rightarrow\; \mathbf B = \nabla\times\mathbf A \]</div>
+  <p>\(\phi\) skaler, \(\mathbf A\) vektör. Bazı problemlerde önce \(\mathbf A\)'yı bulup rotasyonelini almak, \(\mathbf B\)'yi doğrudan hesaplamaktan çok daha kolay.</p>
+  <h3>Zamana bağlı durumda E</h3>
+  <p>Faraday'a \(\mathbf B=\nabla\times\mathbf A\) koy:</p>
+  <div class="eq">\[ \nabla\times\mathbf E = -\frac{\partial}{\partial t}(\nabla\times\mathbf A) \;\Rightarrow\; \nabla\times\left(\mathbf E + \frac{\partial\mathbf A}{\partial t}\right) = 0 \;\Rightarrow\; \boxed{\;\mathbf E = -\nabla\phi - \frac{\partial\mathbf A}{\partial t}\;} \]</div>
+  <p>Parantezin rotasyoneli sıfır, o halde o da bir gradyan. Statik durumda \(\partial_t\mathbf A=0\) ve eski \(\mathbf E=-\nabla\phi\)'ye dönülüyor.</p>
 
+  <div class="err">
+    <span class="label">Dikkat · hangi özdeşlik</span>
+    <p>Sıfır olan iki kombinasyon: gradyanın rotasyoneli, \(\nabla\times(\nabla f)=0\), ve rotasyonelin diverjansı, \(\nabla\cdot(\nabla\times\mathbf A)=0\). “Diverjansın rotasyoneli” anlamsız: diverjans skaler, skalerin rotasyoneli alınmaz.</p>
+  </div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\phi\)</td><td>skaler potansiyel <span class="en">scalar potential</span><span class="nm">Bazı kitaplarda \(V\).</span></td><td>V</td></tr>
+        <tr><td>\(\mathbf A\)</td><td>vektör potansiyel <span class="en">vector potential</span><span class="nm">Bölüm 9 ve 12'deki alan \(A\) ile karıştırma; kalın harf vektör.</span></td><td>T·m = V·s/m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(\mathbf B=\nabla\times\mathbf A\), \(\mathbf E=-\nabla\phi-\partial_t\mathbf A\) ve iki özdeşlik.</li>
+      <li><b>Türet</b> \(\mathbf E\)'nin ifadesi, Faraday'dan üç adım.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <div class="sec-head">
+    <span class="num">14</span>
+    <h2>Ayar serbestliği <span class="en">gauge freedom</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Potansiyeller tek değil: aynı \(\mathbf E\) ve \(\mathbf B\)'yi veren sonsuz sayıda \((\phi,\mathbf A)\) çifti var. Bu serbestliği denklemleri sadeleştirmek için kullanıyoruz.</p>
+  </div>
+  <p>Potansiyelin mutlak değeri yok, sadece farkı ölçülüyor. Prizdeki 220 V toprağa göre bir fark; bazen de sonsuzu sıfır alıp ona göre konuşuyoruz. \(\phi\)'ye sabit eklemek \(\mathbf E\)'yi değiştirmiyor, çünkü sabitin gradyanı sıfır.</p>
+  <p>\(\mathbf A\)'da hikâye aynı, sadece vektör olduğu için biraz daha zengin. Herhangi bir skaler fonksiyon \(\lambda(\mathbf r,t)\)'nin gradyanı eklenirse rotasyonel değişmiyor (\(\nabla\times\nabla\lambda\equiv0\)) ve \(\mathbf B\) aynı kalıyor. \(\mathbf E\)'nin de değişmemesi için \(\phi\) birlikte kaydırılıyor:</p>
+  <div class="eq">\[ \boxed{\;\mathbf A' = \mathbf A + \nabla\lambda, \qquad \phi' = \phi - \frac{\partial\lambda}{\partial t}\;} \]</div>
+  <p>Kontrol:</p>
+  <div class="eq">\[ \mathbf E' = -\nabla\phi' - \frac{\partial\mathbf A'}{\partial t} = -\nabla\phi + \nabla\frac{\partial\lambda}{\partial t} - \frac{\partial\mathbf A}{\partial t} - \frac{\partial}{\partial t}\nabla\lambda = \mathbf E \]</div>
+  <p>Buna ayar dönüşümü <span class="en">gauge transformation</span> deniyor. Bu serbestlik \(\nabla\cdot\mathbf A\)'yı istediğimiz gibi seçmemize izin veriyor <span class="en">gauge fixing</span>. İki yaygın seçim:</p>
+  <div class="eq">\[ \text{Coulomb:}\;\; \nabla\cdot\mathbf A = 0, \qquad\qquad \text{Lorenz:}\;\; \nabla\cdot\mathbf A + \mu_0\varepsilon_0\,\frac{\partial\phi}{\partial t} = 0 \]</div>
+
+  <div class="err">
+    <span class="label">Dikkat · Lorenz ≠ Lorentz</span>
+    <p>Lorenz ayarı Danimarkalı Ludvig Lorenz'in (t yok). Lorentz kuvveti, Lorentz dönüşümü ve 4. haftadaki Lorentz osilatörü Hollandalı Hendrik Lorentz'in. İki farklı kişi; hoca bunu özellikle vurguladı.</p>
+    <p>Buradaki \(\lambda\) dalga boyu değil, keyfi bir ayar fonksiyonu.</p>
+  </div>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\lambda(\mathbf r,t)\)</td><td>ayar fonksiyonu <span class="en">gauge function</span><span class="nm">Bazı kitaplarda \(\chi\) ya da \(\Lambda\).</span></td><td>V·s</td></tr>
+        <tr><td>\(\mathbf A',\ \phi'\)</td><td>dönüştürülmüş potansiyeller<span class="nm">Üssü işareti burada türev değil, “yeni” demek.</span></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> Ayar dönüşümü ve iki ayar koşulu.</li>
+      <li><b>Türet</b> \(\mathbf E'=\mathbf E\) ve \(\mathbf B'=\mathbf B\) kontrolü.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 15 -->
+<section id="s15">
+  <div class="sec-head">
+    <span class="num">15</span>
+    <h2>Potansiyeller için dalga denklemi <span class="en">inhomogeneous wave equation</span> <span class="hw">evde türet</span></h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Kaynak varken (\(\rho\), \(\mathbf J\)) potansiyellerin sağladığı denklemleri buluyoruz. Lorenz ayarı karışık bir terimi tam olarak yok ediyor ve dört bileşen birbirinden ayrık, aynı biçimde dört dalga denklemi sağlıyor.</p>
+  </div>
+  <p>Hocanın evde türetin dediği \(\mathbf A\) denklemi. Ampère–Maxwell'den başla:</p>
+  <ol class="steps">
+    <li>Kaynaklı Ampère–Maxwell:
+      <div class="eq">\[ \nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\,\frac{\partial\mathbf E}{\partial t} \]</div></li>
+    <li>\(\mathbf B=\nabla\times\mathbf A\) ve \(\mathbf E=-\nabla\phi-\partial_t\mathbf A\) koy; sola BAC-CAB:
+      <div class="eq">\[ \nabla(\nabla\cdot\mathbf A) - \nabla^2\mathbf A = \mu_0\mathbf J - \mu_0\varepsilon_0\,\nabla\frac{\partial\phi}{\partial t} - \mu_0\varepsilon_0\,\frac{\partial^2\mathbf A}{\partial t^2} \]</div></li>
+    <li>Gradyanlı terimleri bir araya topla:
+      <div class="eq">\[ \nabla^2\mathbf A - \mu_0\varepsilon_0\,\frac{\partial^2\mathbf A}{\partial t^2} - \nabla\!\left(\nabla\cdot\mathbf A + \mu_0\varepsilon_0\,\frac{\partial\phi}{\partial t}\right) = -\mu_0\mathbf J \]</div></li>
+    <li>Parantezin içi Lorenz ayarında tam olarak sıfır. Yok edilmesi gereken terim buydu:
+      <div class="eq">\[ \boxed{\;\nabla^2\mathbf A - \frac{1}{c^2}\frac{\partial^2\mathbf A}{\partial t^2} = -\mu_0\mathbf J, \qquad \nabla^2\phi - \frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2} = -\frac{\rho}{\varepsilon_0}\;} \]</div></li>
+  </ol>
+  <p>\(\phi\) denklemi aynı yolla Gauss yasasından çıkıyor (Soru S9). Coulomb ayarında denklemler bu kadar temiz ayrışmıyor; Lorenz ayarının tercih sebebi bu.</p>
   <h3>d'Alembert operatörü <span class="en">d'Alembertian</span></h3>
-  <p>Hocanın sorup sınıfın hatırlayamadığı operatör:</p>
   <div class="eq">\[ \Box^2 \equiv \nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2} \;\Rightarrow\; \Box^2\mathbf A = -\mu_0\mathbf J, \qquad \Box^2\phi = -\frac{\rho}{\varepsilon_0} \]</div>
-  <p>Dört bileşenin her biri aynı formda, birbirinden ayrık bir skaler denklem sağlıyor. İşaret konvansiyonu kitaba göre değişiyor, bazı kaynaklar \(\Box^2 = c^{-2}\partial_t^2 - \nabla^2\) yazıyor.</p>
-
+  <p>Dört bileşenin her biri aynı biçimde, birbirinden ayrık bir skaler denklem sağlıyor. İşaret konvansiyonu kitaba göre değişiyor; bazı kaynaklar \(\Box^2=c^{-2}\partial_t^2-\nabla^2\) yazıyor.</p>
   <h3>Dersin başına dönüş</h3>
-  <p>Statik durumda zaman türevleri düşüyor:</p>
+  <p>Statik durumda zaman türevleri düşüyor ve Bölüm 3'ün Poisson denklemi geri geliyor:</p>
   <div class="eq">\[ \nabla^2\phi = -\frac{\rho}{\varepsilon_0}, \qquad \nabla^2\mathbf A = -\mu_0\mathbf J \]</div>
-  <p>Dersin ilk dakikasında sorulan Poisson denklemi bu. Kaynak yoksa (\(\rho = 0\), \(\mathbf J = 0\)) denklem homojen <span class="en">homogeneous</span>, çözümleri Bölüm 4'teki düzlem dalgalar. Kaynak varsa homojen değil <span class="en">inhomogeneous</span>. Hocanın son sorusu bunun hangi yöntemle çözüleceğiydi, bir öğrenci "nümerik" dedi.</p>
+  <p>Kaynak yoksa (\(\rho=0\), \(\mathbf J=0\)) denklem homojen <span class="en">homogeneous</span> ve çözümleri Bölüm 5'teki düzlem dalgalar. Kaynak varsa homojen değil <span class="en">inhomogeneous</span>. Derste sorulan son soru bunun nasıl çözüleceğiydi; sınıftan “nümerik” cevabı geldi.</p>
   <p><span class="extra">derste yok</span> Analitik yol Green fonksiyonu yöntemi <span class="en">Green's function method</span>. Sonucu gecikmeli potansiyeller <span class="en">retarded potentials</span>:</p>
   <div class="eq">\[ \phi(\mathbf r,t) = \frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\mathbf r', t_r)}{|\mathbf r - \mathbf r'|}\,d^3r', \qquad \mathbf A(\mathbf r,t) = \frac{\mu_0}{4\pi}\int\frac{\mathbf J(\mathbf r', t_r)}{|\mathbf r - \mathbf r'|}\,d^3r', \qquad t_r = t - \frac{|\mathbf r - \mathbf r'|}{c} \]</div>
-  <p>Kaynaktaki bir değişiklik gözlem noktasına anında değil, ışık hızıyla gecikmeli ulaşıyor. Statik limitte \(t_r = t\) olunca elektrostatik ve manyetostatiğin bilinen potansiyel integralleri çıkıyor.</p>
+  <p>Kaynaktaki bir değişiklik gözlem noktasına anında değil, ışık hızıyla gecikmeli ulaşıyor. Statik limitte \(t_r=t\) ve elektrostatiğin bilinen potansiyel integralleri çıkıyor.</p>
+
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\Box^2\)</td><td>d'Alembert operatörü<span class="nm">Kutu: dört boyutlu (uzay + zaman) Laplasyan.</span></td><td>1/m²</td></tr>
+        <tr><td>\(\mathbf r,\ \mathbf r'\)</td><td>gözlem noktası ve kaynak noktası<span class="nm">Üssü işareti: kaynak.</span></td><td>m</td></tr>
+        <tr><td>\(t_r\)</td><td>gecikmeli zaman <span class="en">retarded time</span><span class="nm">r: <i>retarded</i>.</span></td><td>s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> \(\mathbf A\) denklemi: dört adım, kilit nokta Lorenz ayarının parantezi sıfırlaması. Hoca evde bıraktı.</li>
+      <li><b>Türet</b> \(\phi\) denklemi Gauss'tan (S9).</li>
+      <li><b>Ezber</b> \(\Box^2\) tanımı; statik limitte Poisson.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- Ek A -->
 <section id="ekA">
   <div class="sec-head">
     <span class="num">A</span>
-    <h2>Hata listesi</h2>
-    <span class="stamp">ders ve transkript</span>
+    <h2>Formül kartı</h2>
   </div>
-  <p>Yukarıdaki kırmızı kutuların ve transkriptteki yanlış tanımaların tek tabloda özeti. Transkript satırlarında fizik hatası yok, sadece Whisper'ın yanlış duyduğu terimler var.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Nerede</th><th>Yazılan ya da söylenen</th><th>Doğrusu</th></tr></thead>
-      <tbody>
-        <tr><td>Ders 0:12 · kavite</td><td>Kavite modları ışığın kuantizasyonu</td><td>Ayrık olan klasik mod frekansları. Foton, her modun ayrıca kuantize edilmesinden geliyor</td></tr>
-        <tr><td>Ders 1:04 · kayıplı ortam</td><td>\(u_B &gt; u_E\), çünkü E Joule ısınmasıyla enerji kaybediyor</td><td>Sonuç doğru, sebep iletim akımı terimi. \(\langle u_B\rangle/\langle u_E\rangle = \sqrt{1+(\sigma/\varepsilon\omega)^2}\)</td></tr>
-        <tr><td>İlk parça 0:05</td><td>i cross i = 1</td><td>\(\hat x\cdot\hat x = 1\), nokta çarpım</td></tr>
-        <tr><td>Transkript 1:08</td><td>S = D × B</td><td>\(\mathbf S = \mathbf E\times\mathbf H\). \(\mathbf D\times\mathbf B\) momentum yoğunluğu</td></tr>
-        <tr><td>Transkript 1:37</td><td>curl of divergence</td><td>curl of gradient</td></tr>
-        <tr><td>Transkript 0:00</td><td>person equation</td><td><span class="en">Poisson equation</span></td></tr>
-        <tr><td>Transkript 0:10</td><td>hand-most equation</td><td><span class="en">Helmholtz equation</span></td></tr>
-        <tr><td>Transkript 0:13</td><td>condensation of light, skin states</td><td><span class="en">quantization of light, eigenstates</span></td></tr>
-        <tr><td>Transkript 0:38</td><td>DLH3 medium</td><td><span class="en">dielectric medium</span></td></tr>
-        <tr><td>Transkript 0:44</td><td>punitive function, abomination of light</td><td><span class="en">permittivity function, attenuation</span></td></tr>
-        <tr><td>Transkript 0:55</td><td>cell of the internet, 7 minutes</td><td><span class="en">inductor, solenoid</span></td></tr>
-        <tr><td>Transkript 1:03</td><td>most medium, boolean medium</td><td><span class="en">lossy medium</span></td></tr>
-        <tr><td>Transkript 1:07</td><td>Pointing vector</td><td><span class="en">Poynting vector</span></td></tr>
-        <tr><td>Transkript 1:10 – 1:24</td><td>Gaussian p-box, Go Slow, unparable</td><td><span class="en">Gaussian pillbox, Gauss's law, Amperian loop</span></td></tr>
-        <tr><td>Transkript 1:11</td><td>field of consciousness</td><td><span class="en">continuity of the fields</span></td></tr>
-        <tr><td>Transkript 1:47</td><td>low-end gauge</td><td><span class="en">Lorenz gauge</span></td></tr>
-        <tr><td>Transkript 1:32, 1:37:54</td><td>Lehçe satırlar, Türkçe cümle</td><td>Whisper uydurması, derste geçmiyor</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <p>Bu haftanın bütün kutulu sonuçları tek tabloda. Sınavdan önce her satırı kapatıp yazabiliyor musun, bak; yazamadığın satırın bölümüne dön.</p>
+  <div class="tbl"><table class="card">
+    <thead><tr><th>Formül</th><th>Ne için</th><th>Bölüm</th></tr></thead>
+    <tbody>
+      <tr><td>\(\nabla^2\mathbf E=\mu_0\varepsilon_0\,\partial_t^2\mathbf E\)</td><td>boşlukta dalga denklemi</td><td>2</td></tr>
+      <tr><td>\(c=1/\sqrt{\mu_0\varepsilon_0}\)</td><td>ışık hızı, katsayıdan</td><td>2</td></tr>
+      <tr><td>\(k_m=m\pi/L,\ \ \omega_m=m\pi c/L\)</td><td>iki duvar arasındaki modlar</td><td>4</td></tr>
+      <tr><td>\(\partial_t\to-i\omega,\ \ \nabla\to i\mathbf k\)</td><td>düzlem dalgada türev</td><td>5</td></tr>
+      <tr><td>\(k=\omega/c,\ \ \mathbf k\cdot\mathbf E_0=0,\ \ \mathbf B=\mathbf k\times\mathbf E/\omega\)</td><td>boşlukta düzlem dalga</td><td>5</td></tr>
+      <tr><td>\(v_p=c/n,\ \ n=\sqrt{\varepsilon_r\mu_r},\ \ \lambda=\lambda_0/n\)</td><td>ortamda dalga</td><td>7</td></tr>
+      <tr><td>\(\tilde n=n+i\kappa,\ \ \tilde n^2=\varepsilon_r=\varepsilon_1+i\varepsilon_2\)</td><td>kompleks indis</td><td>8</td></tr>
+      <tr><td>\(\varepsilon_1=n^2-\kappa^2,\ \ \varepsilon_2=2n\kappa\)</td><td>\(n,\kappa\)'dan \(\varepsilon\)'a</td><td>8</td></tr>
+      <tr><td>\(n,\kappa=\sqrt{(|\varepsilon_r|\pm\varepsilon_1)/2}\)</td><td>\(\varepsilon\)'dan \(n,\kappa\)'ya</td><td>8</td></tr>
+      <tr><td>\(\alpha=2\kappa\omega/c=4\pi\kappa/\lambda_0\)</td><td>şiddetin soğurma katsayısı</td><td>8</td></tr>
+      <tr><td>\(R=\dfrac{(n-1)^2+\kappa^2}{(n+1)^2+\kappa^2}\)</td><td>dik gelişte yansıma</td><td>8</td></tr>
+      <tr><td>\(u=\tfrac12(\mathbf E\cdot\mathbf D+\mathbf B\cdot\mathbf H)\)</td><td>enerji yoğunluğu</td><td>9</td></tr>
+      <tr><td>\(\langle u_B\rangle/\langle u_E\rangle=\sqrt{1+(\sigma/\varepsilon\omega)^2}\)</td><td>kayıplı ortamda paylaşım</td><td>10</td></tr>
+      <tr><td>\(\mathbf S=\mathbf E\times\mathbf H,\ \ I=\tfrac12c\varepsilon_0E_0^2\)</td><td>enerji akısı ve şiddet</td><td>11</td></tr>
+      <tr><td>\(D_{1\perp}-D_{2\perp}=\sigma_f,\ \ B_{1\perp}=B_{2\perp}\)</td><td>dik bileşenler</td><td>12</td></tr>
+      <tr><td>\(E_{1\parallel}=E_{2\parallel},\ \ \hat n\times(\mathbf H_1-\mathbf H_2)=\mathbf K_f\)</td><td>paralel bileşenler</td><td>12</td></tr>
+      <tr><td>\(\mathbf B=\nabla\times\mathbf A,\ \ \mathbf E=-\nabla\phi-\partial_t\mathbf A\)</td><td>potansiyeller</td><td>13</td></tr>
+      <tr><td>\(\mathbf A'=\mathbf A+\nabla\lambda,\ \ \phi'=\phi-\partial_t\lambda\)</td><td>ayar dönüşümü</td><td>14</td></tr>
+      <tr><td>\(\nabla\cdot\mathbf A+\mu_0\varepsilon_0\,\partial_t\phi=0\)</td><td>Lorenz ayarı</td><td>14</td></tr>
+      <tr><td>\(\Box^2\mathbf A=-\mu_0\mathbf J,\ \ \Box^2\phi=-\rho/\varepsilon_0\)</td><td>potansiyeller için dalga denklemi</td><td>15</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- Ek B -->
 <section id="ekB">
   <div class="sec-head">
     <span class="num">B</span>
+    <h2>Türetme iskeletleri</h2>
+  </div>
+  <p>Sınavda “türet” denebilecek her şeyin kilit adımları. Boş kâğıda sadece bu adımlara bakarak baştan yaz; takıldığın adımın bölümüne dön. <span class="hw">evde türet</span> işaretlileri hoca evde bıraktı.</p>
+
+  <div class="skel">
+    <h3>1 · Boşlukta dalga denklemi <a href="#s2">→ Bölüm 2</a></h3>
+    <ol>
+      <li>Faraday'ın rotasyoneli: \(\nabla\times(\nabla\times\mathbf E)=-\partial_t(\nabla\times\mathbf B)\).</li>
+      <li>Ampère–Maxwell'i koy: sağ taraf \(-\mu_0\varepsilon_0\partial_t^2\mathbf E\).</li>
+      <li>BAC-CAB: sol taraf \(\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E\).</li>
+      <li>Gauss \(\nabla\cdot\mathbf E=0\); katsayıdan \(v=1/\sqrt{\mu_0\varepsilon_0}\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>2 · Düzlem dalganın özellikleri <a href="#s5">→ Bölüm 5</a></h3>
+    <ol>
+      <li>\(\mathbf E_0e^{i(\mathbf k\cdot\mathbf r-\omega t)}\) dene; \(\nabla\to i\mathbf k\), \(\partial_t\to-i\omega\).</li>
+      <li>Dalga denkleminden \(k^2=\omega^2/c^2\).</li>
+      <li>Gauss'tan \(\mathbf k\cdot\mathbf E_0=0\): enine.</li>
+      <li>Faraday'dan \(\mathbf B=\mathbf k\times\mathbf E/\omega\), \(|\mathbf B|=|\mathbf E|/c\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>3 · Ortamda kırılma indisi <span class="hw">evde türet</span> <a href="#s7">→ Bölüm 7</a></h3>
+    <ol>
+      <li>\(\mathbf D=\varepsilon\mathbf E\), \(\mathbf B=\mu\mathbf H\) ile Maxwell; 1'deki adımlar aynen.</li>
+      <li>\(\nabla^2\mathbf E=\mu\varepsilon\,\partial_t^2\mathbf E\) ⇒ \(v=1/\sqrt{\mu\varepsilon}=c/\sqrt{\mu_r\varepsilon_r}=c/n\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>4 · Kompleks indis ve soğurma <a href="#s8">→ Bölüm 8</a></h3>
+    <ol>
+      <li>\((n+i\kappa)^2=\varepsilon_1+i\varepsilon_2\); gerçek ve sanal kısımları eşitle.</li>
+      <li>\(e^{i\tilde nk_0z}=e^{-\kappa k_0z}e^{ink_0z}\): sönüm ve salınım.</li>
+      <li>Şiddet \(|E|^2\) ⇒ \(e^{-2\kappa k_0z}\) ⇒ \(\alpha=2\kappa k_0=4\pi\kappa/\lambda_0\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>5 · Enerji yoğunluğu <span class="hw">evde türet</span> <a href="#s9">→ Bölüm 9</a></h3>
+    <ol>
+      <li>Kondansatör: \(\tfrac12CV^2\), \(C=\varepsilon A/d\), \(V=Ed\), hacme böl ⇒ \(\tfrac12\varepsilon E^2\).</li>
+      <li>Bobin: \(\tfrac12LI^2\), \(L=\mu N^2A/\ell\), \(I=B\ell/\mu N\), hacme böl ⇒ \(B^2/2\mu\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>6 · Ara yüz sınır koşulları <a href="#s12">→ Bölüm 12</a></h3>
+    <ol>
+      <li>Kutu, \(h\to0\): \(\oint\mathbf D\cdot d\mathbf a=Q_f\) ⇒ \(D_{1\perp}-D_{2\perp}=\sigma_f\); \(\oint\mathbf B\cdot d\mathbf a=0\) ⇒ \(B_\perp\) sürekli.</li>
+      <li>Halka, \(h\to0\), akı sıfır: Faraday ⇒ \(E_\parallel\) sürekli; Ampère–Maxwell ⇒ \(H_\parallel\) farkı \(K_f\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>7 · E'nin potansiyellerle yazılışı <a href="#s13">→ Bölüm 13</a></h3>
+    <ol>
+      <li>\(\nabla\cdot\mathbf B=0\) ⇒ \(\mathbf B=\nabla\times\mathbf A\).</li>
+      <li>Faraday ⇒ \(\nabla\times(\mathbf E+\partial_t\mathbf A)=0\) ⇒ \(\mathbf E+\partial_t\mathbf A=-\nabla\phi\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>8 · Potansiyeller için dalga denklemi <span class="hw">evde türet</span> <a href="#s15">→ Bölüm 15</a></h3>
+    <ol>
+      <li>Ampère–Maxwell'e \(\mathbf B\) ve \(\mathbf E\)'nin potansiyel hallerini koy, sola BAC-CAB.</li>
+      <li>\(\nabla(\nabla\cdot\mathbf A+\mu_0\varepsilon_0\partial_t\phi)\) terimini topla; Lorenz ayarında sıfır ⇒ \(\Box^2\mathbf A=-\mu_0\mathbf J\).</li>
+      <li>\(\phi\) için Gauss'a \(\mathbf E=-\nabla\phi-\partial_t\mathbf A\) koy, \(\nabla\cdot\mathbf A\) yerine Lorenz ⇒ \(\Box^2\phi=-\rho/\varepsilon_0\).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Ek C -->
+<section id="ekC">
+  <div class="sec-head">
+    <span class="num">C</span>
+    <h2>Karışmasın: aynı harf, farklı anlam</h2>
+  </div>
+  <p>Ders boyunca aynı harf farklı şeyler için kullanılıyor; bazen aynı hafta içinde bile. Bir formüle bakarken önce harfin bu bağlamda ne olduğunu, sonra birimini kontrol et. Birim çoğu zaman en hızlı ayırt etme yolu.</p>
+  <div class="tbl"><table class="mix">
+    <thead><tr><th>Harf</th><th>Bu haftada</th><th>Başka yerde</th><th>Nasıl ayırırsın</th></tr></thead>
+    <tbody>
+      <tr><td>\(\varepsilon_1,\varepsilon_2\)</td><td>Bölüm 8: \(\varepsilon_r\)'nin gerçek ve sanal kısmı (4. hafta da böyle). Bölüm 12: 1. ve 2. ortamın \(\varepsilon\)'u.</td><td>9. hafta: yalıtkanın ve metalin \(\varepsilon\)'u.</td><td>“\(+i\)” ile toplanıyorsa kısımlar; yanında \(\mu_1,\mu_2\), \(z>0\), “ortam” varsa ortamlar.</td></tr>
+      <tr><td>\(\varepsilon\)</td><td>\(\mathbf D=\varepsilon\mathbf E\): mutlak geçirgenlik, F/m, \(\varepsilon=\varepsilon_0\varepsilon_r\).</td><td>9. hafta: \(\varepsilon(z)\) bağıl ve birimsiz; \(\varepsilon_0\) ayrıca yazılı (\(-i\omega\varepsilon_0\varepsilon(z)\mathbf E\)).</td><td>Yanında \(\varepsilon_0\) çarpanı ayrıca yazılıysa \(\varepsilon\) bağıldır.</td></tr>
+      <tr><td>\(\tilde n\)</td><td>\(n+i\kappa\).</td><td>6. hafta \(n_R+i\,n_I\); 8. hafta \(n_R+i\kappa\).</td><td>Üçü aynı şey: gerçek kısım kırılma, sanal kısım sönüm.</td></tr>
+      <tr><td>\(\kappa\)</td><td>\(\tilde n\)'nın sanal kısmı, birimsiz.</td><td>9. hafta: \(\kappa_j=\sqrt{k_x^2-\varepsilon_j\omega^2/c^2}\), sönüm sabiti, 1/m.</td><td>Birim: birimsizse sönüm katsayısı, 1/m ise üstel sönüm sabiti.</td></tr>
+      <tr><td>\(\alpha\)</td><td>Şiddetin soğurma katsayısı \(4\pi\kappa/\lambda_0\), \(I\propto e^{-\alpha z}\).</td><td>5. hafta (metal, \(\omega&lt;\omega_p\)) ve 7. hafta (kesimin altı): alanın sönüm sabiti, \(E\propto e^{-\alpha z}\).</td><td>Şiddet \(\alpha\)'sı = 2 × alan sönüm sabiti. Üstel neyin önünde, ona bak.</td></tr>
+      <tr><td>\(\delta\)</td><td>Bu hafta yok.</td><td>5–6. hafta deri kalınlığı \(\lambda_0/(2\pi\kappa)\) (alan \(1/e\)); 9. hafta \(\delta_d,\delta_m\); 5. hafta \(\delta(\omega-\omega')\) Dirac deltası.</td><td>Dirac deltasının içinde bir argüman var; deri kalınlığı bir uzunluk.</td></tr>
+      <tr><td>\(\gamma\)</td><td>Bu hafta yok.</td><td>4–5. hafta sönüm hızı (1/s), Lorentz ve Drude'da. 7–8. hafta \(\gamma^2=\omega^2/c^2-k^2\) (1/m²), dalga kılavuzunda enine dalga sayısı.</td><td>Paydada \(\omega\)'yla çarpılmış bir \(i\gamma\) terimi varsa sönüm (\(\omega_0^2-\omega^2-i\omega\gamma\)); Helmholtz denkleminde \(+\gamma^2\) ise dalga sayısı.</td></tr>
+      <tr><td>\(\sigma\)</td><td>Bölüm 10: iletkenlik, S/m. Bölüm 12: \(\sigma_f\) yüzey yükü, C/m².</td><td>5. hafta: Drude iletkenliği \(\sigma(\omega)\).</td><td>Alt indis \(f\) ve birim.</td></tr>
+      <tr><td>\(k\) ve \(K\)</td><td>\(k\) dalga sayısı (1/m); \(K_f\) yüzey akımı (A/m).</td><td>7. hafta: \(k\) kılavuz boyunca yayılma sabiti (\(k_z\)); 9. hafta \(k_x\).</td><td>Büyük harf akım; küçük harf dalga sayısı. Alt indis yönü söyler.</td></tr>
+      <tr><td>\(n\)</td><td>Kırılma indisi. Bölüm 4'te moddaki foton sayısı. \(\hat n\): birim normal.</td><td>5. hafta: birim hacimdeki elektron sayısı (\(\omega_p^2=ne^2/m\varepsilon_0\)); 4. haftada \(N/V\). 7. hafta TE\(_{mn}\)'de mod numarası.</td><td>Birimsiz ve \(\approx1\text{–}4\) ise indis; m⁻³ ise yoğunluk; tam sayıysa sayaç.</td></tr>
+      <tr><td>\(\lambda\)</td><td>Dalga boyu (\(\lambda_0\) vakumda). Bölüm 14: ayar fonksiyonu \(\lambda(\mathbf r,t)\).</td><td></td><td>Ayar fonksiyonunun türevi alınıyor (\(\nabla\lambda\), \(\partial_t\lambda\)).</td></tr>
+      <tr><td>\(u\)</td><td>Bölüm 9: enerji yoğunluğu. Bölüm 3: herhangi bir alan bileşeni.</td><td>6. hafta: \(u(t)\) zaman sinyali.</td><td>Enerji yoğunluğu hep \(E^2\), \(B^2\) ile gelir.</td></tr>
+      <tr><td>\(I\)</td><td>Bölüm 9: akım (A). Bölüm 11: şiddet (W/m²).</td><td></td><td>Birim.</td></tr>
+      <tr><td>\(A\)</td><td>\(\mathbf A\) vektör potansiyel (kalın). \(A\) yüzey alanı (Bölüm 9, 12).</td><td>6. hafta \(A(\omega)\) spektrum; 9. hafta \(A_1,A_2\) genlik.</td><td>Kalın harf vektör potansiyel.</td></tr>
+      <tr><td>\(V\)</td><td>Bölüm 9: gerilim.</td><td>4. hafta \(N/V\): hacim.</td><td>Birim.</td></tr>
+      <tr><td>\(L\)</td><td>Bölüm 4: kavite uzunluğu. Bölüm 9: indüktans.</td><td></td><td>Birim.</td></tr>
+      <tr><td>\(m\)</td><td>Bölüm 4: mod numarası.</td><td>4–5. hafta: elektron kütlesi.</td><td>Tam sayı mı, kg mı.</td></tr>
+      <tr><td>\(f\)</td><td>Frekans (Hz), \(\omega=2\pi f\).</td><td>4. hafta: osilatör gücü <span class="en">oscillator strength</span>, birimsiz.</td><td>Osilatör gücü \(\chi_e\) ve \(\varepsilon_r\) formüllerinin içinde çarpan olarak durur.</td></tr>
+      <tr><td>\(\omega\)'lar</td><td>\(\omega\): ışığın açısal frekansı. \(\omega_m\): kavite modu.</td><td>\(\omega_0\) rezonans (4. hafta), \(\omega_p\) plazma (5), \(\omega_{mn}\) kesim (7), \(\omega_{sp}\) yüzey plazmon (9).</td><td>Alt indis her zaman hangi özel frekans olduğunu söylüyor; \(\omega\) tek başına ışığınki.</td></tr>
+      <tr><td>\(e^{\mp i\omega t}\)</td><td>\(e^{-i\omega t}\): \(\partial_t\to-i\omega\), \(\tilde n=n+i\kappa\).</td><td>Mühendislik kitapları \(e^{+j\omega t}\): \(\partial_t\to+j\omega\), \(\tilde n=n-j\kappa\). 5–6. haftada Fourier tersini almak için \(e^{+i\omega' t}\) ile çarpılıyor; bu konvansiyon değişikliği değil.</td><td>Formül aldığın kaynağın konvansiyonuna bak.</td></tr>
+      <tr><td>Lorenz / Lorentz</td><td>Lorenz ayarı (Ludvig Lorenz).</td><td>Lorentz kuvveti, dönüşümü, osilatörü (Hendrik Lorentz).</td><td>Ayar koşulunda t yok.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek D -->
+<section id="ekD">
+  <div class="sec-head">
+    <span class="num">D</span>
+    <h2>Sembol sözlüğü</h2>
+  </div>
+  <p>Bu haftanın bütün sembolleri, gruplanmış. Ayrıntısı ve adının nereden geldiği ilgili bölümün sembol kutusunda.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Sembol</th><th>Ad</th><th>Birim</th><th>Bölüm</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4"><strong>Alanlar ve kaynaklar</strong></td></tr>
+      <tr><td>\(\mathbf E,\ \mathbf B\)</td><td>elektrik alan, manyetik alan</td><td>V/m, T</td><td>1</td></tr>
+      <tr><td>\(\mathbf D,\ \mathbf H\)</td><td>elektrik yer değiştirme, manyetik alan şiddeti</td><td>C/m², A/m</td><td>1</td></tr>
+      <tr><td>\(\mathbf P,\ \mathbf M\)</td><td>polarizasyon, mıknatıslanma</td><td>C/m², A/m</td><td>1</td></tr>
+      <tr><td>\(\rho,\ \mathbf J\)</td><td>yük ve akım yoğunluğu (\(f\): serbest)</td><td>C/m³, A/m²</td><td>1</td></tr>
+      <tr><td>\(\sigma_f,\ K_f\)</td><td>yüzey yük ve yüzey akım yoğunluğu</td><td>C/m², A/m</td><td>12</td></tr>
+      <tr><td colspan="4"><strong>Malzeme</strong></td></tr>
+      <tr><td>\(\varepsilon_0,\ \mu_0\)</td><td>vakumun geçirgenlikleri</td><td>F/m, H/m</td><td>1</td></tr>
+      <tr><td>\(\varepsilon,\ \mu\)</td><td>ortamın mutlak geçirgenlikleri</td><td>F/m, H/m</td><td>1</td></tr>
+      <tr><td>\(\varepsilon_r,\ \mu_r\)</td><td>bağıl geçirgenlikler</td><td>—</td><td>1</td></tr>
+      <tr><td>\(\varepsilon_1,\ \varepsilon_2\)</td><td>\(\varepsilon_r\)'nin gerçek ve sanal kısmı (Bölüm 12'de: ortamlar)</td><td>—</td><td>8, 12</td></tr>
+      <tr><td>\(n,\ \kappa,\ \tilde n\)</td><td>kırılma indisi, sönüm katsayısı, kompleks indis</td><td>—</td><td>7, 8</td></tr>
+      <tr><td>\(\sigma\)</td><td>iletkenlik</td><td>S/m</td><td>10</td></tr>
+      <tr><td colspan="4"><strong>Dalga</strong></td></tr>
+      <tr><td>\(\mathbf k,\ k,\ k_0\)</td><td>dalga vektörü, dalga sayısı, vakumdaki dalga sayısı</td><td>1/m</td><td>5, 7</td></tr>
+      <tr><td>\(\omega,\ f,\ T\)</td><td>açısal frekans, frekans, periyot</td><td>rad/s, Hz, s</td><td>5</td></tr>
+      <tr><td>\(\lambda,\ \lambda_0\)</td><td>dalga boyu, vakumdaki dalga boyu</td><td>m</td><td>5, 7</td></tr>
+      <tr><td>\(v_p,\ c\)</td><td>faz hızı, ışık hızı</td><td>m/s</td><td>2, 5</td></tr>
+      <tr><td>\(\mathbf E_0,\ E_0\)</td><td>genlik vektörü, genlik</td><td>V/m</td><td>5</td></tr>
+      <tr><td>\(\alpha\)</td><td>şiddet soğurma katsayısı</td><td>1/m</td><td>8</td></tr>
+      <tr><td>\(R\)</td><td>yansıma oranı</td><td>—</td><td>8</td></tr>
+      <tr><td>\(L,\ m,\ k_m,\ \omega_m\)</td><td>kavite boyu, mod numarası, modun dalga sayısı ve frekansı</td><td>m, —, 1/m, rad/s</td><td>4</td></tr>
+      <tr><td colspan="4"><strong>Enerji</strong></td></tr>
+      <tr><td>\(u,\ u_E,\ u_B\)</td><td>enerji yoğunluğu ve kısımları</td><td>J/m³</td><td>9</td></tr>
+      <tr><td>\(\mathbf S,\ I\)</td><td>Poynting vektörü, şiddet</td><td>W/m²</td><td>11</td></tr>
+      <tr><td colspan="4"><strong>Potansiyeller</strong></td></tr>
+      <tr><td>\(\phi,\ \mathbf A\)</td><td>skaler ve vektör potansiyel</td><td>V, T·m</td><td>13</td></tr>
+      <tr><td>\(\lambda(\mathbf r,t)\)</td><td>ayar fonksiyonu</td><td>V·s</td><td>14</td></tr>
+      <tr><td>\(t_r\)</td><td>gecikmeli zaman</td><td>s</td><td>15</td></tr>
+      <tr><td colspan="4"><strong>Operatörler</strong></td></tr>
+      <tr><td>\(\nabla,\ \nabla\cdot,\ \nabla\times\)</td><td>gradyan, diverjans, rotasyonel</td><td></td><td>2</td></tr>
+      <tr><td>\(\nabla^2,\ \Box^2\)</td><td>Laplasyan, d'Alembert operatörü</td><td></td><td>2, 15</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek E -->
+<section id="ekE">
+  <div class="sec-head">
+    <span class="num">E</span>
     <h2>Kendini test et</h2>
     <span class="stamp">kolaydan zora</span>
   </div>
-  <p>Cevabı açmadan önce kâğıtta çöz. Son üç soru derste anlatılanın bir adım ötesine geçiyor.</p>
-
+  <p>Cevabı açmadan önce kâğıtta çöz. S8–S10 derste anlatılanın bir adım ötesine geçiyor.</p>
   <div class="q">
     <div class="qhead"><span class="qn">S1</span><p class="qt">Boş uzayda düzlem dalga için \(\mathbf E\)'nin neden \(\mathbf k\)'ya dik olması gerektiğini göster. \(\mathbf B\) için de aynısı geçerli mi?</p><span class="lvl">ısınma</span></div>
     <details><summary>Cevap</summary>
@@ -1143,14 +1878,23 @@ window.MathJax = {
       <p>Lorenz ayarı potansiyelleri tek başına belirlemiyor. Homojen dalga denklemini sağlayan her \(\lambda\) ile hâlâ kaydırma yapılabiliyor. Buna kısıtlı ayar dönüşümü deniyor <span class="en">restricted gauge transformation</span>.</p>
     </details>
   </div>
+  <div class="q">
+    <div class="qhead"><span class="qn">S11</span><p class="qt">Bir malzemenin dielektrik fonksiyonu \(\varepsilon_r=-2+8i\). \(n\), \(\kappa\) ve dik gelişte havadan yansıma \(R\) nedir?</p><span class="lvl">orta</span></div>
+    <details><summary>Cevap</summary>
+      <p>\(|\varepsilon_r|=\sqrt{4+64}=\sqrt{68}\approx8.246\). Ters formül:</p>
+      <div class="eq">\[ n=\sqrt{\frac{8.246-2}{2}}\approx1.767,\qquad \kappa=\sqrt{\frac{8.246+2}{2}}\approx2.263 \]</div>
+      <p>Kontrol: \(n^2-\kappa^2=3.123-5.123=-2\) ve \(2n\kappa\approx8.00\). Yansıma:</p>
+      <div class="eq">\[ R=\frac{(0.767)^2+(2.263)^2}{(2.767)^2+(2.263)^2}=\frac{0.588+5.121}{7.656+5.121}\approx0.447 \]</div>
+      <p>\(\varepsilon_1\) negatif olduğu için \(\kappa>n\): metale benzer davranış.</p>
+    </details>
+  </div>
 </section>
 
-<!-- Ek C -->
-<section id="ekC">
+<!-- Ek F -->
+<section id="ekF">
   <div class="sec-head">
-    <span class="num">C</span>
-    <h2>Sözlük</h2>
-    <span class="stamp">Türkçe → İngilizce</span>
+    <span class="num">F</span>
+    <h2>Terimler: Türkçe–İngilizce</h2>
   </div>
   <div class="tbl">
     <table>
@@ -1198,8 +1942,9 @@ window.MathJax = {
 
 <footer>
   <div class="wrap">
-  <p class="kbm-back"><a href="../tr.html">← 602’nin diğer haftaları</a> · <a href="en.html" hreflang="en" lang="en">English version →</a></p>
-  Kaynak: 602 dersinin 3. hafta transkripti, iki parça. Tahta fotoğrafı yok, denklemler transkriptten ve standart türetmelerden yeniden kuruldu. Bölüm başlıklarındaki zamanlar kayıttaki yeri gösteriyor.</div>
+  <p class="kbm-back"><a href="../tr.html">← 602’nin diğer haftaları</a> · <a href="ders-notu.html">Bu haftanın eski ders notu →</a> · <a href="../hafta-4/">4. hafta: Lorentz osilatörü →</a></p>
+  <p>Bu sayfa dersin konu anlatımı; eski ders notundaki içerik sınav için yeniden düzenlendi. Bu derste tahta fotoğrafı yok, formüller standart türetmelerle kontrol edildi.</p>
+  </div>
 </footer>
 
 <script>
@@ -1417,4 +2162,5 @@ window.MathJax = {
   a.addEventListener('ended', function () { a.currentTime = 0; save(); });
 })();
 </script>
-</body></html>
+</body>
+</html>
