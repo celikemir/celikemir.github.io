@@ -5,8 +5,8 @@
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.crumbs .lang { font-weight: 600; }
 .kbm-crumbs .lang{font-weight:600}
 </style>
-<title>Lorentz Osilatör Modeli</title>
-<meta name="description" content="Bağlı bir elektronun ışığa verdiği cevaptan dielektrik fonksiyonu türetilen ders. Tahta fotoğrafları, defter sayfası ve düzeltilmiş transkript…">
+<title>Lorentz osilatör modeli</title>
+<meta name="description" content="602 Hafta 4 konu anlatımı: bağlı elektronun hareket denkleminden polarizasyon, alınganlık ve Lorentz dielektrik fonksiyonu; sönüm, osilatör gücü, üç rejim ve bant yapısı. Her bölümde semboller ve sınavda bilinmesi gerekenler.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="tr" href="./">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -455,15 +455,137 @@ window.MathJax = {
 .so-speed button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule,#d6dde6);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;font-variant-numeric:tabular-nums}
 .so-speed button[aria-pressed="true"]{background:var(--wave,var(--marker,var(--blue,currentColor)));border-color:var(--wave,var(--marker,var(--blue,currentColor)));color:var(--paper,var(--bg,#fff))}
 </style>
+<style>
+/* Konu anlatımı bileşenleri: amaç satırı, sembol kutusu, sınav kutusu, adım listesi */
+:root { --amber: #8f5d06; --ambertint: #fbf4e4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --amber: #e2b35e; --ambertint: #221c11; }
+}
+:root[data-theme="dark"] { --amber: #e2b35e; --ambertint: #221c11; }
+
+.howto {
+  margin: 1.8rem 0 0;
+  padding: 1rem 1.1rem 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.howto h2 {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 0.6rem;
+}
+.howto ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.howto li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+.howto .sw {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  vertical-align: -0.1rem;
+  margin-right: 0.35rem;
+}
+.sw.goal-c { background: var(--band); border-left: 3px solid var(--marker); }
+.sw.sym-c { background: var(--panel); border: 1px solid var(--axis); }
+.sw.exam-c { background: var(--ambertint); border: 1.5px solid var(--amber); }
+.sw.err-c { background: var(--redtint); border: 1.5px dashed var(--redpen); }
+
+.goal {
+  border-left: 3px solid var(--marker);
+  background: var(--band);
+  border-radius: 0 6px 6px 0;
+  padding: 0.65rem 1rem 0.1rem;
+  margin: 0 0 1.2rem;
+}
+.goal .k, .sym .label, .exam .label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.goal .k { color: var(--marker); }
+.goal p { margin-bottom: 0.6rem; }
+
+.sym {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.75rem 1rem 0.2rem;
+  margin: 1.3rem 0 1.4rem;
+}
+.sym .label { color: var(--ink-2); }
+.sym .tbl { margin: 0.2rem 0 0.6rem; }
+.sym table { font-size: 0.9rem; }
+.sym td:first-child { white-space: nowrap; padding-right: 0.9rem; }
+.sym td:last-child { white-space: nowrap; color: var(--ink-2); font-family: var(--f-mono); font-size: 0.78rem; }
+.sym .nm { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+
+.exam {
+  border: 1.5px solid var(--amber);
+  border-radius: 8px;
+  background: var(--ambertint);
+  padding: 0.75rem 1rem 0.3rem;
+  margin: 1.3rem 0 1.6rem;
+}
+.exam .label { color: var(--amber); }
+.exam ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+.exam li { margin-bottom: 0.4rem; font-size: 0.96rem; }
+.exam li b { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; color: var(--amber); letter-spacing: 0.03em; margin-right: 0.25rem; }
+
+.hw {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 0.02rem 0.5rem;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+ol.steps { counter-reset: st; list-style: none; padding: 0; margin: 0.4rem 0 1.2rem; }
+ol.steps > li { counter-increment: st; position: relative; padding-left: 2.1rem; margin-bottom: 0.6rem; }
+ol.steps > li::before {
+  content: counter(st);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--marker);
+  border: 1px solid var(--marker);
+  border-radius: 50%;
+}
+ol.steps .eq { margin-bottom: 0.4rem; }
+
+table.card td:first-child { white-space: nowrap; }
+table.card td:last-child { font-family: var(--f-mono); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
+table.mix td:first-child { font-family: var(--f-display); font-weight: 600; white-space: nowrap; }
+table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+.skel { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.8rem; }
+.skel h3 { margin-top: 0.4rem; }
+.skel ol { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+.skel li { margin-bottom: 0.3rem; }
+</style>
 </head>
 <body>
-
 <header class="hero">
   <div class="wrap">
-    <nav class="kbm-crumbs" aria-label="Konum"><a href="../../tr.html">KBM notları</a> › <a href="../tr.html">602</a> › Hafta 4 · <a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
-    <p class="eyebrow">Dielectric Functions · Ders notu · 16 Ekim 2026</p>
-    <h1>Lorentz Osilatör Modeli</h1>
-    <p class="lede">Bağlı bir elektronun ışığa verdiği cevaptan dielektrik fonksiyonu \(\varepsilon_r(\omega)\) türetilen ders. Tahta fotoğrafları, defter sayfası ve düzeltilmiş transkript karşılaştırılarak yazıldı. Mavi yazılar İngilizce terimler, kırmızı kesik çizgili kutular tahtadaki hatalar. <span class="extra">derste yok</span> etiketli kısımlar dersin dışından eklenen bilgiler.</p>
+    <nav class="kbm-crumbs" aria-label="Konum"><a href="../../tr.html">KBM notları</a> › <a href="../tr.html">602</a> › Hafta 4 · <a href="ders-notu.html">eski ders notu</a> · <a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
+    <p class="eyebrow">602 · 4. hafta · 16 Ekim dersi · konu anlatımı</p>
+    <h1>Lorentz osilatör modeli</h1>
+    <p class="lede">Atoma bağlı bir elektronu yaya bağlı bir kütle gibi düşünüp ışığın onu nasıl salladığını çözüyoruz. Tek elektronun cevabından malzemenin polarizasyonuna, oradan dielektrik fonksiyon \(\varepsilon_r(\omega)\)'ya çıkıyoruz. 3. haftanın \(n\) ve \(\kappa\)'sı burada ilk kez bir mikroskobik modelden hesaplanıyor; 5. haftanın Drude modeli de bu modelin yayı sökülmüş hali.</p>
     <ol class="chain" aria-label="Türetme zinciri">
       <li><span class="step">hareket denklemi</span></li>
       <li><span class="step">x̃(ω)</span></li>
@@ -496,26 +618,41 @@ window.MathJax = {
   </div>
 </section>
 
-
 <main class="wrap">
+
+<div class="howto">
+  <h2>Bu sayfa nasıl okunur</h2>
+  <ul>
+    <li><span class="sw goal-c"></span><strong>Amaç</strong>: her bölüm ne yaptığımızı ve neden yaptığımızı söyleyerek başlıyor.</li>
+    <li><span class="sw sym-c"></span><strong>Semboller</strong>: o bölümde ilk kez çıkan her harf, ne olduğu, adının nereden geldiği ve birimiyle.</li>
+    <li><span class="sw exam-c"></span><strong>Sınavda</strong>: ezberlemen gerekenler, türetebilmen gerekenler ve sık yapılan hatalar.</li>
+    <li><span class="sw err-c"></span><strong>Dikkat</strong>: tahtada ya da derste yanlış yazılan, söylenen yerler ve kolay karışan şeyler.</li>
+    <li><span class="extra">derste yok</span> dersin dışından eklenen bilgi. <span class="hw">derste soruldu</span> hocanın tahtada ya da sınıfa sorduğu soru; sınavda kısa soru olarak gelebilir.</li>
+  </ul>
+  <p class="note">Bu haftanın ana türetmesi tek bir zincir: hareket denklemi → \(\tilde x\) → \(P\) → \(\chi_e\) → \(\varepsilon_r\). Bütün bölümler bu zincirin bir halkası. Aynı harfin başka haftalarda başka anlama geldiği yerler sondaki <a href="#ekD">Karışmasın</a> tablosunda.</p>
+</div>
 
 <nav class="toc" aria-label="İçindekiler">
   <h2>İçindekiler</h2>
   <ol>
     <li><a href="#s1"><span class="n">1</span>Hangi malzemeler</a></li>
-    <li><a href="#s2"><span class="n">2</span>Klasik analoji</a></li>
-    <li><a href="#s3"><span class="n">3</span>Geri çağırıcı kuvvet</a></li>
-    <li><a href="#s4"><span class="n">4</span>Sönüm</a></li>
+    <li><a href="#s2"><span class="n">2</span>Model: kütle, yay, sönümleyici</a></li>
+    <li><a href="#s3"><span class="n">3</span>Geri çağırıcı kuvvet ve ω₀</a></li>
+    <li><a href="#s4"><span class="n">4</span>Sönüm ve γ</a></li>
     <li><a href="#s5"><span class="n">5</span>Hareket denklemi</a></li>
-    <li><a href="#s6"><span class="n">6</span>Çözüm</a></li>
+    <li><a href="#s6"><span class="n">6</span>Çözüm: kompleks genlik</a></li>
     <li><a href="#s7"><span class="n">7</span>Tek elektrondan malzemeye</a></li>
     <li><a href="#s8"><span class="n">8</span>Dielektrik fonksiyon</a></li>
     <li><a href="#s9"><span class="n">9</span>ε(ω) grafiğini okumak</a></li>
-    <li><a href="#s10"><span class="n">10</span>Gerçek malzeme</a></li>
-    <li><a href="#ekA"><span class="n">A</span>Derste geçen yan konular</a></li>
-    <li><a href="#ekB"><span class="n">B</span>Hata listesi</a></li>
-    <li><a href="#ekC"><span class="n">C</span>Kendini test et</a></li>
-    <li><a href="#ekD"><span class="n">D</span>Sözlük</a></li>
+    <li><a href="#s10"><span class="n">10</span>Gerçek malzeme: bantlar</a></li>
+    <li><a href="#s11"><span class="n">11</span>Derste geçen yan konular</a></li>
+    <li><a href="#ekA"><span class="n">A</span>Formül kartı</a></li>
+    <li><a href="#ekB"><span class="n">B</span>Türetme iskeletleri</a></li>
+    <li><a href="#ekC"><span class="n">C</span>Derste sorulan sorular</a></li>
+    <li><a href="#ekD"><span class="n">D</span>Karışmasın</a></li>
+    <li><a href="#ekE"><span class="n">E</span>Sembol sözlüğü</a></li>
+    <li><a href="#ekF"><span class="n">F</span>Kendini test et</a></li>
+    <li><a href="#ekG"><span class="n">G</span>Terimler: Türkçe–İngilizce</a></li>
   </ol>
 </nav>
 
@@ -524,22 +661,32 @@ window.MathJax = {
   <div class="sec-head">
     <span class="num">1</span>
     <h2>Hangi malzemeler? <span class="en">bound charges</span></h2>
-    <span class="stamp">kayıt 0:00</span>
   </div>
-  <p>Model bağlı yükleri <span class="en">bound charges</span> anlatıyor, yani atom çekirdeğine bağlı valans elektronlarını <span class="en">valence electrons bound to atomic nuclei</span>. Bu yüzden yalıtkanlara <span class="en">insulators</span> ve yarı iletkenlere <span class="en">semiconductors</span> uygulanıyor.</p>
-  <p>İletkenlerde <span class="en">conductors</span> iletim elektronları serbest dolaşıyor, onlar için Drude modeli <span class="en">Drude model</span> kullanılıyor. Transkriptte "Durant" ya da "Durand mode" diye geçen bu.</p>
-  <p class="note"><span class="extra">derste yok</span> Drude modeli aslında Lorentz modelinde yayı kaldırmak, yani \(\omega_0 = 0\) almak. Serbest elektronu çekirdeğe çeken bir kuvvet yok, sadece sönüm ve dış alan kalıyor.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Modelin neyi anlattığını sınırlamak: atoma bağlı elektronlar. Serbest elektronlar (metaller) için ayrı bir model var, 5. hafta.</p>
+  </div>
+  <p>Lorentz modeli bağlı yükleri <span class="en">bound charges</span> anlatıyor: çekirdeğe bağlı valans elektronlarını <span class="en">valence electrons</span>. Bu yüzden yalıtkanlara <span class="en">insulators</span> ve yarı iletkenlere <span class="en">semiconductors</span> uygulanıyor; cam, silisyum, su.</p>
+  <p>İletkenlerde <span class="en">conductors</span> iletim elektronları serbest dolaşıyor. Onlar için Drude modeli <span class="en">Drude model</span> kullanılıyor (5. hafta). <span class="extra">derste yok</span> Drude modeli aslında Lorentz modelinden yayı sökmek, yani \(\omega_0=0\) almak: serbest elektronu çekirdeğe çeken kuvvet yok, sadece sönüm ve dış alan kalıyor. Bu yüzden bu haftanın formüllerinde \(\omega_0\to0\) koyunca 5. haftanın formülleri çıkıyor.</p>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> Lorentz: bağlı elektron, yalıtkan ve yarı iletken. Drude: serbest elektron, metal, \(\omega_0=0\).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 2 -->
 <section id="s2">
   <div class="sec-head">
     <span class="num">2</span>
-    <h2>Klasik analoji <span class="en">damped driven mass-spring oscillator</span></h2>
-    <span class="stamp">kayıt 0:02</span>
+    <h2>Model: kütle, yay, sönümleyici <span class="en">damped driven oscillator</span></h2>
   </div>
-  <p>Hoca modeli klasik bir kütle-yay-sönümleyici sistemine <span class="en">mass-spring-damper system</span> benzetiyor. Tahtadaki tanım: bağlı elektronlar, çekirdeğe bir yayla bağlıymış gibi harmonik osilatör <span class="en">harmonic oscillator</span> olarak ele alınıyor ve sistemi elektromanyetik alan sürüyor <span class="en">driven by the electromagnetic field</span>.</p>
-
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Elektron–çekirdek sistemini lise fiziğinden bildiğimiz sönümlü, sürülen bir yaylı sisteme çevirmek. Dört mekanik parçanın her birinin fiziksel karşılığını bilmek, formüldeki her terimi anlamak demek.</p>
+  </div>
+  <p>Bağlı elektron çekirdeğe bir yayla bağlıymış gibi harmonik osilatör <span class="en">harmonic oscillator</span> olarak ele alınıyor ve sistemi gelen ışığın elektrik alanı sürüyor <span class="en">driven by the electromagnetic field</span>.</p>
   <figure>
     <div class="scroll">
     <svg class="diagram" viewBox="0 0 560 200" role="img" aria-label="Duvara bir yay ve bir sönümleyici ile bağlı kütle. Yay Coulomb çekimine, sönümleyici gamma'ya, kütle elektrona, sağdaki kuvvet oku ışığın elektrik alanına karşılık geliyor.">
@@ -575,86 +722,126 @@ window.MathJax = {
     </div>
     <figcaption>Dört parçanın her biri modelde bir fiziksel karşılığa denk geliyor. x, elektronun denge konumundan (kesik çizgi) yer değiştirmesi.</figcaption>
   </figure>
-
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Mekanik parça</th><th>İngilizce</th><th>Modeldeki karşılığı</th></tr></thead>
-      <tbody>
-        <tr><td>Kütle \(m\)</td><td><span class="en">mass</span></td><td>Elektron</td></tr>
-        <tr><td>Yay, \(F = -kx\)</td><td><span class="en">spring, restoring force</span></td><td>Çekirdek ile valans elektronu arasındaki Coulomb çekimi</td></tr>
-        <tr><td>Sönümleyici</td><td><span class="en">damper, damping term</span></td><td>Işıma ve saçılma kayıpları, \(\gamma\)</td></tr>
-        <tr><td>Dış kuvvet \(F(t)\)</td><td><span class="en">driving force</span></td><td>Gelen EM dalganın elektrik alanı, \(qE_0e^{-i\omega t}\)</td></tr>
-      </tbody>
-    </table>
+  <div class="tbl"><table>
+    <thead><tr><th>Mekanik parça</th><th>İngilizce</th><th>Modeldeki karşılığı</th><th>Formülde</th></tr></thead>
+    <tbody>
+      <tr><td>Kütle</td><td><span class="en">mass</span></td><td>elektron</td><td>\(m\)</td></tr>
+      <tr><td>Yay</td><td><span class="en">spring, restoring force</span></td><td>çekirdek ile elektron arasındaki Coulomb çekimi</td><td>\(-m\omega_0^2x\)</td></tr>
+      <tr><td>Sönümleyici</td><td><span class="en">damper</span></td><td>ışıma ve saçılma kayıpları</td><td>\(-m\gamma\dot x\)</td></tr>
+      <tr><td>Dış kuvvet</td><td><span class="en">driving force</span></td><td>gelen dalganın elektrik alanı</td><td>\(qE_0e^{-i\omega t}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sönüm olmasa sistem bir kez itildiğinde sonsuza kadar salınırdı. Dalga malzemeden çıktıktan sonra salınımın sönmesi gerekiyor; \(\gamma\) bunu sağlıyor. Tahtadaki tanım: salınımların sonsuz süre devam etmesini engelleyen terim <span class="en">avoids the oscillations to last infinite time</span>.</p>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> Dört parça ve karşılıkları; tablo halinde yazabilmelisin.</li>
+    </ul>
   </div>
-  <p>Sönüm olmasa sistem bir kez itildiğinde sonsuza kadar salınırdı. Dalga malzemeden çıktıktan sonra salınımın sönmesi gerekiyor, \(\gamma\) bunu sağlıyor. Hoca bunu "salınımların sonsuz süre devam etmesini engelleyen terim" diye tanımladı <span class="en">avoids the oscillations to last infinite time</span>.</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <div class="sec-head">
     <span class="num">3</span>
-    <h2>Geri çağırıcı kuvvet <span class="en">restoring force</span></h2>
-    <span class="stamp">kayıt 0:05</span>
+    <h2>Geri çağırıcı kuvvet ve ω₀ <span class="en">restoring force, natural frequency</span></h2>
   </div>
-  <p>Yay kütleyi denge konumuna geri çekiyor. Modelde bu işi çekirdek ile valans elektronu arasındaki çekici Coulomb kuvveti <span class="en">attractive Coulomb force</span> yapıyor.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Yayın sertliğini bir frekansa çevirmek: \(\omega_0\). Bu, elektronun kendi başına salınacağı frekans ve malzemenin hangi renkte soğurduğunu belirleyen sayı.</p>
+  </div>
+  <p>Yay kütleyi denge konumuna geri çekiyor. Modelde bu işi çekirdek ile valans elektronu arasındaki çekici Coulomb kuvveti yapıyor:</p>
   <div class="eq">\[ F_R = -kx = -m\omega_0^2 x, \qquad \omega_0 = \sqrt{k/m} \]</div>
-  <p>\(\omega_0\) elektronun doğal frekansı <span class="en">natural frequency</span>, rezonans frekansı da deniyor <span class="en">resonant frequency</span>. \(x\) elektronun mutlak konumu değil, denge konumuna göre yer değiştirmesi <span class="en">displacement from its equilibrium position</span>.</p>
+  <p>Yay sabitini \(k=m\omega_0^2\) diye yazmak işin püf noktası: böylece denklemde \(k\) hiç kalmıyor, yerine doğrudan ölçülebilen bir frekans geliyor. \(x\) elektronun mutlak konumu değil, denge konumuna göre yer değiştirmesi <span class="en">displacement from equilibrium</span>.</p>
   <h3>ω₀ kuantum tarafına nasıl bağlanıyor</h3>
-  <p>Elektronun enerjisi kuantize olduğu için <span class="en">quantized energy levels</span> sadece seviyeler arası farklara karşılık gelen enerjileri soğurabilir. Bu yüzden \(\omega_0\) her değeri alamaz:</p>
+  <p>Elektronun enerji seviyeleri kesikli <span class="en">quantized energy levels</span>, o yüzden sadece seviyeler arası farka denk gelen enerjileri soğurabiliyor:</p>
   <div class="eq">\[ \hbar\omega_0 = E_f - E_i \]</div>
-  <p>Bir atomda çok sayıda seviye olduğu için \(\omega_1, \omega_2, \dots\) gibi birçok doğal frekans var. Ders şimdilik tek \(\omega_0\) ile ilerliyor, toplamı Bölüm 10'da geliyor.</p>
+  <p>Bir atomda çok sayıda seviye olduğu için \(\omega_1,\omega_2,\dots\) gibi birçok doğal frekans var. Ders önce tek \(\omega_0\) ile ilerliyor, toplam Bölüm 10'da geliyor.</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(x\)</td><td>elektronun dengeden yer değiştirmesi</td><td>m</td></tr>
+        <tr><td>\(k\)</td><td>yay sabiti<span class="nm">Sadece bu bölümde; hemen \(m\omega_0^2\) ile değiştiriliyor. Dalga sayısı \(k\) (1/m) ile karıştırma.</span></td><td>N/m</td></tr>
+        <tr><td>\(m\)</td><td>elektronun kütlesi, \(9.11\times10^{-31}\)<span class="nm">3. haftada \(m\) mod numarasıydı.</span></td><td>kg</td></tr>
+        <tr><td>\(\omega_0\)</td><td>doğal frekans, rezonans frekansı <span class="en">natural, resonant frequency</span><span class="nm">0: “kendi, serbest” salınım. Vakum anlamında değil.</span></td><td>rad/s</td></tr>
+        <tr><td>\(E_i,\ E_f\)</td><td>ilk ve son enerji seviyesi<span class="nm">i: <i>initial</i>, f: <i>final</i>. Elektrik alan \(E\) değil.</span></td><td>J, eV</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(F_R=-m\omega_0^2x\), \(\omega_0=\sqrt{k/m}\), \(\hbar\omega_0=E_f-E_i\).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 4 -->
 <section id="s4">
   <div class="sec-head">
     <span class="num">4</span>
-    <h2>Sönüm <span class="en">damping</span></h2>
-    <span class="stamp">kayıt 0:09 – 0:51</span>
+    <h2>Sönüm ve γ <span class="en">damping</span></h2>
   </div>
-  <p>Dersin en uzun kısmı. Hoca iki enerji kaybı mekanizması sayıyor, tahtada da bu sırayla numaralı.</p>
-
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Elektronun enerjiyi nereye kaybettiğini anlamak ve bunu tek bir sayıya, sönüm hızı \(\gamma\)'ya indirmek. \(\gamma\) soğurma çizgisinin genişliğini ve yüksekliğini belirliyor.</p>
+  </div>
+  <p>İki kayıp mekanizması var; tahtada bu sırayla numaralı.</p>
   <h3>Mekanizma 1: ışıma <span class="en">radiation</span></h3>
-  <p>İvmelenen her yük enerji ışır. Antendeki elektronların radyo dalgası yayması da aynı olay. Işıma gücü Larmor formülüyle veriliyor <span class="en">Larmor formula</span>:</p>
+  <p>İvmelenen her yük enerji ışır; antendeki elektronların radyo dalgası yayması aynı olay. Işıma gücü Larmor formülü <span class="en">Larmor formula</span>:</p>
   <div class="eq">\[ \mathcal{P}_{\text{rad}} = \frac{e^2 a^2}{6\pi\varepsilon_0 c^3} \]</div>
-  <p>Işıyan parçacık kaybettiği enerjinin karşılığında bir geri tepme kuvveti hisseder. Buna Abraham–Lorentz kuvveti ya da ışıma tepki kuvveti deniyor <span class="en">Abraham–Lorentz recoil force, radiation reaction</span>. Hızın ikinci türevine, yani konumun üçüncü türevine bağlı:</p>
+  <p>Işıyan yük, kaybettiği enerjinin karşılığında bir geri tepme kuvveti hissediyor: Abraham–Lorentz kuvveti, ışıma tepki kuvveti <span class="en">radiation reaction</span>. Konumun üçüncü türevine bağlı:</p>
   <div class="eq">\[ F_{\text{rad}} = +\frac{e^2}{6\pi\varepsilon_0 c^3}\,\ddot v \]</div>
-  <p>Harmonik yaklaşımda <span class="en">harmonic approximation</span> \(x \propto e^{-i\omega t}\) olduğu için her türev sadece \(-i\omega\) ile çarpıyor. İki türev \((-i\omega)^2 = -\omega^2\) getiriyor:</p>
+  <p>Harmonik yaklaşımda \(x\propto e^{-i\omega t}\); her türev \(-i\omega\) ile çarpıyor (3. haftanın tablosu). İki türev \((-i\omega)^2=-\omega^2\):</p>
   <div class="eq">\[ \ddot v = -\omega^2 v \;\Rightarrow\; F_{\text{rad}} = -\frac{e^2\omega^2}{6\pi\varepsilon_0 c^3}\,v \equiv -m\gamma v \]</div>
-  <p>Derste bir öğrencinin "neden üçüncü türev hızla orantılı çıkıyor" sorusunun cevabı bu. Harmonik çözümde türev almak sadece sabitle çarpmak demek, o yüzden üçüncü türev hıza orantılı hale geliyor.</p>
-
+  <p>Derste sorulan “üçüncü türev neden hızla orantılı çıkıyor” sorusunun cevabı bu: harmonik çözümde türev almak sabitle çarpmak demek.</p>
   <div class="err">
     <span class="label">Tahtada hata · işaret</span>
-    <p>Tahtada \(F_{\text{rad}} = -\dfrac{e^2}{6\pi\varepsilon_0 c^3}\ddot v\) yazıyor ve hemen üstünde \(\ddot v \propto -\omega^2 v\) var. İkisini birleştirince kuvvet \(+(\dots)\,v\) çıkıyor, yani elektronu hızı yönünde itiyor. Bu sönüm değil, anti-sönüm olur. Doğrusu artı işaretli, yukarıdaki gibi.</p>
+    <p>Tahtada \(F_{\text{rad}}=-\dfrac{e^2}{6\pi\varepsilon_0c^3}\ddot v\) yazıyor ve hemen üstünde \(\ddot v\propto-\omega^2v\) var. İkisini birleştirince kuvvet \(+(\dots)\,v\) çıkıyor, yani elektronu hızı yönünde itiyor: sönüm değil, anti-sönüm. Doğrusu artı işaretli, yukarıdaki gibi.</p>
   </div>
-
   <h3>Mekanizma 2: saçılma <span class="en">scattering</span></h3>
-  <p>Valans elektronları diğer elektronlarla ve fononlarla <span class="en">phonons</span> etkileşiyor. Fonon, kristal örgü titreşimlerinin kolektif uyarılması <span class="en">collective excitation of lattice vibrations</span>. Bu etkileşimlerde elektronun enerjisi örgüye geçiyor ve ısıya dönüşüyor <span class="en">dissipated as heat</span>.</p>
-
+  <p>Valans elektronları diğer elektronlarla ve fononlarla <span class="en">phonons</span> etkileşiyor. Fonon, kristal örgü titreşimlerinin kolektif uyarılması. Bu etkileşimlerde elektronun enerjisi örgüye geçiyor ve ısıya dönüşüyor <span class="en">dissipated as heat</span>.</p>
   <div class="err">
     <span class="label">Derste hata · hangisi baskın</span>
-    <p>Derste ve tahtada ışıma "birinci ve en önemli" mekanizma olarak geçiyor. Katılar için bu doğru değil. Hocanın kendi değeri \(\omega_0 = 3\times10^{15}\ \mathrm{s^{-1}}\) ile:</p>
+    <p>Derste ışıma “birinci ve en önemli” mekanizma olarak geçti. Katılar için doğru değil. \(\omega_0=3\times10^{15}\ \mathrm{s^{-1}}\) ile:</p>
     <div class="eq">\[ \gamma_{\text{rad}} = \frac{e^2\omega_0^2}{6\pi\varepsilon_0 m c^3} \approx 6\times10^{7}\ \mathrm{s^{-1}} \]</div>
-    <p>Hocanın silisyum için verdiği \(\gamma\) ise \(10^{13}\)–\(10^{14}\ \mathrm{s^{-1}}\). Arada 5–6 mertebe var. Katıda sönümü neredeyse tamamen saçılma belirliyor. Işıma sönümü seyrek gazdaki izole atomlarda öne çıkıyor ve doğal çizgi genişliğini <span class="en">natural linewidth</span> veriyor. Ayrıca \(\gamma_{\text{rad}}\) \(\omega^2\)'ye bağlı, sabit \(\gamma\) almak sadece rezonans civarında geçerli.</p>
+    <p>Silisyum için verilen \(\gamma\) ise \(10^{13}\)–\(10^{14}\ \mathrm{s^{-1}}\): arada 5–6 mertebe var. Katıda sönümü neredeyse tamamen saçılma belirliyor. Işıma sönümü seyrek gazdaki izole atomlarda öne çıkıyor ve doğal çizgi genişliğini <span class="en">natural linewidth</span> veriyor (Soru S6).</p>
   </div>
-
   <h3>Neden −bv? İş argümanı</h3>
-  <p>Klasik mekanikte sönüm kuvvetleri genelde hıza bağlı alınıyor: \(F = -bv\), bu modelde \(b = m\gamma\). Hoca bu formun neden doğru olduğunu yapılan iş <span class="en">work done</span> üzerinden gösterdi:</p>
+  <p>Sönüm kuvveti hıza bağlı alınıyor: \(F=-bv\), bu modelde \(b=m\gamma\). Bu formun doğruluğu yapılan işten <span class="en">work done</span> görülüyor:</p>
   <div class="eq">\[ W = \int F\,dx = \int F\,v\,dt = -b\int v^2\,dt \;&lt;\; 0 \]</div>
-  <p>\(b\) pozitif ve \(v^2\) pozitif, integral pozitif. Önündeki eksi işaret işin her zaman negatif olmasını garanti ediyor: elektron enerji kaybediyor <span class="en">energy dissipation</span>, hiçbir zaman kazanmıyor. Bir öğrencinin sorusu üzerine: havada serbest düşmedeki sürtünme de aynı formla modelleniyor <span class="en">linear drag</span>.</p>
-
+  <p>\(b>0\) ve \(v^2>0\); eksi işaret işin her zaman negatif olmasını garanti ediyor. Elektron enerji kaybediyor <span class="en">energy dissipation</span>, hiç kazanmıyor. Havada düşen cismin sürtünmesi de aynı formla modelleniyor <span class="en">linear drag</span>.</p>
   <h3>γ'nın birimi ve anlamı</h3>
-  <p>\(m\gamma v\) bir kuvvet olduğuna göre \(\mathrm{kg}\cdot[\gamma]\cdot\mathrm{m/s} = \mathrm{kg\cdot m/s^2}\), yani:</p>
+  <p>\(m\gamma v\) bir kuvvet: \(\mathrm{kg}\cdot[\gamma]\cdot\mathrm{m/s}=\mathrm{kg\cdot m/s^2}\), o halde:</p>
   <div class="eq">\[ [\gamma] = \mathrm{s^{-1}}, \qquad \gamma = \frac{1}{\tau} \]</div>
-  <p>\(\gamma\) sönüm hızı <span class="en">damping rate</span>, birimi hertz. Fiziksel anlamı çarpışma frekansı <span class="en">collision frequency</span>: bir elektronun birim zamanda kaç kez diğer elektronlarla ya da fononlarla etkileştiği. \(\tau\) iki çarpışma arasındaki ortalama serbest zaman <span class="en">mean free time, relaxation time</span>. \(\gamma\) büyükse sistem enerjisini hızlı kaybediyor, küçükse yavaş.</p>
-  <p>Sadece sönüm terimi tutulursa denklem tek satırda çözülüyor:</p>
-  <div class="eq">\[ m\dot v = -m\gamma v \;\Rightarrow\; \frac{dv}{v} = -\gamma\,dt \;\Rightarrow\; v(t) = v_0\,e^{-\gamma t} \]</div>
-  <p>Hız üstel olarak sönüyor <span class="en">exponential decay</span>. \(\gamma\) ne kadar büyükse düşüş o kadar dik.</p>
-  <p>\(\gamma\) ortama bağlı <span class="en">medium-dependent</span>. Yoğun ortamda çarpışma sık, \(\gamma\) büyük. Seyrek gazda çarpışma seyrek, \(\gamma\) küçük ve spektral çizgiler dar.</p>
-  <div class="err">
-    <span class="label">Transkriptte · gazlar</span>
-    <p>Transkriptte "gazlarda sönüm çok yüksek" cümlesi geçiyor. Doğrusu tersi. Bir öğrencinin "ortam yoğunlaştıkça γ artar" sezgisi doğru.</p>
+  <p>\(\gamma\) sönüm hızı <span class="en">damping rate</span>. Fiziksel anlamı çarpışma frekansı <span class="en">collision frequency</span>: elektronun birim zamanda kaç kez çarpıştığı. \(\tau\) iki çarpışma arası ortalama süre <span class="en">relaxation time</span>. Sadece sönüm terimi tutulursa denklem tek satırda çözülüyor:</p>
+  <div class="eq">\[ m\dot v = -m\gamma v \;\Rightarrow\; v(t) = v_0\,e^{-\gamma t} \]</div>
+  <p>\(\gamma\) ortama bağlı. Yoğun ortamda çarpışma sık, \(\gamma\) büyük; seyrek gazda çarpışma seyrek, \(\gamma\) küçük ve spektral çizgiler dar. “Ortam yoğunlaştıkça \(\gamma\) artar” sezgisi doğru; gazlarda sönümün yüksek olduğunu düşünme, tersi.</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\gamma\)</td><td>sönüm hızı, çarpışma frekansı <span class="en">damping rate</span><span class="nm">Yunanca gamma. 7–8. haftadaki \(\gamma^2=\omega^2/c^2-k^2\) bambaşka bir şey.</span></td><td>1/s</td></tr>
+        <tr><td>\(\tau\)</td><td>çarpışmalar arası ortalama süre <span class="en">relaxation time</span><span class="nm">\(\tau=1/\gamma\).</span></td><td>s</td></tr>
+        <tr><td>\(b\)</td><td>sürtünme katsayısı, \(b=m\gamma\)</td><td>kg/s</td></tr>
+        <tr><td>\(\mathcal P_{\text{rad}}\)</td><td>ışıma gücü<span class="nm">El yazısı P: güç. Bölüm 7'deki \(P\) polarizasyon.</span></td><td>W</td></tr>
+        <tr><td>\(a,\ v\)</td><td>ivme ve hız; \(\dot v=dv/dt\)<span class="nm">Nokta: zaman türevi.</span></td><td>m/s², m/s</td></tr>
+        <tr><td>\(e\)</td><td>temel yük, \(1.602\times10^{-19}\)<span class="nm">Elektronun yükü \(q=-e\). Üsteldeki \(e\) (Euler) ile karıştırma.</span></td><td>C</td></tr>
+        <tr><td>\(\gamma_{\text{rad}}\)</td><td>sadece ışımadan gelen sönüm</td><td>1/s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> İki mekanizma; katıda saçılma baskın, ışıma 5–6 mertebe küçük.</li>
+      <li><b>Türet</b> Abraham–Lorentz kuvvetini \(\ddot v=-\omega^2v\) ile \(-m\gamma v\) biçimine getir; işareti doğru koy.</li>
+      <li><b>Türet</b> İş argümanı: \(W=-b\int v^2dt&lt;0\). \(\gamma\)'nın birimi s⁻¹.</li>
+      <li><b>Sık hata</b> Tahtadaki eksi işareti aynen yazmak.</li>
+    </ul>
   </div>
 </section>
 
@@ -663,34 +850,81 @@ window.MathJax = {
   <div class="sec-head">
     <span class="num">5</span>
     <h2>Hareket denklemi <span class="en">equation of motion</span></h2>
-    <span class="stamp">kayıt 0:52</span>
   </div>
-  <p>Newton'un ikinci yasası \(F = ma\), sağ tarafta üç kuvvet: geri çağırıcı kuvvet, sönüm ve gelen dalganın elektrik alanından gelen \(F = qE\).</p>
-  <div class="eq">\[ m\frac{d^2x}{dt^2} = -m\omega_0^2 x - m\gamma\frac{dx}{dt} + qE_0\,e^{-i\omega t} \]</div>
-  <p>İki frekansı karıştırma: \(\omega\) gelen EM dalganın frekansı, sürücü frekans <span class="en">driving frequency</span>. \(\omega_0\) elektronun kendi doğal frekansı <span class="en">natural frequency</span>.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Üç kuvveti Newton'un ikinci yasasında birleştirmek. Bu denklem bütün haftanın başlangıç noktası; sınavda ilk satır bu.</p>
+  </div>
+  <p>\(F=ma\), sağ tarafta üç kuvvet: geri çağırıcı kuvvet, sönüm ve gelen dalganın elektrik alanından gelen \(qE\):</p>
+  <div class="eq">\[ \boxed{\;m\frac{d^2x}{dt^2} = -m\omega_0^2 x - m\gamma\frac{dx}{dt} + qE_0\,e^{-i\omega t}\;} \]</div>
+  <p>İki frekansı karıştırma: \(\omega\) gelen dalganın frekansı, sürücü frekans <span class="en">driving frequency</span>. \(\omega_0\) elektronun kendi doğal frekansı.</p>
   <h3>Alanın uzay kısmı nereye gitti? <span class="en">dipole approximation</span></h3>
-  <p>Düzlem dalganın tam hali \(E_0e^{i(kz-\omega t)}\), ama denklemde sadece zaman kısmı var. Hoca bunu ölçeklerle açıkladı: elektron yaklaşık 0.1 nm'lik bir bölgede salınıyor, görünür ışığın dalga boyu ise yaklaşık 500 nm.</p>
+  <p>Düzlem dalganın tam hali \(E_0e^{i(kz-\omega t)}\), ama denklemde sadece zaman kısmı var. Sebep ölçekler: elektron yaklaşık 0.1 nm'lik bir bölgede salınıyor, görünür ışığın dalga boyu yaklaşık 500 nm.</p>
   <div class="eq">\[ kx \sim \frac{2\pi}{500\ \text{nm}}\times 0.1\ \text{nm} \approx 1.3\times10^{-3} \;\Rightarrow\; e^{ikx} \approx 1 \]</div>
-  <p>Elektronun gördüğü bölgede alan uzayda sabit <span class="en">spatially uniform</span> kabul edilebiliyor. Buna dipol ya da uzun dalga boyu yaklaşımı deniyor <span class="en">long-wavelength approximation</span>. Transkriptte "0.1 mm" geçiyor ama tahtada doğru olarak "x ∝ 0.1 nm" yazıyor.</p>
+  <p>Elektronun gördüğü bölgede alan uzayda sabit kabul ediliyor: dipol ya da uzun dalga boyu yaklaşımı <span class="en">long-wavelength approximation</span>. Tahtada doğru olarak “x ∝ 0.1 nm” yazıyor.</p>
+  <h3>Manyetik kuvvet neden yok</h3>
+  <p>Manyetik kuvvet \(q\mathbf v\times\mathbf B\) hıza dik, iş yapmıyor: \(\mathbf F\cdot\mathbf v=0\). Enerjiyi elektrik alan aktarıyor. <span class="extra">derste yok</span> Ayrıca düzlem dalgada \(|\mathbf B|=|\mathbf E|/c\) olduğu için manyetik kuvvetin elektrik kuvvetine oranı \(v/c\) mertebesinde ve bağlı elektron için çok küçük.</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(q\)</td><td>elektronun yükü, \(q=-e\)<span class="nm">Sonuçta \(q^2\) geçtiği için işaret önemli değil.</span></td><td>C</td></tr>
+        <tr><td>\(E_0\)</td><td>gelen alanın genliği</td><td>V/m</td></tr>
+        <tr><td>\(\omega\)</td><td>gelen ışığın (sürücü) açısal frekansı</td><td>rad/s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> Hareket denklemi, her terimin adıyla.</li>
+      <li><b>Bil</b> Dipol yaklaşımı: \(kx\sim10^{-3}\), sayıyla gerekçelendir. Manyetik kuvvet iş yapmaz.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 6 -->
 <section id="s6">
   <div class="sec-head">
     <span class="num">6</span>
-    <h2>Çözüm <span class="en">trial solution</span></h2>
-    <span class="stamp">kayıt 0:59</span>
+    <h2>Çözüm: kompleks genlik <span class="en">trial solution</span></h2>
   </div>
-  <p>Harmonik formda bir deneme çözümü <span class="en">trial solution, harmonic form</span> alınıyor. \(\tilde x\) zamandan bağımsız kompleks genlik <span class="en">complex amplitude</span>:</p>
-  <div class="eq">\[ x(t) = \tilde x\,e^{-i\omega t}, \qquad \dot x = -i\omega\,\tilde x\,e^{-i\omega t}, \qquad \ddot x = -\omega^2\,\tilde x\,e^{-i\omega t} \]</div>
-  <p>Denkleme konunca her terimdeki \(e^{-i\omega t}\) sadeleşiyor:</p>
-  <div class="eq">\[ \tilde x\left(-m\omega^2 + m\omega_0^2 - i\omega m\gamma\right) = qE_0 \]</div>
-  <div class="eq">\[ \boxed{\;\tilde x = \frac{qE_0/m}{\omega_0^2 - \omega^2 - i\omega\gamma}\;} \]</div>
-  <p>Birim kontrolü <span class="en">dimensional analysis</span>: payda \(\mathrm{s^{-2}}\), pay \(qE_0/m\) bir ivme, \(\mathrm{m/s^2}\). Oran metre, yani \(\tilde x\) gerçekten bir uzunluk. Tahtada not edildiği gibi bu sonuç <strong>tek bir valans elektronu</strong> için <span class="en">only one valence electron</span>.</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Kararlı durumda elektron sürücü frekansla salınıyor. Genliğini ve alana göre ne kadar geride kaldığını tek bir kompleks sayıyla, \(\tilde x\) ile buluyoruz.</p>
+  </div>
+  <ol class="steps">
+    <li>Harmonik deneme çözümü; türevler tablodan:
+      <div class="eq">\[ x(t) = \tilde x\,e^{-i\omega t}, \qquad \dot x = -i\omega\,\tilde x\,e^{-i\omega t}, \qquad \ddot x = -\omega^2\,\tilde x\,e^{-i\omega t} \]</div></li>
+    <li>Denkleme koy; her terimdeki \(e^{-i\omega t}\) sadeleşiyor:
+      <div class="eq">\[ \tilde x\left(-m\omega^2 + m\omega_0^2 - i\omega m\gamma\right) = qE_0 \]</div></li>
+    <li>\(m\)'ye böl ve \(\tilde x\)'i çek:
+      <div class="eq">\[ \boxed{\;\tilde x = \frac{qE_0/m}{\omega_0^2 - \omega^2 - i\omega\gamma}\;} \]</div></li>
+  </ol>
+  <p>Birim kontrolü: payda s⁻², pay \(qE_0/m\) bir ivme, m/s². Oran metre; \(\tilde x\) gerçekten bir uzunluk. Bu sonuç tek bir valans elektronu için <span class="en">only one valence electron</span>.</p>
   <h3>Kompleks genlik ne söylüyor <span class="extra">derste yok</span></h3>
-  <p>\(\tilde x = |\tilde x|\,e^{i\varphi}\) yazınca gerçek hareket \(x(t) = |\tilde x|\cos(\omega t - \varphi)\). Yani elektron alanı \(\varphi\) kadar geriden takip ediyor <span class="en">phase lag</span>:</p>
+  <p>\(\tilde x=|\tilde x|e^{i\varphi}\) yazınca gerçek hareket \(x(t)=|\tilde x|\cos(\omega t-\varphi)\): elektron alanı \(\varphi\) kadar geriden takip ediyor <span class="en">phase lag</span>.</p>
   <div class="eq">\[ |\tilde x| = \frac{qE_0/m}{\sqrt{(\omega_0^2-\omega^2)^2 + \gamma^2\omega^2}}, \qquad \tan\varphi = \frac{\gamma\omega}{\omega_0^2 - \omega^2} \]</div>
-  <p>Kompleks sayının sanal kısmı bu gecikmeyi taşıyor. Bölüm 9'da göreceğin gibi soğurmanın sanal kısımdan gelmesinin sebebi tam olarak bu.</p>
+  <p>Paydaki sanal kısım bu gecikmeyi taşıyor. Soğurmanın \(\varepsilon\)'nun sanal kısmından gelmesinin sebebi tam bu (Bölüm 9).</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\tilde x\)</td><td>kompleks genlik <span class="en">complex amplitude</span><span class="nm">Dalga işareti: zamandan bağımsız kompleks sayı. Gerçek konum \(\mathrm{Re}(\tilde xe^{-i\omega t})\).</span></td><td>m</td></tr>
+        <tr><td>\(\varphi\)</td><td>faz gecikmesi <span class="en">phase lag</span><span class="nm">3. haftadaki skaler potansiyel \(\phi\) değil.</span></td><td>rad, °</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> Üç adım: dene, koy, çek. \(\tilde x\) formülü bütün haftanın kalbi.</li>
+      <li><b>Bil</b> Faz: \(\omega\ll\omega_0\)'da 0°, rezonansta 90°, \(\omega\gg\omega_0\)'da 180° (Soru S3).</li>
+      <li><b>Sık hata</b> Paydada \(-i\omega\gamma\)'nın işareti. \(e^{-i\omega t}\) ile \(\dot x=-i\omega x\), sönüm terimi \(-m\gamma\dot x=+im\gamma\omega x\); sola geçince \(-i\omega\gamma\).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 7 -->
@@ -698,28 +932,56 @@ window.MathJax = {
   <div class="sec-head">
     <span class="num">7</span>
     <h2>Tek elektrondan malzemeye <span class="en">polarization density</span></h2>
-    <span class="stamp">kayıt 1:08</span>
   </div>
-  <p>Yerinden oynayan elektron ile çekirdek arasında bir dipol oluşuyor. Dipol momenti <span class="en">dipole moment</span> yük çarpı iki yük arasındaki mesafe:</p>
-  <div class="eq">\[ \mathbf p = q\,\mathbf x \]</div>
-  <p>\(V\) hacminde \(N\) tane böyle dipol varsa, birim hacimdeki toplam dipol momenti polarizasyon yoğunluğu <span class="en">polarization density</span>:</p>
-  <div class="eq">\[ P = \frac{N}{V}\,q\tilde x = \frac{N}{V}\,\frac{q^2E_0/m}{\omega_0^2-\omega^2-i\omega\gamma} \]</div>
-  <p>\(N/V\) bağlı elektron yoğunluğu <span class="en">bound electron density</span>. \(q^2\) geldiği için elektronun yükünün negatif olması sonucu etkilemiyor.</p>
-  <h3>Elektriksel alınganlık <span class="en">electric susceptibility</span></h3>
-  <p>Polarizasyon ile alan arasındaki tanım bağıntısı \(P = \varepsilon_0\chi_eE\). İki ifadeyi eşitleyince \(E_0\) sadeleşiyor:</p>
-  <div class="eq">\[ \frac{N}{V}\,\frac{q^2E_0/m}{\omega_0^2-\omega^2-i\omega\gamma} = \varepsilon_0\chi_eE_0 \;\Rightarrow\; \chi_e = \frac{Nq^2}{Vm\varepsilon_0}\,\frac{1}{\omega_0^2-\omega^2-i\omega\gamma} \]</div>
-  <p>Sabitleri toparlamak için tahtada bir \(\omega_0^2\) çarpılıp bölünüyor:</p>
-  <div class="eq">\[ \chi_e = f\,\frac{\omega_0^2}{\omega_0^2-\omega^2-i\omega\gamma}, \qquad f = \frac{Nq^2/(Vm\varepsilon_0)}{\omega_0^2} \]</div>
-  <p>\(f\) osilatör gücü <span class="en">oscillator strength</span>. Tahtadaki soru "f'nin birimi ne?", cevap birimsiz <span class="en">unitless, dimensionless</span>:</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Tek elektronun yer değiştirmesinden malzemenin tepkisine geçmek: dipol → polarizasyon → alınganlık. Sonunda bütün sabitler tek bir boyutsuz sayıda toplanıyor: osilatör gücü \(f\).</p>
+  </div>
+  <ol class="steps">
+    <li>Yerinden oynayan elektron ile çekirdek bir dipol oluşturuyor. Dipol momenti <span class="en">dipole moment</span> = yük × aradaki mesafe:
+      <div class="eq">\[ p = q\tilde x \]</div></li>
+    <li>\(V\) hacminde \(N\) tane böyle dipol var. Birim hacimdeki toplam dipol momenti polarizasyon yoğunluğu <span class="en">polarization density</span>:
+      <div class="eq">\[ P = \frac{N}{V}\,q\tilde x = \frac{N}{V}\,\frac{q^2E_0/m}{\omega_0^2-\omega^2-i\omega\gamma} \]</div>
+      \(q^2\) geldiği için elektronun yükünün negatif olması sonucu etkilemiyor.</li>
+    <li>Alınganlığın tanımı <span class="en">electric susceptibility</span>: \(P=\varepsilon_0\chi_eE\). İki ifadeyi eşitle, \(E_0\) sadeleşiyor:
+      <div class="eq">\[ \chi_e = \frac{Nq^2}{Vm\varepsilon_0}\,\frac{1}{\omega_0^2-\omega^2-i\omega\gamma} \]</div></li>
+    <li>Sabitleri toparlamak için bir \(\omega_0^2\) ile çarpıp bölüyoruz:
+      <div class="eq">\[ \boxed{\;\chi_e = f\,\frac{\omega_0^2}{\omega_0^2-\omega^2-i\omega\gamma}, \qquad f = \frac{Nq^2}{Vm\varepsilon_0\,\omega_0^2}\;} \]</div></li>
+  </ol>
+  <h3>f'nin birimi <span class="hw">derste soruldu</span></h3>
+  <p>Tahtadaki soru: “\(f\)'nin birimi ne?” Önce paydaki kombinasyon:</p>
   <div class="eq">\[ \left[\frac{Nq^2}{Vm\varepsilon_0}\right] = \frac{\mathrm{m^{-3}}\,\mathrm{C^2}}{\mathrm{kg}\cdot\mathrm{C^2\,N^{-1}\,m^{-2}}} = \frac{\mathrm N}{\mathrm{kg\cdot m}} = \mathrm{s^{-2}} \]</div>
-  <p><span class="extra">derste yok</span> Paydaki bu frekans karesinin bir adı var: plazma frekansı <span class="en">plasma frequency</span>, \(\omega_p^2 = Nq^2/(Vm\varepsilon_0)\). Yani \(f = (\omega_p/\omega_0)^2\). Bu ifade Drude modelinde yeniden karşına çıkacak.</p>
-
+  <p>Bir frekansın karesi; \(\omega_0^2\)'ye bölünce \(f\) birimsiz <span class="en">dimensionless</span>. <span class="extra">derste yok</span> Bu frekansın bir adı var, plazma frekansı <span class="en">plasma frequency</span>:</p>
+  <div class="eq">\[ \omega_p^2 = \frac{Nq^2}{V\varepsilon_0 m} \quad\Rightarrow\quad f = \left(\frac{\omega_p}{\omega_0}\right)^2 \]</div>
+  <p>5. haftada Drude modelinde aynı \(\omega_p\) baş rolde; orada \(N/V\) yerine \(n\) yazılıyor.</p>
   <div class="err">
     <span class="label">Tahtada tutarsızlık · f'nin tipik değeri</span>
-    <p>Tahtada "f: typical values 0.1–0.8 (silicon, glass, semiconductor)" yazıyor. Bu aralık tahtadaki tanımla uyuşmuyor. Silisyumda atom yoğunluğu \(5\times10^{28}\ \mathrm{m^{-3}}\), atom başına 4 valans elektronu var, yani \(N/V = 2\times10^{29}\ \mathrm{m^{-3}}\). Buradan \(\omega_p \approx 2.5\times10^{16}\ \mathrm{s^{-1}}\) (\(\hbar\omega_p \approx 16.6\) eV) çıkıyor. Hocanın \(\omega_0 = 3\times10^{15}\) değeriyle \(f \approx 70\). Kontrolü kolay: \(\varepsilon_r(0) = 1 + f\) ve silisyumun statik değeri 11.7, yani tek osilatörle \(f \approx 10.7\).</p>
+    <p>Tahtada “f: typical values 0.1–0.8 (silicon, glass, semiconductor)” yazıyor. Bu aralık tahtadaki tanımla uyuşmuyor. Silisyumda \(N/V=2\times10^{29}\ \mathrm{m^{-3}}\) (atom başına 4 valans elektronu) ile \(\omega_p\approx2.5\times10^{16}\ \mathrm{s^{-1}}\) çıkıyor; \(\omega_0=3\times10^{15}\) ile \(f\approx70\). Daha kolay kontrol: \(\varepsilon_r(0)=1+f\) ve silisyumun statik değeri 11.7, yani tek osilatörle \(f\approx10.7\).</p>
     <p>0.1–0.8 aralığı kuantum mekaniksel osilatör gücüne ait ve o başka türlü tanımlanıyor:</p>
     <div class="eq">\[ \chi_e = \frac{Ne^2}{V\varepsilon_0 m}\sum_j \frac{f_j}{\omega_j^2-\omega^2-i\gamma_j\omega}, \qquad \sum_j f_j = 1 \]</div>
-    <p>Burada \(f_j\) bir geçişin "elektron payı" (Thomas–Reiche–Kuhn toplam kuralı <span class="en">TRK sum rule</span>) ve \(\omega_p^2\) dışarıda duruyor. Tahta iki tanımı karıştırıyor. Sınavda sayısal \(f\) hesaplatırsa sonucun 1'den büyük çıkmasına şaşırma.</p>
+    <p>Burada \(f_j\) bir geçişin “elektron payı” (Thomas–Reiche–Kuhn toplam kuralı) ve \(\omega_p^2\) dışarıda. Tahta iki tanımı karıştırıyor. Sınavda sayısal \(f\) hesaplatılırsa sonucun 1'den büyük çıkmasına şaşırma.</p>
+  </div>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(p\)</td><td>tek elektronun dipol momenti</td><td>C·m</td></tr>
+        <tr><td>\(N/V\)</td><td>birim hacimdeki bağlı elektron sayısı <span class="en">bound electron density</span><span class="nm">5. haftada aynı şey \(n\) diye yazılıyor; kırılma indisi \(n\) ile karıştırma.</span></td><td>1/m³</td></tr>
+        <tr><td>\(P\)</td><td>polarizasyon yoğunluğu: birim hacimdeki dipol momenti</td><td>C/m²</td></tr>
+        <tr><td>\(\chi_e\)</td><td>elektriksel alınganlık <span class="en">electric susceptibility</span><span class="nm">Yunanca chi. Alt indis e: <i>electric</i> (elektron değil). Manyetik olanı \(\chi_m\).</span></td><td>birimsiz</td></tr>
+        <tr><td>\(f\)</td><td>osilatör gücü <span class="en">oscillator strength</span><span class="nm">Bu tanımla \(f=(\omega_p/\omega_0)^2\), 1'den büyük olabilir. Frekans \(f\) değil.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\omega_p\)</td><td>plazma frekansı<span class="nm">p: <i>plasma</i>. Elektron gazının kendi salınım frekansı (5. hafta).</span></td><td>rad/s</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Türet</b> \(p=q\tilde x\) → \(P=(N/V)p\) → \(P=\varepsilon_0\chi_eE\) → \(\chi_e\). Dört satır.</li>
+      <li><b>Türet</b> \(f\)'nin birimsiz olduğu (tahtadaki soru) ve \(f=(\omega_p/\omega_0)^2\).</li>
+      <li><b>Sık hata</b> “f her zaman 1'den küçük” sanmak. Bu tanımla değil.</li>
+    </ul>
   </div>
 </section>
 
@@ -728,24 +990,48 @@ window.MathJax = {
   <div class="sec-head">
     <span class="num">8</span>
     <h2>Dielektrik fonksiyon <span class="en">relative permittivity</span></h2>
-    <span class="stamp">kayıt 1:31</span>
   </div>
-  <p>Yer değiştirme alanı <span class="en">electric displacement field</span> tanımından:</p>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Zincirin son halkası: \(\chi_e\)'den \(\varepsilon_r(\omega)\)'ya. Bu formül 3. haftadaki \(\tilde n^2=\varepsilon_r\)'ye girince malzemenin her frekansta ışığı ne kadar yavaşlattığını ve soğurduğunu veriyor.</p>
+  </div>
+  <p>3. haftanın tanımından:</p>
   <div class="eq">\[ \mathbf D = \varepsilon_0\mathbf E + \mathbf P = \varepsilon_0\mathbf E + \varepsilon_0\chi_e\mathbf E = \varepsilon\mathbf E, \qquad \varepsilon = \varepsilon_0(1+\chi_e), \qquad \varepsilon_r = 1 + \chi_e \]</div>
-  <p>\(\chi_e\)'yi yerine koyunca frekansa bağlı bağıl geçirgenlik çıkıyor. Buna Lorentz dielektrik fonksiyonu deniyor <span class="en">Lorentz dielectric function</span>:</p>
+  <p>\(\chi_e\)'yi koy: Lorentz dielektrik fonksiyonu <span class="en">Lorentz dielectric function</span>.</p>
   <div class="eq">\[ \boxed{\;\varepsilon_r(\omega) = 1 + f\,\frac{\omega_0^2}{\omega_0^2 - \omega^2 - i\gamma\omega}\;} \]</div>
-  <p>Terimler tek tek: \(f\) osilatör gücü, malzemeye ve doğal frekansa bağlı. \(\omega_0\) doğal frekans, valans bandından iletim bandına geçişin enerji farkına karşılık geliyor. \(\omega\) içeri gönderilen dalganın frekansı. \(\gamma\) sönüm hızı.</p>
+  <p>Terimler: \(f\) osilatör gücü, malzemeye bağlı. \(\omega_0\) doğal frekans; valans bandından iletim bandına geçişin enerjisine karşılık geliyor. \(\omega\) gelen ışığın frekansı. \(\gamma\) sönüm hızı. Baştaki 1 vakumun katkısı: malzeme olmasa \(\varepsilon_r=1\).</p>
   <h3>Ölçekli parametreler <span class="en">scaled parameters</span></h3>
-  <p>Üç parametre de frekans, o yüzden hepsi \(\omega_0\)'a bölünüyor:</p>
+  <p>Üç büyüklük de frekans, hepsi \(\omega_0\)'a bölünüyor:</p>
   <div class="eq">\[ \bar\omega = \frac{\omega}{\omega_0}, \quad \bar\gamma = \frac{\gamma}{\omega_0} \;\Rightarrow\; \varepsilon_r(\bar\omega) = 1 + \frac{f}{1-\bar\omega^2 - i\bar\gamma\bar\omega} \]</div>
-  <p>Böylece model iki sayıya iniyor: \(f\) ve \(\bar\gamma\). Hocanın uyarısı: ölçekli \(\bar\gamma\) ile gerçek \(\gamma\) farklı şeyler, karıştırma.</p>
-  <p><span class="extra">derste yok</span> Reel ve sanal kısımları ayrı yazmak sınavda işe yarıyor, \(\varepsilon_r = \varepsilon_1 + i\varepsilon_2\):</p>
+  <p>Böylece model iki sayıya iniyor: \(f\) ve \(\bar\gamma\). Ölçekli \(\bar\gamma\) (birimsiz) ile gerçek \(\gamma\) (s⁻¹) farklı şeyler; hoca da bunu özellikle uyardı.</p>
+  <h3>Gerçek ve sanal kısım <span class="extra">derste yok</span></h3>
+  <p>Paydayı eşleniğiyle çarp, \(\varepsilon_r=\varepsilon_1+i\varepsilon_2\):</p>
   <div class="eq">\[ \varepsilon_1 = 1 + \frac{f\,(1-\bar\omega^2)}{(1-\bar\omega^2)^2 + \bar\gamma^2\bar\omega^2}, \qquad \varepsilon_2 = \frac{f\,\bar\gamma\bar\omega}{(1-\bar\omega^2)^2 + \bar\gamma^2\bar\omega^2} \]</div>
+  <p>\(\varepsilon_2\) her zaman pozitif (\(\bar\gamma,\bar\omega>0\)): pasif bir malzeme enerji soğurur, vermez.</p>
   <h3>Silisyum için sayılar</h3>
-  <p>Tahtadaki değerler: \(\gamma \sim 10^{13}\)–\(10^{14}\ \mathrm{s^{-1}}\), \(\omega_0 \sim 3\times10^{15}\ \mathrm{s^{-1}}\). Sonuç \(\bar\gamma \ll 1\), yani rezonans çok keskin.</p>
+  <p>Tahtadaki değerler: \(\gamma\sim10^{13}\)–\(10^{14}\ \mathrm{s^{-1}}\), \(\omega_0\sim3\times10^{15}\ \mathrm{s^{-1}}\). Sonuç \(\bar\gamma\ll1\): rezonans çok keskin.</p>
   <div class="err">
     <span class="label">Tahtada hata · hesap</span>
-    <p>\(10^{13}/(3\times10^{15}) \approx 3\times10^{-3}\) ve \(10^{14}/(3\times10^{15}) \approx 3\times10^{-2}\). Tahtada \(\bar\gamma \sim 10^{-1}\)–\(10^{-2}\) yazıyor. Vardığı sonuç değişmiyor ama sayıyı ezberleme.</p>
+    <p>\(10^{13}/(3\times10^{15})\approx3\times10^{-3}\) ve \(10^{14}/(3\times10^{15})\approx3\times10^{-2}\). Tahtada \(\bar\gamma\sim10^{-1}\)–\(10^{-2}\) yazıyor. Vardığı sonuç değişmiyor ama sayıyı ezberleme.</p>
+  </div>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(\varepsilon_r(\omega)\)</td><td>dielektrik fonksiyon, bağıl geçirgenlik<span class="nm">3. haftadaki \(\varepsilon_r\)'nin frekansa bağlı hali.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\varepsilon_1,\ \varepsilon_2\)</td><td>\(\varepsilon_r\)'nin gerçek ve sanal kısmı<span class="nm">9. haftada aynı harfler iki ortamın \(\varepsilon\)'u.</span></td><td>birimsiz</td></tr>
+        <tr><td>\(\bar\omega,\ \bar\gamma\)</td><td>\(\omega_0\)'a bölünmüş frekans ve sönüm<span class="nm">Üstteki çizgi: ölçekli, birimsiz.</span></td><td>birimsiz</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> \(\varepsilon_r=1+\chi_e\) ve Lorentz formülü, hem \(\omega\) hem ölçekli hali.</li>
+      <li><b>Türet</b> \(\varepsilon_1\), \(\varepsilon_2\): paydayı eşleniğiyle çarp.</li>
+      <li><b>Hesap</b> \(\bar\gamma=\gamma/\omega_0\) ve \(f=\varepsilon_r(0)-1\) gibi sayısal yerine koymalar.</li>
+    </ul>
   </div>
 </section>
 
@@ -754,10 +1040,12 @@ window.MathJax = {
   <div class="sec-head">
     <span class="num">9</span>
     <h2>ε(ω) grafiğini okumak <span class="en">resonance, absorption</span></h2>
-    <span class="stamp">kayıt 1:49</span>
   </div>
-  <p>Elektronu çekirdeğe yayla bağlı bir top gibi düşün, ışığın elektrik alanı bu topu \(\omega\) frekansında sallıyor. Sürücü frekansın doğal frekansa göre nerede olduğuna bağlı olarak üç ayrı davranış çıkıyor. Aşağıdaki grafikte \(f\) ve \(\bar\gamma\)'yı değiştirip üçünü de görebilirsin.</p>
-
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Formülü üç frekans bölgesinde okuyabilmek: şeffaf, rezonans, yansıtıcı. Sınavda “şu frekansta malzeme ne yapar” sorusunun cevabı bu üç rejim.</p>
+  </div>
+  <p>Elektronu çekirdeğe yayla bağlı bir top gibi düşün; ışığın elektrik alanı bu topu \(\omega\) frekansında sallıyor. Sürücü frekansın doğal frekansa göre nerede olduğuna bağlı olarak üç ayrı davranış çıkıyor. Grafikte \(f\) ve \(\bar\gamma\)'yı değiştirip üçünü de görebilirsin.</p>
   <div class="lab" id="lab">
     <p class="lab-title">Tek osilatörlü Lorentz modeli</p>
     <p class="lab-sub">Kaydırıcıları oynat, grafiğin üzerinde gezin. Klavyeyle grafiğe odaklanıp ← → tuşlarıyla da gezinebilirsin.</p>
@@ -807,30 +1095,38 @@ window.MathJax = {
       </div>
     </details>
   </div>
-
   <h3>Üç rejim</h3>
-  <p><strong>ω ≪ ω₀, alçak frekans.</strong> Elektron alanı rahatça takip ediyor, faz gecikmesi sıfıra yakın <span class="en">in phase</span>. \(\varepsilon_r \approx 1 + f\), reel ve neredeyse sabit, \(\varepsilon_2 \approx 0\). Malzeme şeffaf <span class="en">transparent</span>, ışığı sadece yavaşlatıyor. Camın görünür ışıkta şeffaf olması bu rejim. Bu bölgede \(\varepsilon_1\)'in frekansla artmasına normal dağınım deniyor <span class="en">normal dispersion</span>.</p>
-  <p><strong>ω ≈ ω₀, rezonans.</strong> Hocanın derste sorduğu soru buydu. Paydanın reel kısmı sıfırlanıyor, geriye sadece \(-i\gamma\omega\) kalıyor. Genliği sınırlayan tek şey \(\gamma\), faz gecikmesi tam 90°. Elektron en büyük genlikle salınıyor <span class="en">maximum amplitude</span> ve enerji en verimli şekilde aktarılıyor, sanal kısım baskın:</p>
+  <p><strong>ω ≪ ω₀, alçak frekans.</strong> Elektron alanı rahatça takip ediyor, faz gecikmesi sıfıra yakın <span class="en">in phase</span>. \(\varepsilon_r\approx1+f\), gerçek ve neredeyse sabit, \(\varepsilon_2\approx0\). Malzeme şeffaf <span class="en">transparent</span>, ışığı sadece yavaşlatıyor. Camın görünür ışıkta şeffaf olması bu rejim. Burada \(\varepsilon_1\)'in frekansla artmasına normal dağınım <span class="en">normal dispersion</span> deniyor.</p>
+  <p><strong>ω ≈ ω₀, rezonans.</strong> <span class="hw">derste soruldu</span> Paydanın gerçek kısmı sıfırlanıyor, geriye sadece \(-i\bar\gamma\) kalıyor. Genliği sınırlayan tek şey \(\gamma\), faz gecikmesi tam 90°. Elektron en büyük genlikle salınıyor ve enerji en verimli şekilde aktarılıyor:</p>
   <div class="eq">\[ \varepsilon_r(\omega_0) = 1 + \frac{f}{-i\bar\gamma} = 1 + i\,\frac{f}{\bar\gamma} \]</div>
-  <p>Yani rezonansta \(\varepsilon_1\) tam 1, \(\varepsilon_2 = f/\bar\gamma\). \(\bar\gamma\) küçük olduğu için tepe yüksek ve dar, genişliği yaklaşık \(\bar\gamma\). Çarpışma sıklığı arttıkça çizgi genişleyip alçalıyor. Rezonans civarında \(\varepsilon_1\)'in frekansla düşmesine anormal dağınım deniyor <span class="en">anomalous dispersion</span>.</p>
+  <p>Rezonansta \(\varepsilon_1\) tam 1, \(\varepsilon_2=f/\bar\gamma\). \(\bar\gamma\) küçük olduğu için tepe yüksek ve dar, genişliği yaklaşık \(\bar\gamma\). Çarpışma sıklığı arttıkça çizgi genişleyip alçalıyor. Rezonans civarında \(\varepsilon_1\)'in frekansla düşmesine anormal dağınım <span class="en">anomalous dispersion</span> deniyor.</p>
   <p><strong>ω ≫ ω₀, yüksek frekans.</strong> Elektron yetişemiyor, alana göre 180° ters fazda salınıyor <span class="en">out of phase</span>. \(\chi_e\) negatif, \(\varepsilon_r\) 1'e alttan yaklaşıyor.</p>
-  <p>\(\omega_0\) ile yaklaşık \(\omega_0\sqrt{1+f}\) arasında \(\varepsilon_1 &lt; 0\). Bu bantta dalga malzemeye giremiyor ve yansıma yüksek <span class="en">high reflectivity</span>. Grafikte gölgeli alan bu.</p>
-
+  <p>\(\omega_0\) ile yaklaşık \(\omega_0\sqrt{1+f}\) arasında \(\varepsilon_1&lt;0\). Bu bantta dalga malzemeye giremiyor ve yansıma yüksek <span class="en">high reflectivity</span>; grafikte gölgeli alan. \(\gamma\to0\)'da \(\varepsilon_1=0\) noktası tam \(\omega_0\sqrt{1+f}\) (Soru S5).</p>
   <h3>Soğurma neden sanal kısımda</h3>
-  <p>90° gecikme şu demek: elektronun hızı alanla aynı fazda. Kuvvet ile hız aynı yönde olunca alan her an pozitif iş yapıyor ve bu enerji \(\gamma\) üzerinden dağılıyor. Bir periyot boyunca ortalama güç sadece \(x\)'in alana göre 90° kaymış bileşeninden geliyor, o bileşen de \(\mathrm{Im}\,\chi_e = \varepsilon_2\). Hesabı Ek C'deki son soruda.</p>
-  <p><span class="extra">derste yok</span> Ölçülen büyüklüklere geçiş kompleks kırılma indisiyle yapılıyor <span class="en">complex refractive index, extinction coefficient, absorption coefficient</span>:</p>
-  <div class="eq">\[ \tilde n = n + i\kappa = \sqrt{\varepsilon_r}, \qquad \varepsilon_1 = n^2 - \kappa^2, \qquad \varepsilon_2 = 2n\kappa, \qquad \alpha = \frac{2\omega\kappa}{c} \]</div>
+  <p>90° gecikme şu demek: elektronun hızı alanla aynı fazda. Kuvvet ile hız aynı yönde olunca alan her an pozitif iş yapıyor ve bu enerji \(\gamma\) üzerinden ısıya gidiyor. Bir periyot boyunca ortalama güç sadece \(x\)'in alana göre 90° kaymış bileşeninden geliyor; o bileşen de \(\mathrm{Im}\,\chi_e=\varepsilon_2\). Hesabı Soru S8'de: birim hacme aktarılan güç \(\tfrac12\omega\varepsilon_0\varepsilon_2E_0^2\).</p>
+  <h3>Ölçülen büyüklüklere geçiş</h3>
+  <p>3. haftanın araçları burada devreye giriyor: \(\tilde n=n+i\kappa=\sqrt{\varepsilon_r}\), \(\varepsilon_1=n^2-\kappa^2\), \(\varepsilon_2=2n\kappa\), \(\alpha=2\omega\kappa/c\). Laboratuvardaki tablo görünümünde \(n\) ve \(\kappa\) da var.</p>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Bil</b> Üç rejim: \(\varepsilon\), faz ve malzemenin davranışı. Tablo olarak yazabilmelisin.</li>
+      <li><b>Hesap</b> Rezonansta \(\varepsilon_1=1\), \(\varepsilon_2=f/\bar\gamma\). \(\varepsilon_1=0\): \(\omega_0\sqrt{1+f}\).</li>
+      <li><b>Bil</b> Soğurmayı \(\varepsilon_2\) belirler; sebebi 90° faz ve \(\langle Fv\rangle\).</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 10 -->
 <section id="s10">
   <div class="sec-head">
     <span class="num">10</span>
-    <h2>Gerçek malzeme <span class="en">band structure</span></h2>
-    <span class="stamp">kayıt 1:39, 1:47</span>
+    <h2>Gerçek malzeme: bantlar <span class="en">band structure</span></h2>
   </div>
-  <p>Şimdiye kadarki fonksiyon tek bir doğal frekansa karşılık geliyor. Gerçek malzemede elektronlar birçok duruma geçebiliyor. Hoca bunu basit bir bant diyagramıyla gösterdi: dikey eksen enerji, yatay eksen dalga vektörü \(k\) <span class="en">wave vector</span>, altta \(\Gamma\) ve \(M\) gibi simetri noktaları <span class="en">high-symmetry points</span>.</p>
-
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Tek \(\omega_0\)'dan gerçek bir katıya geçmek: her bantlar arası geçiş ayrı bir osilatör, \(\varepsilon_r\) hepsinin toplamı. Malzemenin hangi dalga boyunda şeffaf olduğunu bant aralığı belirliyor.</p>
+  </div>
+  <p>Gerçek malzemede elektronlar birçok duruma geçebiliyor. Derste basit bir bant diyagramı çizildi: dikey eksen enerji, yatay eksen dalga vektörü \(k\); altta \(\Gamma\) ve \(M\) gibi simetri noktaları <span class="en">high-symmetry points</span>.</p>
   <figure>
     <div class="scroll">
     <svg class="diagram" viewBox="0 0 620 258" role="img" aria-label="Şematik E-k bant diyagramı. Altta iki dolu valans bandı, üstte iki iletim bandı, aralarında bant aralığı. Üç dikey ok farklı geçişleri gösteriyor, en kısası bant aralığına eşit.">
@@ -871,65 +1167,143 @@ window.MathJax = {
     </div>
     <figcaption>Şematik bant diyagramı. Her dikey ok bir bantlar arası geçiş ve ε'ya kendi Lorentz terimini ekliyor. En kısa ok bant aralığı \(E_g\).</figcaption>
   </figure>
-
-  <p>Valans bantları dolu <span class="en">filled valence bands</span>, o yüzden valans bandı içinde geçiş olamıyor. Üstte iletim bantları <span class="en">conduction bands</span>, arada yasak bölge, bant aralığı <span class="en">band gap, energy gap</span>. Yalıtkanlarda iletim bandında yük taşıyacak elektron yok, bu yüzden yalıtıyorlar.</p>
-  <p>Valanstan iletim bandına her geçişin kendi doğal frekansı var <span class="en">interband transition</span>, o yüzden gerçek malzemede tek frekanstan bahsedemiyoruz. Dielektrik fonksiyon bütün geçişlerin toplamı oluyor, her birinin kendi osilatör gücüyle:</p>
-  <div class="eq">\[ \varepsilon_r(\omega) = 1 + \sum_{j=1}^{n} f_j\,\frac{\omega_j^2}{\omega_j^2 - \omega^2 - i\gamma_j\omega} \]</div>
+  <p>Valans bantları dolu <span class="en">filled valence bands</span>, o yüzden valans bandı içinde geçiş yok. Üstte iletim bantları <span class="en">conduction bands</span>, arada yasak bölge, bant aralığı <span class="en">band gap</span>. Yalıtkanlarda iletim bandında yük taşıyacak elektron yok.</p>
+  <p>Valanstan iletime her geçişin kendi doğal frekansı var <span class="en">interband transition</span>. Dielektrik fonksiyon bütün geçişlerin toplamı, her birinin kendi osilatör gücü ve sönümüyle:</p>
+  <div class="eq">\[ \boxed{\;\varepsilon_r(\omega) = 1 + \sum_{j} f_j\,\frac{\omega_j^2}{\omega_j^2 - \omega^2 - i\gamma_j\omega}\;} \]</div>
   <div class="err">
     <span class="label">Tahtada eksik · γ</span>
     <p>Tahtadaki toplamda tek bir \(\gamma\) var. Her geçişin kendi sönümü \(\gamma_j\) olmalı.</p>
   </div>
-  <p><span class="extra">derste yok</span> Oklar neden dikey? Fotonun dalga vektörü Brillouin bölgesinin boyutuna göre çok küçük, geçişte \(k\) neredeyse değişmiyor <span class="en">vertical (direct) transitions</span>.</p>
+  <p><span class="extra">derste yok</span> Oklar neden dikey? Fotonun dalga vektörü Brillouin bölgesinin boyutuna göre çok küçük; geçişte \(k\) neredeyse değişmiyor <span class="en">vertical (direct) transitions</span>.</p>
   <h3>Pratik sonuç: şeffaflık</h3>
-  <p>Foton enerjisi \(E_g\)'nin altındaysa bütün terimler birinci rejimde kalıyor, \(\varepsilon_2 \approx 0\) ve malzeme şeffaf. Üstündeyse geçişler açılıyor ve soğurma başlıyor. Silisyum için:</p>
+  <p>Foton enerjisi \(E_g\)'nin altındaysa bütün terimler birinci rejimde kalıyor, \(\varepsilon_2\approx0\) ve malzeme şeffaf. Üstündeyse geçişler açılıyor, soğurma başlıyor. Silisyum için:</p>
   <div class="eq">\[ \lambda_g = \frac{hc}{E_g} \approx \frac{1240\ \text{nm·eV}}{1.12\ \text{eV}} \approx 1.1\ \mu\text{m} \]</div>
-  <p>Silisyumun 1.1 µm üstünde şeffaf olup IR pencere ve lens malzemesi olarak kullanılması bundan. Yalıtkan ile yarı iletkeni ayıran şey de \(E_g\)'nin büyüklüğü, model ikisinde aynı.</p>
+  <p>Silisyum 1.1 µm'nin üstünde şeffaf; IR pencere ve lens malzemesi olarak kullanılması bundan. Yalıtkanı yarı iletkenden ayıran şey \(E_g\)'nin büyüklüğü; model ikisinde aynı.</p>
+  <div class="sym">
+    <span class="label">Semboller</span>
+    <div class="tbl"><table>
+      <thead><tr><th>Sembol</th><th>Ne</th><th>Birim</th></tr></thead>
+      <tbody>
+        <tr><td>\(j\)</td><td>geçiş sayacı: 1., 2., … geçiş</td><td></td></tr>
+        <tr><td>\(f_j,\ \omega_j,\ \gamma_j\)</td><td>\(j\)'inci geçişin osilatör gücü, frekansı ve sönümü</td><td>—, rad/s, 1/s</td></tr>
+        <tr><td>\(k\)</td><td>bant diyagramında elektronun dalga vektörü<span class="nm">Kristal momentumu \(\hbar k\). Yay sabiti değil.</span></td><td>1/m</td></tr>
+        <tr><td>\(\Gamma,\ M\)</td><td>Brillouin bölgesindeki simetri noktaları<span class="nm">Büyük gamma; sönüm \(\gamma\) ile ilgisi yok.</span></td><td></td></tr>
+        <tr><td>\(E_g,\ \lambda_g\)</td><td>bant aralığı ve ona karşılık gelen dalga boyu<span class="nm">g: <i>gap</i>.</span></td><td>eV, m</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="exam">
+    <span class="label">Sınavda</span>
+    <ul>
+      <li><b>Ezber</b> Çok osilatörlü toplam, her terimde kendi \(f_j,\omega_j,\gamma_j\).</li>
+      <li><b>Hesap</b> \(\lambda_g=1240/E_g\) (nm, eV). Altında soğurur, üstünde şeffaf.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="num">11</span>
+    <h2>Derste geçen yan konular</h2>
+  </div>
+  <div class="goal">
+    <span class="k">Amaç</span>
+    <p>Defterde ve derste ana türetmenin dışında kalan üç kısa konu.</p>
+  </div>
+  <h3>Dalga denkleminden Helmholtz'a <span class="en">Helmholtz equation</span></h3>
+  <p>Defterde dersin bu türetmeyle açıldığı görülüyor. Kaynaksız ortamda dalga denklemi \(\nabla^2\mathbf E-\mu_0\varepsilon_0\,\partial_t^2\mathbf E=0\). Alanlar harmonik yazılıyor, \(\mathbf E(\mathbf r,t)=\mathrm{Re}\{\mathbf E(\mathbf r)e^{-i\omega t}\}\); \(\partial_t\to-i\omega\):</p>
+  <div class="eq">\[ \nabla\times\mathbf E = i\omega\mathbf B, \quad \nabla\times\mathbf B = -i\omega\mu_0\varepsilon_0\mathbf E \;\Rightarrow\; \nabla^2\mathbf E + k^2\mathbf E = 0, \quad k = \frac{\omega}{c} = \frac{2\pi}{\lambda} \]</div>
+  <p>Zamandan kurtulmuş dalga denklemi: Helmholtz. Defterdeki not: frekans uzayında çalışıyor ve sonlu elemanlar yöntemiyle <span class="en">finite element method</span> özdeğer problemi olarak çözülüyor. 9. haftada yüzey plazmonu bu denklemden başlıyor.</p>
+  <h3>Tünelleme sorusu <span class="hw">derste soruldu</span></h3>
+  <p>Bant diyagramı çizilirken soruldu: elektron bant aralığını “tünelliyor” mu? Hayır, bu ayrı bir olay. Tünellemede elektron bir potansiyel bariyerinin <span class="en">potential barrier</span> öbür tarafına geçiyor; örneğin iki iletken birkaç nanometreye kadar yaklaşırsa. Bant aralığından geçiş ise foton soğurarak oluyor.</p>
+  <h3>Manyetik kuvvet</h3>
+  <p>Bölüm 5'te: \(q\mathbf v\times\mathbf B\) iş yapmıyor ve \(v/c\) kadar küçük.</p>
 </section>
 
 <!-- Ek A -->
 <section id="ekA">
   <div class="sec-head">
     <span class="num">A</span>
-    <h2>Derste geçen yan konular</h2>
-    <span class="stamp">defter ve kayıt</span>
+    <h2>Formül kartı</h2>
   </div>
-  <h3>Dalga denkleminden Helmholtz'a <span class="en">Helmholtz equation</span></h3>
-  <p>Defterde dersin kayıt başlamadan önce bu türetmeyle açıldığı görülüyor. Kaynaksız ortamda (\(\rho = 0\), \(J = 0\), \(P = 0\), \(M = 0\)) dalga denklemi <span class="en">wave equation</span>:</p>
-  <div class="eq">\[ \nabla^2\mathbf E - \mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2} = 0 \]</div>
-  <p>Alanlar harmonik formda yazılıyor, \(\mathbf E(\mathbf r,t) = \mathrm{Re}\{\mathbf E(\mathbf r)e^{-i\omega t}\}\). Faraday ve Ampère–Maxwell denklemlerinden:</p>
-  <div class="eq">\[ \nabla\times\mathbf E = i\omega\mathbf B, \quad \nabla\times\mathbf B = -i\omega\mu_0\varepsilon_0\mathbf E \;\Rightarrow\; \nabla^2\mathbf E + k^2\mathbf E = 0, \quad k = \frac{\omega}{c} = \frac{2\pi}{\lambda} \]</div>
-  <p>\(k\) dalga sayısı <span class="en">wave number</span>, \(c = 1/\sqrt{\mu_0\varepsilon_0}\). Aynı denklem \(\mathbf B\) için de geçerli. Defterdeki not: denklem zamandan bağımsız, frekans uzayında çalışıyor ve sonlu elemanlar yöntemiyle <span class="en">finite element method, FEM</span> özdeğer problemi olarak çözülüyor.</p>
-  <h3>Manyetik alan neden denklemde yok</h3>
-  <p>Ders sonunda geçti: manyetik alan yüke iş yapmaz. Kuvvet hıza dik olduğu için:</p>
-  <div class="eq">\[ \mathbf F = q\,\mathbf v\times\mathbf B \;\Rightarrow\; \mathbf F\cdot\mathbf v = 0 \]</div>
-  <p>Enerjiyi elektrik alan aktarıyor. <span class="extra">derste yok</span> Ayrıca düzlem dalgada \(|\mathbf B| = |\mathbf E|/c\), manyetik kuvvetin elektrik kuvvetine oranı \(v/c\) mertebesinde ve bağlı elektron için çok küçük. Hareket denkleminde sadece \(qE\) olmasının iki sebebi bunlar.</p>
-  <h3>Tünelleme sorusu <span class="en">quantum tunneling</span></h3>
-  <p>Bant diyagramı çizilirken bir öğrenci elektronun bant aralığını "tünelleyip" tünellemediğini sordu. Hocanın cevabı: bu ayrı bir olay. Tünellemede elektron bir potansiyel bariyerinin <span class="en">potential barrier</span> öbür tarafına geçiyor ve işin içine dalga fonksiyonu giriyor. Örneğin iki parça birkaç nanometreye kadar yaklaştırılırsa elektron birinden diğerine geçebiliyor. Bant aralığından geçiş ise foton soğurarak oluyor.</p>
+  <p>Haftanın bütün sonuçları tek tabloda. Her satırı kapatıp yazabiliyor musun, bak; yazamadığın satırın bölümüne dön.</p>
+  <div class="tbl"><table class="card">
+    <thead><tr><th>Formül</th><th>Ne için</th><th>Bölüm</th></tr></thead>
+    <tbody>
+      <tr><td>\(F_R=-m\omega_0^2x,\ \ \omega_0=\sqrt{k/m},\ \ \hbar\omega_0=E_f-E_i\)</td><td>geri çağırıcı kuvvet</td><td>3</td></tr>
+      <tr><td>\(F_{\text{rad}}=+\dfrac{e^2\ddot v}{6\pi\varepsilon_0c^3}=-m\gamma v\)</td><td>ışıma tepkisi, harmonikte</td><td>4</td></tr>
+      <tr><td>\(\gamma_{\text{rad}}=\dfrac{e^2\omega_0^2}{6\pi\varepsilon_0mc^3}\)</td><td>ışıma sönümü</td><td>4</td></tr>
+      <tr><td>\(W=-b\int v^2dt&lt;0,\ \ \gamma=1/\tau,\ \ v=v_0e^{-\gamma t}\)</td><td>sönüm</td><td>4</td></tr>
+      <tr><td>\(m\ddot x=-m\omega_0^2x-m\gamma\dot x+qE_0e^{-i\omega t}\)</td><td>hareket denklemi</td><td>5</td></tr>
+      <tr><td>\(\tilde x=\dfrac{qE_0/m}{\omega_0^2-\omega^2-i\omega\gamma}\)</td><td>kompleks genlik</td><td>6</td></tr>
+      <tr><td>\(\tan\varphi=\dfrac{\gamma\omega}{\omega_0^2-\omega^2}\)</td><td>faz gecikmesi</td><td>6</td></tr>
+      <tr><td>\(p=q\tilde x,\ \ P=\tfrac{N}{V}q\tilde x,\ \ P=\varepsilon_0\chi_eE\)</td><td>dipol, polarizasyon</td><td>7</td></tr>
+      <tr><td>\(\chi_e=f\,\dfrac{\omega_0^2}{\omega_0^2-\omega^2-i\omega\gamma}\)</td><td>alınganlık</td><td>7</td></tr>
+      <tr><td>\(f=\dfrac{Nq^2}{Vm\varepsilon_0\omega_0^2}=\left(\dfrac{\omega_p}{\omega_0}\right)^2\)</td><td>osilatör gücü</td><td>7</td></tr>
+      <tr><td>\(\varepsilon_r=1+\chi_e=1+\dfrac{f}{1-\bar\omega^2-i\bar\gamma\bar\omega}\)</td><td>Lorentz dielektrik fonksiyonu</td><td>8</td></tr>
+      <tr><td>\(\varepsilon_1=1+\dfrac{f(1-\bar\omega^2)}{(1-\bar\omega^2)^2+\bar\gamma^2\bar\omega^2},\ \ \varepsilon_2=\dfrac{f\bar\gamma\bar\omega}{(\dots)}\)</td><td>gerçek ve sanal kısım</td><td>8</td></tr>
+      <tr><td>\(\varepsilon_r(0)=1+f,\ \ \varepsilon_r(\omega_0)=1+if/\bar\gamma\)</td><td>statik değer, rezonans</td><td>9</td></tr>
+      <tr><td>\(\varepsilon_1=0\): \(\omega\approx\omega_0\sqrt{1+f}\)</td><td>yansıtıcı bandın üst ucu</td><td>9</td></tr>
+      <tr><td>\(\langle\mathcal P\rangle_V=\tfrac12\omega\varepsilon_0\varepsilon_2E_0^2\)</td><td>soğurulan güç</td><td>9</td></tr>
+      <tr><td>\(\varepsilon_r=1+\sum_jf_j\dfrac{\omega_j^2}{\omega_j^2-\omega^2-i\gamma_j\omega}\)</td><td>gerçek malzeme</td><td>10</td></tr>
+      <tr><td>\(\lambda_g\,[\text{nm}]=1240/E_g\,[\text{eV}]\)</td><td>şeffaflık sınırı</td><td>10</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- Ek B -->
 <section id="ekB">
   <div class="sec-head">
     <span class="num">B</span>
-    <h2>Hata listesi</h2>
-    <span class="stamp">tahta ve transkript</span>
+    <h2>Türetme iskeletleri</h2>
   </div>
-  <p>Yukarıdaki kırmızı kutuların ve transkript hatalarının tek tabloda özeti.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Nerede</th><th>Yazılan</th><th>Doğrusu</th></tr></thead>
-      <tbody>
-        <tr><td>Tahta · Abraham–Lorentz kuvveti</td><td>\(F_{\text{rad}} = -\dfrac{e^2}{6\pi\varepsilon_0c^3}\ddot v\)</td><td>İşaret artı, yoksa sönüm yerine anti-sönüm çıkar</td></tr>
-        <tr><td>Tahta · sönüm mekanizmaları</td><td>Işıma birinci ve en önemli</td><td>Katıda saçılma baskın, \(\gamma_{\text{rad}}\) 5–6 mertebe küçük</td></tr>
-        <tr><td>Tahta · osilatör gücü</td><td>f tipik olarak 0.1–0.8</td><td>Bu tanımla silisyum için \(f \approx 10\). 0.1–0.8 kuantum \(f_j\)'ye ait</td></tr>
-        <tr><td>Tahta · silisyum \(\bar\gamma\)</td><td>\(10^{-1}\)–\(10^{-2}\)</td><td>\(\approx 3\times10^{-3}\)–\(3\times10^{-2}\)</td></tr>
-        <tr><td>Tahta · çoklu osilatör</td><td>Tek \(\gamma\)</td><td>Her geçişe ayrı \(\gamma_j\)</td></tr>
-        <tr><td>Transkript 0:42 · gazlar</td><td>Gazlarda sönüm çok yüksek</td><td>Gazlarda \(\gamma\) düşük, çizgiler dar</td></tr>
-        <tr><td>Transkript 0:22 · Larmor</td><td>\(c^2\)</td><td>\(c^3\), tahtada doğru</td></tr>
-        <tr><td>Transkript 0:58 · genlik</td><td>0.1 mm</td><td>0.1 nm, tahtada doğru</td></tr>
-        <tr><td>Transkript 0:00 · model adı</td><td>Durant, Durand mode</td><td>Drude model</td></tr>
-      </tbody>
-    </table>
+  <p>Sınavda “türet” denebilecek her şeyin kilit adımları. Boş kâğıda sadece bu adımlara bakarak baştan yaz.</p>
+  <div class="skel">
+    <h3>1 · Ana zincir: hareket denkleminden ε(ω)'ya <a href="#s5">→ Bölüm 5–8</a></h3>
+    <ol>
+      <li>\(m\ddot x=-m\omega_0^2x-m\gamma\dot x+qE_0e^{-i\omega t}\).</li>
+      <li>\(x=\tilde xe^{-i\omega t}\) koy ⇒ \(\tilde x=\dfrac{qE_0/m}{\omega_0^2-\omega^2-i\omega\gamma}\).</li>
+      <li>\(P=\tfrac NVq\tilde x\) ve \(P=\varepsilon_0\chi_eE_0\) ⇒ \(\chi_e=\dfrac{Nq^2}{Vm\varepsilon_0}\dfrac{1}{\omega_0^2-\omega^2-i\omega\gamma}\).</li>
+      <li>\(\omega_0^2\) ile çarp-böl, \(f\)'yi tanımla; \(\varepsilon_r=1+\chi_e\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>2 · Gerçek ve sanal kısım <a href="#s8">→ Bölüm 8</a></h3>
+    <ol>
+      <li>Ölçekli yaz: \(\varepsilon_r=1+f/(a-ib)\), \(a=1-\bar\omega^2\), \(b=\bar\gamma\bar\omega\).</li>
+      <li>\(1/(a-ib)=(a+ib)/(a^2+b^2)\) ⇒ \(\varepsilon_1=1+fa/(a^2+b^2)\), \(\varepsilon_2=fb/(a^2+b^2)\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>3 · f boyutsuz <span class="hw">derste soruldu</span> <a href="#s7">→ Bölüm 7</a></h3>
+    <ol>
+      <li>\([N/V]=\mathrm{m^{-3}}\), \([q^2]=\mathrm{C^2}\), \([m]=\mathrm{kg}\), \([\varepsilon_0]=\mathrm{C^2/(N\,m^2)}\).</li>
+      <li>Birleştir: \(\mathrm{N/(kg\,m)}=\mathrm{s^{-2}}\) ⇒ \(\omega_p^2\); \(\omega_0^2\)'ye böl ⇒ birimsiz.</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>4 · Işıma tepkisinden γ <a href="#s4">→ Bölüm 4</a></h3>
+    <ol>
+      <li>\(F_{\text{rad}}=+\dfrac{e^2}{6\pi\varepsilon_0c^3}\ddot v\).</li>
+      <li>Harmonikte \(\ddot v=-\omega^2v\) ⇒ \(F_{\text{rad}}=-\dfrac{e^2\omega^2}{6\pi\varepsilon_0c^3}v\equiv-m\gamma v\).</li>
+      <li>\(\gamma_{\text{rad}}=e^2\omega_0^2/(6\pi\varepsilon_0mc^3)\approx6\times10^7\ \mathrm{s^{-1}}\ll\gamma_{\text{Si}}\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>5 · Rezonans ve ε₁ = 0 <a href="#s9">→ Bölüm 9</a></h3>
+    <ol>
+      <li>\(\bar\omega=1\): payda \(-i\bar\gamma\) ⇒ \(\varepsilon_r=1+if/\bar\gamma\).</li>
+      <li>\(\gamma\to0\): \(1+f/(1-\bar\omega^2)=0\) ⇒ \(\bar\omega^2=1+f\).</li>
+    </ol>
+  </div>
+  <div class="skel">
+    <h3>6 · Soğurulan güç ε₂ ile orantılı <a href="#ekF">→ Soru S8</a></h3>
+    <ol>
+      <li>\(\langle\mathrm{Re}(Ae^{-i\omega t})\mathrm{Re}(Be^{-i\omega t})\rangle=\tfrac12\mathrm{Re}(AB^*)\).</li>
+      <li>\(\langle Fv\rangle=\tfrac12\mathrm{Re}[qE_0(-i\omega\tilde x)^*]=\tfrac12\omega qE_0\,\mathrm{Im}\,\tilde x\).</li>
+      <li>\(N/V\) ile çarp, \(q\tilde x\,N/V=\varepsilon_0\chi_eE_0\) ⇒ \(\tfrac12\omega\varepsilon_0\varepsilon_2E_0^2\).</li>
+    </ol>
   </div>
 </section>
 
@@ -937,11 +1311,98 @@ window.MathJax = {
 <section id="ekC">
   <div class="sec-head">
     <span class="num">C</span>
+    <h2>Derste sorulan sorular</h2>
+  </div>
+  <p>Hocanın tahtada ya da sınıfa sorduğu sorular ve kısa cevapları. Sınavda kısa açıklama sorusu olarak gelebilirler.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Soru</th><th>Kısa cevap</th></tr></thead>
+    <tbody>
+      <tr><td>\(f\)'nin birimi ne?</td><td>Birimsiz. Paydaki \(Nq^2/(Vm\varepsilon_0)\) s⁻², yani \(\omega_p^2\); \(\omega_0^2\)'ye bölünüyor.</td></tr>
+      <tr><td>Üçüncü türev neden hızla orantılı çıkıyor?</td><td>Harmonik çözümde her türev \(-i\omega\) ile çarpmak: \(\ddot v=-\omega^2v\).</td></tr>
+      <tr><td>Sönüm kuvveti neden \(-bv\)?</td><td>İş \(W=-b\int v^2dt\) her zaman negatif: enerji hep kaybediliyor.</td></tr>
+      <tr><td>Ortam yoğunlaşınca \(\gamma\) artar mı?</td><td>Evet: çarpışma sıklaşır. Seyrek gazda \(\gamma\) küçük, çizgiler dar.</td></tr>
+      <tr><td>Alanın \(e^{ikz}\) kısmı neden yok?</td><td>Elektron ~0.1 nm salınıyor, \(\lambda\)~500 nm: \(kx\sim10^{-3}\), \(e^{ikx}\approx1\). Dipol yaklaşımı.</td></tr>
+      <tr><td>Rezonansta ne olur?</td><td>Payda \(-i\gamma\omega\): genliği sadece \(\gamma\) sınırlar, faz 90°, \(\varepsilon_1=1\), \(\varepsilon_2=f/\bar\gamma\) tepe; en çok soğurma.</td></tr>
+      <tr><td>Elektron bant aralığını tünelliyor mu?</td><td>Hayır. Foton soğurarak geçiyor. Tünelleme bir bariyerin öbür yanına geçiş, ayrı olay.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek D -->
+<section id="ekD">
+  <div class="sec-head">
+    <span class="num">D</span>
+    <h2>Karışmasın: aynı harf, farklı anlam</h2>
+  </div>
+  <p>Bu haftanın harflerinin başka haftalardaki anlamları. Birim çoğu zaman en hızlı ayırt etme yolu. 3. haftadaki tablo da geçerli.</p>
+  <div class="tbl"><table class="mix">
+    <thead><tr><th>Harf</th><th>Bu haftada</th><th>Başka yerde</th><th>Nasıl ayırırsın</th></tr></thead>
+    <tbody>
+      <tr><td>\(k\)</td><td>Bölüm 3: yay sabiti (N/m). Bölüm 10–11: dalga vektörü, dalga sayısı.</td><td>3. haftadan itibaren hep dalga sayısı (1/m).</td><td>Birim. Yay sabiti hemen \(m\omega_0^2\) ile değiştiriliyor.</td></tr>
+      <tr><td>\(f\)</td><td>Klasik osilatör gücü \((\omega_p/\omega_0)^2\), 1'den büyük olabilir.</td><td>Kuantum \(f_j\): \(\sum f_j=1\), 0.1–0.8. Frekans \(f\) (Hz).</td><td>Formülde \(\omega_p^2\) dışarıda duruyorsa kuantum \(f_j\).</td></tr>
+      <tr><td>\(\gamma\)</td><td>Sönüm hızı (1/s). \(\bar\gamma=\gamma/\omega_0\) birimsiz; \(\gamma_j\) \(j\)'inci geçişin; \(\gamma_{\text{rad}}\) sadece ışıma.</td><td>5. hafta Drude'da yine sönüm. 7–8. hafta \(\gamma^2=\omega^2/c^2-k^2\) (1/m²).</td><td>Paydada \(\omega\)'yla çarpılmış \(i\gamma\) varsa sönüm.</td></tr>
+      <tr><td>\(\Gamma\)</td><td>Brillouin bölgesinin merkezi.</td><td></td><td>Büyük harf; bant diyagramında yatay eksende.</td></tr>
+      <tr><td>Alt indis 0</td><td>\(\omega_0\): doğal frekans; \(E_0\), \(v_0\): genlik, başlangıç değeri.</td><td>3. hafta \(\varepsilon_0,\mu_0,k_0,\lambda_0\): vakum.</td><td>\(\omega_0\)'daki 0 vakum değil, “kendi” frekans.</td></tr>
+      <tr><td>\(\omega_p\)</td><td>Plazma frekansı, \(f=(\omega_p/\omega_0)^2\).</td><td>5. hafta Drude'da aynı. 9. hafta \(\omega_{sp}=\omega_p/\sqrt{1+\varepsilon_1}\) farklı.</td><td>Alt indis.</td></tr>
+      <tr><td>\(N/V\), \(n\)</td><td>\(N/V\): bağlı elektron yoğunluğu. \(n\): kırılma indisi (laboratuvar tablosu).</td><td>5. hafta \(n\): serbest elektron yoğunluğu (1/m³).</td><td>Birim: 1/m³ ise yoğunluk.</td></tr>
+      <tr><td>\(q\), \(e\)</td><td>\(q=-e\) elektronun yükü; \(e\) temel yük (Larmor'da \(e^2\)).</td><td>Üstel \(e^{-i\omega t}\)'deki Euler sayısı.</td><td>Üste yazılan \(e\) Euler.</td></tr>
+      <tr><td>\(x\), \(\tilde x\)</td><td>\(x(t)\) gerçek yer değiştirme; \(\tilde x\) kompleks genlik.</td><td>3. hafta \(\tilde n\): kompleks indis; \(\tilde{\mathbf E}(\mathbf k)\): Fourier genliği.</td><td>Dalga işareti hep “kompleks ya da dönüştürülmüş” demek.</td></tr>
+      <tr><td>\(p\), \(P\), \(\mathcal P\)</td><td>\(p\) dipol momenti (C·m); \(P\) polarizasyon (C/m²); \(\mathcal P\) güç (W).</td><td>9. hafta \(p=\hbar k\) momentum.</td><td>Büyük–küçük ve el yazısı farkı; birim.</td></tr>
+      <tr><td>\(\varphi\), \(\phi\)</td><td>\(\varphi\): elektronun faz gecikmesi.</td><td>3. hafta \(\phi\): skaler potansiyel (V).</td><td>Faz açı; potansiyel volt.</td></tr>
+      <tr><td>\(\tau\)</td><td>Çarpışmalar arası süre, \(1/\gamma\). S6'da \(\tau_0\): ışıma zaman sabiti.</td><td></td><td>Alt indis.</td></tr>
+      <tr><td>\(E\)</td><td>Elektrik alan; \(E_i,E_f,E_g\) enerji.</td><td></td><td>Alt indisli \(E\) enerji.</td></tr>
+      <tr><td>\(\varepsilon_1,\varepsilon_2\)</td><td>\(\varepsilon_r\)'nin gerçek ve sanal kısmı.</td><td>9. hafta: iki ortamın \(\varepsilon\)'u.</td><td>“\(+i\)” ile toplanıyorsa kısımlar.</td></tr>
+      <tr><td>\(m\)</td><td>Elektron kütlesi.</td><td>3. ve 7. hafta: mod numarası.</td><td>kg mı tam sayı mı.</td></tr>
+      <tr><td>Lorentz</td><td>Lorentz osilatörü, Abraham–Lorentz kuvveti: Hendrik Lorentz.</td><td>3. hafta Lorenz ayarı: Ludvig Lorenz.</td><td>Ayarda t yok.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek E -->
+<section id="ekE">
+  <div class="sec-head">
+    <span class="num">E</span>
+    <h2>Sembol sözlüğü</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Sembol</th><th>Ad</th><th>Birim</th><th>Bölüm</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4"><strong>Elektron ve hareket</strong></td></tr>
+      <tr><td>\(m,\ q=-e\)</td><td>elektron kütlesi ve yükü</td><td>kg, C</td><td>3, 5</td></tr>
+      <tr><td>\(x,\ \tilde x,\ \varphi\)</td><td>yer değiştirme, kompleks genlik, faz gecikmesi</td><td>m, m, rad</td><td>3, 6</td></tr>
+      <tr><td>\(v,\ a\)</td><td>hız, ivme</td><td>m/s, m/s²</td><td>4</td></tr>
+      <tr><td>\(k\)</td><td>yay sabiti</td><td>N/m</td><td>3</td></tr>
+      <tr><td colspan="4"><strong>Frekanslar</strong></td></tr>
+      <tr><td>\(\omega\)</td><td>gelen ışığın (sürücü) frekansı</td><td>rad/s</td><td>5</td></tr>
+      <tr><td>\(\omega_0,\ \omega_j\)</td><td>doğal frekans, \(j\)'inci geçişin frekansı</td><td>rad/s</td><td>3, 10</td></tr>
+      <tr><td>\(\omega_p\)</td><td>plazma frekansı</td><td>rad/s</td><td>7</td></tr>
+      <tr><td>\(\bar\omega,\ \bar\gamma\)</td><td>ölçekli frekans ve sönüm</td><td>—</td><td>8</td></tr>
+      <tr><td colspan="4"><strong>Sönüm</strong></td></tr>
+      <tr><td>\(\gamma,\ \gamma_j,\ \gamma_{\text{rad}}\)</td><td>sönüm hızı; \(j\)'inci geçişin; ışımadan gelen</td><td>1/s</td><td>4, 10</td></tr>
+      <tr><td>\(\tau,\ b\)</td><td>çarpışmalar arası süre; sürtünme katsayısı \(m\gamma\)</td><td>s, kg/s</td><td>4</td></tr>
+      <tr><td>\(\mathcal P_{\text{rad}}\)</td><td>ışıma gücü</td><td>W</td><td>4</td></tr>
+      <tr><td colspan="4"><strong>Malzeme tepkisi</strong></td></tr>
+      <tr><td>\(p,\ P\)</td><td>dipol momenti, polarizasyon</td><td>C·m, C/m²</td><td>7</td></tr>
+      <tr><td>\(N/V\)</td><td>bağlı elektron yoğunluğu</td><td>1/m³</td><td>7</td></tr>
+      <tr><td>\(\chi_e,\ f,\ f_j\)</td><td>alınganlık, osilatör gücü</td><td>—</td><td>7, 10</td></tr>
+      <tr><td>\(\varepsilon_r,\ \varepsilon_1,\ \varepsilon_2\)</td><td>dielektrik fonksiyon, gerçek ve sanal kısmı</td><td>—</td><td>8</td></tr>
+      <tr><td>\(n,\ \kappa,\ \alpha\)</td><td>kırılma indisi, sönüm katsayısı, soğurma katsayısı (3. hafta)</td><td>—, —, 1/m</td><td>9</td></tr>
+      <tr><td colspan="4"><strong>Bantlar</strong></td></tr>
+      <tr><td>\(E_i,\ E_f,\ E_g\)</td><td>ilk ve son seviye, bant aralığı</td><td>eV</td><td>3, 10</td></tr>
+      <tr><td>\(\lambda_g\)</td><td>bant aralığına karşılık gelen dalga boyu</td><td>m</td><td>10</td></tr>
+      <tr><td>\(\Gamma,\ M\)</td><td>simetri noktaları</td><td></td><td>10</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek F -->
+<section id="ekF">
+  <div class="sec-head">
+    <span class="num">F</span>
     <h2>Kendini test et</h2>
     <span class="stamp">kolaydan zora</span>
   </div>
-  <p>Cevabı açmadan önce kâğıtta çöz. Son dört soru derste anlatılanın bir adım ötesine geçiyor.</p>
-
+  <p>Cevabı açmadan önce kâğıtta çöz. S5–S8 derste anlatılanın bir adım ötesine geçiyor; S9 ödev tipi bir hesap.</p>
   <div class="q">
     <div class="qhead"><span class="qn">S1</span><p class="qt">\(f = Nq^2/(Vm\varepsilon_0\omega_0^2)\)'nin birimsiz olduğunu göster. Paydaki \(Nq^2/(Vm\varepsilon_0)\) hangi frekansın karesi?</p><span class="lvl">ısınma</span></div>
     <details><summary>Cevap</summary>
@@ -1006,14 +1467,22 @@ window.MathJax = {
       <p>Reel kısım ortalamada sıfır güç veriyor. Soğurmayı sadece \(\varepsilon_2\) belirliyor.</p>
     </details>
   </div>
+  <div class="q">
+    <div class="qhead"><span class="qn">S9</span><p class="qt">\(f=1\), \(\bar\gamma=0.1\) olan bir Lorentz malzemesine \(\omega=\omega_0/2\) frekanslı ışık geliyor. \(\varepsilon_1\), \(\varepsilon_2\), \(n\) ve \(\kappa\) nedir? Malzeme bu frekansta şeffaf mı?</p><span class="lvl">orta</span></div>
+    <details><summary>Cevap</summary>
+      <p>\(\bar\omega=0.5\): \(a=1-0.25=0.75\), \(b=\bar\gamma\bar\omega=0.05\), \(a^2+b^2=0.5625+0.0025=0.565\).</p>
+      <div class="eq">\[ \varepsilon_1=1+\frac{0.75}{0.565}\approx2.327,\qquad \varepsilon_2=\frac{0.05}{0.565}\approx0.0885 \]</div>
+      <p>3. haftanın ters formülü: \(|\varepsilon_r|\approx2.329\), \(n=\sqrt{(2.329+2.327)/2}\approx1.526\), \(\kappa=\varepsilon_2/2n\approx0.029\).</p>
+      <p>\(\kappa\ll n\): ışık yavaşlıyor (\(n\approx1.5\), cam gibi) ama çok az soğuruluyor. Birinci rejim, şeffaf.</p>
+    </details>
+  </div>
 </section>
 
-<!-- Ek D -->
-<section id="ekD">
+<!-- Ek G -->
+<section id="ekG">
   <div class="sec-head">
-    <span class="num">D</span>
-    <h2>Sözlük</h2>
-    <span class="stamp">Türkçe → İngilizce</span>
+    <span class="num">G</span>
+    <h2>Terimler: Türkçe–İngilizce</h2>
   </div>
   <div class="tbl">
     <table>
@@ -1061,8 +1530,9 @@ window.MathJax = {
 
 <footer>
   <div class="wrap">
-  <p class="kbm-back"><a href="../tr.html">← 602’nin diğer haftaları</a> · <a href="en.html" hreflang="en" lang="en">English version →</a></p>
-  Kaynaklar: 16 Ekim 2026 tarihli tahta fotoğrafları, defter sayfası ve düzeltilmiş ders transkripti. Bölüm başlıklarındaki zamanlar kayıttaki yeri gösteriyor.</div>
+  <p class="kbm-back"><a href="../hafta-3/">← 3. hafta: EM dalga denklemi</a> · <a href="../tr.html">602’nin diğer haftaları</a> · <a href="ders-notu.html">Bu haftanın eski ders notu</a> · <a href="../hafta-5/">5. hafta: elektron gazı →</a></p>
+  <p>Bu sayfa dersin konu anlatımı; eski ders notundaki içerik ve tahtadaki düzeltmeler sınav için yeniden düzenlendi.</p>
+  </div>
 </footer>
 
 <script>
@@ -1434,4 +1904,5 @@ window.MathJax = {
   a.addEventListener('ended', function () { a.currentTime = 0; save(); });
 })();
 </script>
-</body></html>
+</body>
+</html>

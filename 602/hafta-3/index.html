@@ -613,7 +613,7 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
     <li><span class="sw err-c"></span><strong>Dikkat</strong>: derste eksik ya da yanlış söylenenler ve kolay karışan yerler.</li>
     <li><span class="extra">derste yok</span> dersin dışından eklenen bilgi. <span class="hw">evde türet</span> hocanın "evde yapın" dediği türetme; sınava önce bunlarla hazırlan.</li>
   </ul>
-  <p class="note">Mavi yazılar dersteki İngilizce terimler. Aynı harfin başka haftalarda başka anlama geldiği yerlerin hepsi sondaki <a href="#ekC">Karışmasın</a> tablosunda.</p>
+  <p class="note">Mavi yazılar dersteki İngilizce terimler. Aynı harfin başka haftalarda başka anlama geldiği yerlerin hepsi sondaki <a href="#ekD">Karışmasın</a> tablosunda.</p>
 </div>
 
 <nav class="toc" aria-label="İçindekiler">
@@ -636,10 +636,11 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
     <li><a href="#s15"><span class="n">15</span>Potansiyeller için dalga denklemi</a></li>
     <li><a href="#ekA"><span class="n">A</span>Formül kartı</a></li>
     <li><a href="#ekB"><span class="n">B</span>Türetme iskeletleri</a></li>
-    <li><a href="#ekC"><span class="n">C</span>Karışmasın: aynı harf, farklı anlam</a></li>
-    <li><a href="#ekD"><span class="n">D</span>Sembol sözlüğü</a></li>
-    <li><a href="#ekE"><span class="n">E</span>Kendini test et</a></li>
-    <li><a href="#ekF"><span class="n">F</span>Terimler: Türkçe–İngilizce</a></li>
+    <li><a href="#ekC"><span class="n">C</span>Derste sorulan sorular</a></li>
+    <li><a href="#ekD"><span class="n">D</span>Karışmasın: aynı harf, farklı anlam</a></li>
+    <li><a href="#ekE"><span class="n">E</span>Sembol sözlüğü</a></li>
+    <li><a href="#ekF"><span class="n">F</span>Kendini test et</a></li>
+    <li><a href="#ekG"><span class="n">G</span>Terimler: Türkçe–İngilizce</a></li>
   </ol>
 </nav>
 
@@ -1711,6 +1712,30 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
 <section id="ekC">
   <div class="sec-head">
     <span class="num">C</span>
+    <h2>Derste sorulan sorular</h2>
+  </div>
+  <p>Hocanın sınıfa sorduğu sorular ve kısa cevapları. Sınavda kısa açıklama sorusu olarak gelebilirler.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Soru</th><th>Kısa cevap</th></tr></thead>
+    <tbody>
+      <tr><td>Rotasyonelin rotasyoneli neye eşit?</td><td>Sadece “Laplasyan” eksik: \(\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E\) (BAC-CAB). İlk terim Gauss'la düşüyor.</td></tr>
+      <tr><td>Dalga denklemini çözmek için kaç koşul gerekir?</td><td>Kâğıtta 8: her yönde 2, zamanda 2. Bileşenler Maxwell'le bağlı olduğu için pratikte 2 uzay (sonlu kalma, Sommerfeld) + 2 başlangıç.</td></tr>
+      <tr><td>Sınırlı bir bölgede (kutu, kavite) ne olur?</td><td>Sadece sınırı sağlayan çözümler kalır: ayrık frekanslı modlar. Klasik bir sonuç; foton değil.</td></tr>
+      <tr><td>Doğada düzlem dalga var mı?</td><td>Hayır: sonsuz enerji taşır, sonsuzda sönmez. Gerçek dalga paketlerinin Fourier bazı.</td></tr>
+      <tr><td>İki terimin de J/m³ olduğunu gösterin.</td><td>\([\varepsilon_0E^2]=[B^2/\mu_0]=\mathrm{N/m^2}=\mathrm{J/m^3}\) (Bölüm 9).</td></tr>
+      <tr><td>Enerji akısının adı ne?</td><td>Poynting vektörü, \(\mathbf S=\mathbf E\times\mathbf H\), W/m².</td></tr>
+      <tr><td>\(D_{1\perp}-D_{2\perp}\) bir vektör mü?</td><td>Hayır, bir bileşen farkı, skaler; \(=\sigma_f\).</td></tr>
+      <tr><td>\(\mathbf E=-\nabla\phi\)'nin arkasındaki matematik ne?</td><td>Statikte \(\nabla\times\mathbf E=0\) ve her skaler için \(\nabla\times\nabla f\equiv0\).</td></tr>
+      <tr><td>\(\nabla^2-c^{-2}\partial_t^2\) operatörünün adı?</td><td>d'Alembert operatörü, \(\Box^2\).</td></tr>
+      <tr><td>Kaynaklı (homojen olmayan) denklem nasıl çözülür?</td><td>Sınıftan “nümerik” cevabı geldi. Analitik yol Green fonksiyonu; sonuç gecikmeli potansiyeller.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- Ek D -->
+<section id="ekD">
+  <div class="sec-head">
+    <span class="num">D</span>
     <h2>Karışmasın: aynı harf, farklı anlam</h2>
   </div>
   <p>Ders boyunca aynı harf farklı şeyler için kullanılıyor; bazen aynı hafta içinde bile. Bir formüle bakarken önce harfin bu bağlamda ne olduğunu, sonra birimini kontrol et. Birim çoğu zaman en hızlı ayırt etme yolu.</p>
@@ -1742,10 +1767,10 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
   </table></div>
 </section>
 
-<!-- Ek D -->
-<section id="ekD">
+<!-- Ek E -->
+<section id="ekE">
   <div class="sec-head">
-    <span class="num">D</span>
+    <span class="num">E</span>
     <h2>Sembol sözlüğü</h2>
   </div>
   <p>Bu haftanın bütün sembolleri, gruplanmış. Ayrıntısı ve adının nereden geldiği ilgili bölümün sembol kutusunda.</p>
@@ -1788,10 +1813,10 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
   </table></div>
 </section>
 
-<!-- Ek E -->
-<section id="ekE">
+<!-- Ek F -->
+<section id="ekF">
   <div class="sec-head">
-    <span class="num">E</span>
+    <span class="num">F</span>
     <h2>Kendini test et</h2>
     <span class="stamp">kolaydan zora</span>
   </div>
@@ -1890,10 +1915,10 @@ table.bc .nm { display: block; font-family: var(--f-mono); font-size: 0.72rem; c
   </div>
 </section>
 
-<!-- Ek F -->
-<section id="ekF">
+<!-- Ek G -->
+<section id="ekG">
   <div class="sec-head">
-    <span class="num">F</span>
+    <span class="num">G</span>
     <h2>Terimler: Türkçe–İngilizce</h2>
   </div>
   <div class="tbl">
