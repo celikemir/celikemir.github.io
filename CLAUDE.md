@@ -57,6 +57,7 @@ Kullanıcı bir haftaya ses dosyası (ör. .m4a) verirse:
 
 Kullanıcı "601 hafta 7" gibi bir şey deyip bir zip veya HTML verdiğinde:
 
+0. Önce yerel kopyanın GitHub'la aynı olduğunu kontrol et; site başka yerlerden de push'lanıyor. SSH ile fetch çalışmayabilir, herkese açık adresten çek: `git fetch https://github.com/celikemir/celikemir.github.io.git master`. Yerel `master` geride kaldıysa ileri sar. Ayrışmışsa birleştirme: geçmiş 27 Kasım'da yeniden yazıldı, eski commit'ler bulanık olmayan tahta fotoğraflarını taşıyor. Yereldeki commit'lerin GitHub'da aynı başlıklı karşılığı olduğunu ve metinde fark olmadığını doğrula, sonra `git reset --keep FETCH_HEAD` ile GitHub'ın haline geç.
 1. Dosyaları `<ders>/hafta-N/` içine koy, ana sayfa `index.html` olsun. Yayınlamadan önce HTML'i oku.
 2. Sayfanın başında derse dönüş bağlantısı yoksa ekle (örnek: `601/hafta-6/index.html` içindeki `.crumbs` satırı: `KBM notları › 601 › Hafta 6`).
 3. claude.ai'ye özel şeyler (`window.claude`, artifact capability çağrıları) GitHub Pages'te çalışmaz. Varsa kullanıcıya söyle.
