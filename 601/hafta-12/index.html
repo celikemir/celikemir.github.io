@@ -493,6 +493,27 @@ details[open] > summary::before { content: "−"; }
   <p class="lead">12. bölümün ikinci dersi. Geçen hafta açısal momentumun cebiri kurulmuştu: \([\hat L_x,\hat L_y]=i\hbar\hat L_z\), ortak özdurumlar \(|\ell,m\rangle\) ve m’yi bir basamak kaydıran \(\hat L_\pm\). Bu derste merdivenin kaç basamağı olduğu bulundu: \(\ell\ge0\), \(m=-\ell,\dots,\ell\), toplam \(2\ell+1\) basamak, ℓ tam ya da yarım tam sayı. Sonra dalga fonksiyonuna geçildi: z ekseni etrafında dönme sadece φ açısını kaydırdığı için \(\hat L_z=-i\hbar\,\partial/\partial\phi\), özfonksiyonu \(e^{im\phi}/\sqrt{2\pi}\), ve dalganın çember etrafında kendine kapanması m’yi tam sayı yapıyor. Ders ℓ = 1 matrisleriyle bitti; sırada spin 1/2 var.</p>
 </header>
 
+<section class="wrap listen" aria-label="Sesli özet">
+  <div class="listen-card">
+    <div class="listen-h">
+      <span class="tag">Sesli özet</span>
+      <span class="listen-meta">Türkçe · 26 dakika</span>
+    </div>
+    <p class="listen-t">Kuantumda 720 derecelik spin 1/2 dönüşü</p>
+    <audio id="ses" controls preload="metadata">
+      <source src="sesli-ozet.m4a" type="audio/mp4">
+      Tarayıcın sesi burada oynatamıyor; <a href="sesli-ozet.m4a">dosyayı indir</a>.
+    </audio>
+    <div class="speed" role="group" aria-label="Oynatma hızı">
+      <span>Hız</span>
+      <button type="button" data-r="1" aria-pressed="true">1×</button>
+      <button type="button" data-r="1.25" aria-pressed="false">1,25×</button>
+      <button type="button" data-r="1.5" aria-pressed="false">1,5×</button>
+      <button type="button" data-r="2" aria-pressed="false">2×</button>
+    </div>
+  </div>
+</section>
+
 <section class="wrap intro" aria-label="Nasıl çalışılır">
   <div class="howto">
     <p class="k">Nasıl çalışılır</p>
@@ -2933,6 +2954,38 @@ window.MathJax = {
     }
   }
 };
+</script>
+<script>
+// Sesli özet: hız seçimi ve kaldığın yer bu tarayıcıda hatırlanır.
+(function () {
+  var a = document.getElementById('ses');
+  if (!a) return;
+  var K = 'kbm-601-hafta12-ses';
+  var bs = Array.prototype.slice.call(document.querySelectorAll('.speed button'));
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+  function save() {
+    try { localStorage.setItem(K, JSON.stringify({ t: a.currentTime, r: a.playbackRate })); } catch (e) {}
+  }
+  function setRate(r) {
+    a.defaultPlaybackRate = r;
+    a.playbackRate = r;
+    bs.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.r) === r)); });
+  }
+  bs.forEach(function (b) {
+    b.addEventListener('click', function () { setRate(Number(b.dataset.r)); save(); });
+  });
+  if (saved && saved.r) setRate(saved.r);
+  a.addEventListener('loadedmetadata', function () {
+    if (saved && saved.t > 5 && saved.t < a.duration - 5) a.currentTime = saved.t;
+  });
+  var last = 0;
+  a.addEventListener('timeupdate', function () {
+    if (Math.abs(a.currentTime - last) > 5) { last = a.currentTime; save(); }
+  });
+  a.addEventListener('pause', save);
+  a.addEventListener('ended', function () { a.currentTime = 0; save(); });
+})();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </body>
