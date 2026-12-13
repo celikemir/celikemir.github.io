@@ -38,7 +38,8 @@ Aynı şey hocanın kişisel bilgileri için de geçerli: tahtada ya da sayfa me
 
 İki dersin de tahta ve defter fotoğrafları herkese bulanık görünür; asılları yalnızca kullanıcı şifreyle açar (iki ders için aynı şifre). Her `<ders>/hafta-N/boards/X.jpg` bulanık kopyadır, asıl fotoğraf yanında `X.jpg.enc` olarak AES-GCM ile şifreli durur. Sayfalarda `</body>`'den önce `<script src="../../tahta.js" defer></script>` vardır. Şifre `tahta-kilit.json`'da anahtarı sarar; şifreyi yalnızca kullanıcı bilir, sen bilmezsin.
 
-- Yeni bir hafta (ya da tahta fotoğrafı) gelince commit'ten önce `python3 tools/tahta.py kilitle <ders>/hafta-N` çalıştır ve sayfaya script satırını ekle. Anahtar bu bilgisayarda `~/.config/kbm-tahta/anahtar`'dadır; asılların yedeği `~/.config/kbm-tahta/asil/`'e gider.
+- Yeni bir hafta (ya da tahta fotoğrafı) gelince commit'ten önce `python3 tools/tahta.py kilitle <ders>/hafta-N` çalıştır ve sayfaya script satırını ekle. Anahtar bu bilgisayarda `~/.config/kbm-tahta/anahtar`'dadır; asılların yedeği `~/.config/kbm-tahta/asil/`'e gider. Sistemdeki `python3`'te Pillow ve cryptography yoksa `~/.config/kbm-tahta/venv/bin/python` kullan.
+- Anahtar bu bilgisayarda yoksa yeni anahtar üretme; yeni anahtarla kilitlenen fotoğraflar kullanıcının şifresiyle açılmaz (araç bu durumda durur). Kullanıcı kendi terminalinde `~/.config/kbm-tahta/venv/bin/python tools/tahta.py anahtar` çalıştırıp şifresini yazar: aynı anahtar `tahta-kilit.json`'dan geri alınır, bütün haftalar aynı şifreyle açılmaya devam eder.
 - Asıl (bulanık olmayan) tahta fotoğrafını asla commit'leme: her `boards/*.jpg`'nin yanında `.enc` olmalı. Geçmiş 27 Kasım 2026'da bunun için temizlendi. `data-full` ile büyütülen geniş fotoğraf da `boards/` içinde durur ve aynı şekilde kilitlenir.
 - Şifreyi değiştirmek: kullanıcı kendi terminalinde `python3 tools/tahta.py sifre` çalıştırır, sonra `tahta-kilit.json` commit'lenir.
 

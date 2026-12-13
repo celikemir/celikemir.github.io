@@ -13,6 +13,7 @@ sarılmış hâlidir; tarayıcı şifreyle anahtarı açar, sonra fotoğrafları
 Kullanım:
   python3 tools/tahta.py kilitle 601/hafta-9      # yeni haftanın tahtalarını kilitle
   python3 tools/tahta.py sifre                    # şifreyi belirle ya da değiştir (terminalde)
+  python3 tools/tahta.py anahtar                  # anahtar bu bilgisayarda yoksa şifreyle geri al (terminalde)
 """
 import base64
 import getpass
@@ -22,6 +23,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -40,16 +42,25 @@ def b64(b):
     return base64.b64encode(b).decode()
 
 
+def write_key(key):
+    HOME.mkdir(parents=True, exist_ok=True)
+    os.chmod(HOME, 0o700)
+    fd = os.open(KEYFILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, 'w') as fh:
+        fh.write(b64(key) + '\n')
+
+
 def load_key(create=False):
     if KEYFILE.exists():
         return base64.b64decode(KEYFILE.read_text().strip())
     if not create:
         sys.exit(f'Anahtar yok: {KEYFILE}. Bu bilgisayarda kilitleme yapılamaz.')
-    HOME.mkdir(parents=True, exist_ok=True)
-    os.chmod(HOME, 0o700)
+    if LOCK.exists():
+        # Kilit zaten kurulu: yeni anahtar üretmek, eski haftaları şifreyle açılmaz hâle getirir.
+        sys.exit(f'Anahtar yok: {KEYFILE}. Yeni anahtar üretilmedi, çünkü {LOCK.name} var.\n'
+                 'Önce kendi terminalinde şunu çalıştır: python3 tools/tahta.py anahtar')
     key = AESGCM.generate_key(bit_length=256)
-    KEYFILE.write_text(b64(key) + '\n')
-    os.chmod(KEYFILE, 0o600)
+    write_key(key)
     return key
 
 
@@ -102,10 +113,45 @@ def sifre():
     print(f'Şifre ayarlandı: {LOCK.relative_to(ROOT)} yazıldı. Commit ve push edince geçerli olur.')
 
 
+def anahtar():
+    """Anahtarı tahta-kilit.json'dan şifreyle açar ve bu bilgisayara yazar.
+
+    Şifre değişmez, anahtar aynı kalır: eski ve yeni haftalar aynı şifreyle açılır."""
+    if KEYFILE.exists():
+        sys.exit(f'Anahtar zaten var: {KEYFILE}')
+    if not LOCK.exists():
+        sys.exit(f'{LOCK.name} yok; geri alınacak anahtar yok.')
+    if not sys.stdin.isatty():
+        sys.exit('Bunu bir terminalde çalıştır; şifre ekranda görünmeden sorulacak.')
+    j = json.loads(LOCK.read_text())
+    pw = getpass.getpass('Tahta şifresi: ')
+    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32,
+                     salt=base64.b64decode(j['salt']), iterations=j['iter'])
+    try:
+        key = AESGCM(kdf.derive(pw.encode('utf-8'))).decrypt(
+            base64.b64decode(j['iv']), base64.b64decode(j['ct']), None)
+    except InvalidTag:
+        sys.exit('Şifre yanlış. Hiçbir şey yazılmadı.')
+    # Her kilitli haftadan bir fotoğrafla dene: anahtar gerçekten o haftaları açıyor mu?
+    aes, n = AESGCM(key), 0
+    for week in sorted({p.parent for p in ROOT.glob('60[0-9]/hafta-*/boards/*.enc')}):
+        enc = sorted(week.glob('*.enc'))[0]
+        blob = enc.read_bytes()
+        try:
+            aes.decrypt(blob[:12], blob[12:], None)
+        except InvalidTag:
+            sys.exit(f'Anahtar açıldı ama {enc.relative_to(ROOT)} dosyasını çözemedi. Hiçbir şey yazılmadı.')
+        n += 1
+    write_key(key)
+    print(f'Anahtar geri alındı: {KEYFILE} ({n} kilitli hafta bu anahtarla açılıyor).')
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'kilitle':
         kilitle(sys.argv[2:])
     elif sys.argv[1:] == ['sifre']:
         sifre()
+    elif sys.argv[1:] == ['anahtar']:
+        anahtar()
     else:
         sys.exit(__doc__)
